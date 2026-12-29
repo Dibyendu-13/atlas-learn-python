@@ -7,7 +7,8 @@ Read this first when resuming work. Update it at the end of every session.
 - **Direction:** a standalone self-study product for our own platform. No marketplace rules, no approval stops, and no instructor details needed.
 - **Finished:** Batch 0 (planning and tools) and Batch A, the quality benchmark: S01, S02 and S03. That is 23 of 538 lectures, with section quizzes and three practical assessments.
 - **Next action:** Batch B, starting with S04, then S05 to S10, the six Phase 1 projects and the Phase 1 examination.
-- **Undecided:** whether to build a React or Next.js learning site, and whether the owner's existing platform should host the course. Content does not depend on the answer: lessons, quizzes and visuals are plain Markdown and YAML.
+- **Website:** `web/` is a separate site for Netlify (Next.js static export with Pyodide). It reads lessons marked `complete` straight from this repository, so new sections appear at the next build. It has not been deployed. Only the owner decides when to publish.
+- **Each coded exercise needs `checks.yaml`** beside `starter.py` when its output can be graded. The format is described in `check_grading` in `tools/bootcamp.py`, which proves that the solution passes and the starter does not.
 
 ## How to resume
 
@@ -15,7 +16,8 @@ Read this first when resuming work. Update it at the end of every session.
 2. Run `uv run tools/bootcamp.py validate` and `uv run pytest`. Both should pass before you change anything.
 3. Open `site/index.html` and read one S01 lecture to see the expected quality. If `site/` is missing, run `uv run tools/bootcamp.py render all`.
 4. Follow "Steps for each section" in `COURSE_PLAN.md`, starting at the next action above.
-5. Do not publish, upload or push anything.
+5. After finishing a section, run `npm run build` and `npm test` in `web/`.
+6. Do not publish, upload or push anything.
 
 When several writers work in parallel, give each one its own lectures and `templates/WRITER_BRIEF.md`. Only one person or agent edits the plan files, `tools/`, `status.yaml` or commits.
 
@@ -123,3 +125,4 @@ Statuses come from `curriculum/data/status.yaml`. `complete` means that automate
 | 2026-12-29 | New direction | Marketplace limits and approval stops removed. Assessment plan expanded. Rendering tools, step-through demos and an offline site added. |
 | 2026-12-29 | S01 | First finished section and example of expected quality. |
 | 2026-12-29 | S02, S03 | Written in parallel and reviewed. Fixed during review: quiz answers were visible before answering, long code was cut off in demos, and links between lessons broke on the site. Each now has a check or test, except the demo width. Checked on 3.14 and on the final 3.15 release. |
+| 2026-12-29 | Website | Interactive site built and tested in Chrome: live examples, step-through with name tags, graded exercises, quizzes, review of missed questions, slides, search and saved progress. |

@@ -46,6 +46,7 @@ Each phase page lists every section and lecture with its duration, outcome and p
 | Email and scraping use local practice targets | Lessons keep working, and no real site or person is affected. |
 | One written source per material, rendered by tools | Slides, diagrams, step-through demos, cheat sheets and the site are generated, so they stay consistent and can be restyled at once. |
 | Slides and lessons are offline HTML | They work without an account, a network or a special program, and move easily to a learning platform. The slides can read the narration aloud. |
+| The main product is a separate React website on Netlify | Learners run, change and step through every example, and exercises are graded in the browser. The offline HTML remains as a simple copy that needs no server. |
 | Step-through demos are recorded from real runs | A demo cannot show something that Python does not do. |
 
 ## Where the order differs from the brief

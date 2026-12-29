@@ -4,7 +4,11 @@ A complete self-study Python course: lessons, slides with narration, interactive
 
 **Status:** in production. See [PROGRESS.md](PROGRESS.md) for finished sections.
 
-## Study the course
+## The website
+
+`web/` holds the interactive React site, ready for Netlify. Python runs in the learner's browser. See [web/README.md](web/README.md) to run and deploy it.
+
+## Study the course without the website
 
 Open `site/index.html` in a browser. It works offline. If the folder is missing, run `uv run tools/bootcamp.py render all`.
 
@@ -35,6 +39,7 @@ uv run pytest                           # test the tool itself
 | Folder | Contents |
 |---|---|
 | `curriculum/` | Generated phase pages; the source data is in `curriculum/data/` |
+| `web/` | The interactive website, built from the folders below |
 | `site/` | The rendered course; built locally and not stored in Git |
 | `modules/` | Written lessons |
 | `instructor-scripts/` | Source for slides and narration |

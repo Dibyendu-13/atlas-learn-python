@@ -1,0 +1,111 @@
+{
+ "code": [
+  "high_score = 120",
+  "score_to_beat = high_score",
+  "high_score = 150",
+  "print(score_to_beat)"
+ ],
+ "steps": [
+  {
+   "line": 1,
+   "stack": [
+    [
+     "main program",
+     {}
+    ]
+   ],
+   "output": "",
+   "note": ""
+  },
+  {
+   "line": 2,
+   "stack": [
+    [
+     "main program",
+     {
+      "high_score": [
+       "int",
+       "120",
+       0,
+       1
+      ]
+     }
+    ]
+   ],
+   "output": "",
+   "note": ""
+  },
+  {
+   "line": 3,
+   "stack": [
+    [
+     "main program",
+     {
+      "high_score": [
+       "int",
+       "120",
+       0,
+       1
+      ],
+      "score_to_beat": [
+       "int",
+       "120",
+       0,
+       1
+      ]
+     }
+    ]
+   ],
+   "output": "",
+   "note": ""
+  },
+  {
+   "line": 4,
+   "stack": [
+    [
+     "main program",
+     {
+      "high_score": [
+       "int",
+       "150",
+       0,
+       2
+      ],
+      "score_to_beat": [
+       "int",
+       "120",
+       0,
+       1
+      ]
+     }
+    ]
+   ],
+   "output": "",
+   "note": ""
+  },
+  {
+   "line": 0,
+   "stack": [
+    [
+     "main program",
+     {
+      "high_score": [
+       "int",
+       "150",
+       0,
+       2
+      ],
+      "score_to_beat": [
+       "int",
+       "120",
+       0,
+       1
+      ]
+     }
+    ]
+   ],
+   "output": "120\n",
+   "note": "Finished"
+  }
+ ]
+}

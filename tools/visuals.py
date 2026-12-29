@@ -203,55 +203,6 @@ def terminal(visual: dict) -> str:
     return svg(visual, 72 + height + 28, "".join(parts))
 
 
-RECORDER = r"""
-import io, json, sys, types
-source, inputs = json.loads(sys.stdin.read())
-steps, output = [], io.StringIO()
-supplied = iter(inputs)
-def ask(prompt=""):
-    answer = next(supplied)
-    output.write(f"{prompt}{answer}\n")
-    return answer
-def describe(value):
-    text = repr(value)
-    kind = type(value).__name__
-    shared = id(value) if isinstance(value, (list, dict, set)) else 0
-    return [kind, text if len(text) <= 60 else text[:57] + "...", shared]
-def names(scope):
-    hidden = (types.ModuleType,)
-    return {k: describe(v) for k, v in scope.items() if not k.startswith("__")
-            and k != "input" and not isinstance(v, hidden)}
-def record(frame, line, note=""):
-    stack = []
-    while frame:
-        if frame.f_code.co_filename == "demo.py":
-            label = frame.f_code.co_name
-            label = "main program" if label == "<module>" else f"{label}()"
-            stack.append([label, names(frame.f_locals)])
-        frame = frame.f_back
-    if len(steps) >= 400: raise RuntimeError("demo has over 400 steps")
-    steps.append(dict(line=line, stack=stack[::-1], output=output.getvalue(), note=note))
-def tracer(frame, event, arg):
-    if frame.f_code.co_filename != "demo.py": return None
-    if event == "line": record(frame, frame.f_lineno)
-    return tracer
-scope = {"__name__": "__main__", "input": ask}
-real = sys.stdout
-sys.stdout = output
-error = ""
-try:
-    code = compile(source, "demo.py", "exec")
-    sys.settrace(tracer)
-    exec(code, scope)
-except Exception as exc:
-    error = f"{type(exc).__name__}: {exc}"
-finally:
-    sys.settrace(None); sys.stdout = real
-steps.append(dict(line=0, stack=[["main program", names(scope)]], output=output.getvalue(),
-                  note=error or "Finished"))
-print(json.dumps(steps))
-"""
-
 TRACE_CSS = f"""
 body {{ padding: 20px 24px; font-size: 16px; }} h1 {{ font-size: 21px; margin: 0 0 12px; }}
 .grid {{ display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; }}
@@ -324,7 +275,7 @@ def record_trace(code: str, inputs: list[str]) -> list[dict]:
     """Run code in a separate interpreter and return its state before every line."""
     with tempfile.TemporaryDirectory() as folder:
         result = subprocess.run(
-            [sys.executable, "-X", "utf8", "-c", RECORDER],
+            [sys.executable, "-X", "utf8", str(Path(__file__).with_name("recorder.py"))],
             input=json.dumps([code, [str(x) for x in inputs]]),
             capture_output=True,
             text=True,
@@ -334,15 +285,7 @@ def record_trace(code: str, inputs: list[str]) -> list[dict]:
         )
     if result.returncode:
         raise ValueError(f"trace failed: {result.stderr[-400:]}")
-    steps = json.loads(result.stdout)
-    # Object identities differ on every run; number them so that output is reproducible.
-    numbers: dict[int, int] = {}
-    for step in steps:
-        for _, names in step["stack"]:
-            for value in names.values():
-                if value[2]:
-                    value[2] = numbers.setdefault(value[2], len(numbers) + 1)
-    return steps
+    return json.loads(result.stdout)
 
 
 def trace(visual: dict) -> str:

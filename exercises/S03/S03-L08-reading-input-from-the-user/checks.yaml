@@ -1,0 +1,4 @@
+# The website grades this exercise with these rules. See check_grading in tools/bootcamp.py.
+cases:
+  - ["4.2", "2.5", "2"]
+  - ["10", "3", "1"]

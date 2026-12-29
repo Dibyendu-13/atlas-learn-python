@@ -1,0 +1,5 @@
+# The website grades this exercise with these rules. See check_grading in tools/bootcamp.py.
+require:
+  - {pattern: "^[A-Z][A-Z_]{3,} *= *12\\b", message: "Give the 12 a constant's name, in capitals."}
+  - {pattern: "^[A-Z][A-Z_]{3,} *= *2\\b", message: "Give the 2 a constant's name, in capitals."}
+  - {pattern: "^[a-z]+_[a-z_]+ *=", message: "Use lowercase words joined by underscores for the other names."}

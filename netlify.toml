@@ -1,0 +1,11 @@
+# Netlify reads this file when the repository is connected.
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "out"
+  # Lessons live outside web/, so always build. Otherwise Netlify skips a build when only
+  # lessons have changed. Exit code 1 means "continue".
+  ignore = "exit 1"
+
+[build.environment]
+  NODE_VERSION = "22"

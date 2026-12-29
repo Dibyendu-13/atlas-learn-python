@@ -1,0 +1,197 @@
+// Reads the course from the folders beside web/. Runs only while the site is being built.
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { parse as parseYaml } from "yaml";
+import { highlight, inline, parse, toHtml } from "./markdown";
+import type { Checks, Question, SectionLink, Slide, Task } from "./types";
+
+const ROOT = path.resolve(process.cwd(), "..");
+const at = (...parts: string[]) => path.join(ROOT, ...parts);
+const read = (file: string) => readFileSync(file, "utf8");
+const list = (folder: string) => (existsSync(folder) ? readdirSync(folder).sort() : []);
+
+type Lecture = { id: string; title: string; minutes: number; kind: string; outcome: string };
+type Section = { id: string; title: string; outcome: string; lectures: Lecture[] };
+type Phase = { id: string; title: string; goal: string; sections: Section[] };
+
+export const phases: Phase[] = list(at("curriculum/data"))
+  .filter((name) => /^\d\d-/.test(name))
+  .map((name) => parseYaml(read(at("curriculum/data", name))));
+
+const status: Record<string, string> = parseYaml(read(at("curriculum/data/status.yaml"))) ?? {};
+export const isReady = (id: string) => status[id] === "complete";
+const hasQuiz = (section: string) =>
+  existsSync(at("quizzes", section, "section-quiz.yaml")) &&
+  sectionOf(section).lectures.every((lecture) => isReady(lecture.id));
+
+const sections = phases.flatMap((phase) => phase.sections);
+export function sectionOf(id: string): Section {
+  const found = sections.find((section) => section.id === id.slice(0, 3).toUpperCase());
+  if (!found) throw new Error(`Unknown section ${id}`);
+  return found;
+}
+
+export const hours = (minutes: number) =>
+  `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, "0")} min`;
+export const minutesIn = (phase: Phase) =>
+  phase.sections.flatMap((s) => s.lectures).reduce((sum, x) => sum + x.minutes, 0);
+
+export function linksFor(section: Section): SectionLink {
+  return {
+    id: section.id,
+    title: section.title,
+    outcome: section.outcome,
+    quiz: hasQuiz(section.id),
+    lessons: section.lectures.map((x) => ({
+      id: x.id,
+      title: x.title,
+      minutes: x.minutes,
+      ready: isReady(x.id),
+    })),
+  };
+}
+
+/** Every page under /learn/ in teaching order: lessons, then the section assessment. */
+export const pages: string[] = sections.flatMap((section) => [
+  ...section.lectures.filter((x) => isReady(x.id)).map((x) => x.id.toLowerCase()),
+  ...(hasQuiz(section.id) ? [`${section.id.toLowerCase()}-quiz`] : []),
+]);
+
+function fileFor(folder: string, id: string): string {
+  const name = list(at(folder, id.slice(0, 3))).find((x) => x.startsWith(id));
+  if (!name) throw new Error(`${folder} has nothing for ${id}`);
+  return at(folder, id.slice(0, 3), name);
+}
+
+const withoutTitle = (text: string) => text.replace(/^# .+\n/, "");
+
+function questionsIn(file: string): Question[] {
+  return parseYaml(read(file)).questions.map((question: Question) => ({
+    prompt: toHtml(question.prompt),
+    options: question.options.map((option) => ({
+      text: inline(String(option.text)),
+      why: inline(String(option.why)),
+      correct: option.correct === true,
+    })),
+  }));
+}
+
+function taskIn(exercise: string, solution: string, id: string): Task {
+  const text = read(path.join(exercise, "README.md"));
+  const file = ["starter.py", "broken.py"]
+    .map((name) => path.join(exercise, name))
+    .find((name) => existsSync(name));
+  const answer = path.join(solution, "solution.py");
+  const rules = path.join(exercise, "checks.yaml");
+  const spec = existsSync(rules) ? (parseYaml(read(rules)) ?? {}) : null;
+  const checks: Checks | null = spec && {
+    cases: spec.cases ?? [[]],
+    replace: spec.replace ?? [{}],
+    lines: spec.lines ?? null,
+    require: spec.require ?? [],
+  };
+  return {
+    id,
+    title: /^# (.+)$/m.exec(text)![1],
+    body: parse(withoutTitle(text), path.join(exercise, "README.md")),
+    starter: spec?.start ?? (file ? read(file) : null),
+    solution: existsSync(answer) ? read(answer) : null,
+    answer: parse(withoutTitle(read(path.join(solution, "README.md"))), path.join(solution, "x")),
+    checks,
+  };
+}
+
+function slidesIn(id: string): Slide[] {
+  const file = fileFor("instructor-scripts", id);
+  const script = read(file).split("## Slides and narration\n")[1].split(/^## /m)[0];
+  const folder = at("diagrams", id.slice(0, 3));
+  const place = (screen: string) =>
+    screen.replace(/!\[\]\((V\d+)\)/g, (_, visual) => {
+      const base = `../../diagrams/${id.slice(0, 3)}/${id}-${visual}`;
+      return existsSync(path.join(folder, `${id}-${visual}.svg`))
+        ? `![visual](${base}.svg)`
+        : `[Step through it](${base}.html)`;
+    });
+  return [...script.matchAll(/^### (.+?)\n+:::slide\n(.*?)^:::\n(.*?)(?=^### |$(?![\s\S]))/gms)].map(
+    (match) => ({
+      title: match[1],
+      screen: parse(place(match[2]), file),
+      speech: toHtml(match[3].trim()),
+    }),
+  );
+}
+
+export function lessonFor(page: string) {
+  const id = page.toUpperCase();
+  const section = sectionOf(id);
+  const lecture = section.lectures.find((x) => x.id === id)!;
+  const lessonFile = fileFor("modules", id);
+  const demo = lecture.kind === "live-coding" ? fileFor("source-code", id) : null;
+  const sample = demo && path.join(demo, "sample_input.txt");
+  const code = demo && read(path.join(demo, "main.py")).replace(/\n$/, "");
+  return {
+    lecture,
+    section,
+    lesson: parse(withoutTitle(read(lessonFile)), lessonFile),
+    demo: code && {
+      kind: "code" as const,
+      code,
+      html: highlight(code, "python"),
+      inputs: sample && existsSync(sample) ? read(sample).trimEnd().split("\n") : null,
+      output: read(path.join(demo, "expected_output.txt")).replace(/\n$/, ""),
+    },
+    slides: slidesIn(id),
+    task: taskIn(fileFor("exercises", id), fileFor("solutions", id), id),
+    questions: questionsIn(fileFor("quizzes", id)),
+  };
+}
+
+export function assessmentFor(page: string) {
+  const section = sectionOf(page);
+  const folder = at("exercises", section.id);
+  return {
+    section,
+    questions: questionsIn(at("quizzes", section.id, "section-quiz.yaml")),
+    tasks: list(folder)
+      .filter((name) => name.startsWith("assessment-"))
+      .map((name) =>
+        taskIn(path.join(folder, name), at("solutions", section.id, name), `${section.id}-${name}`),
+      ),
+  };
+}
+
+export function allQuestions(): Record<string, { title: string; questions: Question[] }> {
+  return Object.fromEntries(
+    pages.map((page) => {
+      const id = page.toUpperCase().replace("QUIZ", "quiz");
+      if (page.endsWith("-quiz")) {
+        const { section, questions } = assessmentFor(page);
+        return [id, { title: section.title, questions }];
+      }
+      const lecture = sectionOf(page).lectures.find((x) => x.id === id)!;
+      return [id, { title: lecture.title, questions: questionsIn(fileFor("quizzes", id)) }];
+    }),
+  );
+}
+
+export function searchIndex() {
+  return pages
+    .filter((page) => !page.endsWith("-quiz"))
+    .map((page) => {
+      const id = page.toUpperCase();
+      const lecture = sectionOf(id).lectures.find((x) => x.id === id)!;
+      const text = read(fileFor("modules", id));
+      const terms = new Set(
+        [...text.matchAll(/^#{2,3} (.+)$|\*\*(.+?)\*\*|`([^`\n]{2,40})`/gm)].map((m) =>
+          (m[1] ?? m[2] ?? m[3]).replace(/[`*]/g, ""),
+        ),
+      );
+      return {
+        page,
+        title: lecture.title,
+        section: sectionOf(id).title,
+        outcome: lecture.outcome,
+        terms: [...terms].join(" | "),
+      };
+    });
+}

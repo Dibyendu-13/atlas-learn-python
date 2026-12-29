@@ -1,0 +1,4 @@
+# The website grades this exercise with these rules. See check_grading in tools/bootcamp.py.
+replace:
+  - {}
+  - {"\"Bruno\"": "\"Zoe\"", "\"Hana\"": "\"Li Wei\""}

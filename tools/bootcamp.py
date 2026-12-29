@@ -538,7 +538,47 @@ def check_lecture(lecture: dict, root: Path = ROOT) -> list[str]:
             compile(texts["starter.py"], "starter.py", "exec")
         except SyntaxError as error:
             problems.append(f"starter.py does not compile: {error}")
-        problems += run_tests(files["test_solution.py"].parent)
+        folder = files["test_solution.py"].parent
+        problems += run_tests(folder) + check_grading(files["starter.py"].parent, folder)
+    return problems
+
+
+def check_grading(exercise: Path, answer: Path) -> list[str]:
+    """Check the website's grading: the solution must pass it and the starter must not.
+
+    checks.yaml holds: cases (lists of answers), replace (one mapping per variant), lines
+    (compare only the first lines), require (pattern and message) and start (starting code
+    that differs from starter.py). All are optional.
+    """
+    path = exercise / "checks.yaml"
+    if not path.exists():
+        return []
+    spec = load_yaml(path) or {}
+    file = next(p for name in ("starter.py", "broken.py") if (p := exercise / name).exists())
+    start = spec.get("start") or file.read_text(encoding="utf-8")
+    solution = (answer / "solution.py").read_text(encoding="utf-8")
+
+    def results(source: str) -> list:
+        found = [bool(re.search(r["pattern"], source, re.M)) for r in spec.get("require", [])]
+        for variant in spec.get("replace") or [{}]:
+            program = source
+            for old, new in variant.items():
+                program = program.replace(old, new)
+            for case in spec.get("cases") or [[]]:
+                with tempfile.TemporaryDirectory() as folder:
+                    (Path(folder) / "main.py").write_text(program, encoding="utf-8")
+                    stdin = "".join(f"{line}\n" for line in case)
+                    run = run_python(["main.py"], Path(folder), stdin)
+                lines = [line.rstrip() for line in run.stdout.rstrip().split("\n")]
+                found.append((run.returncode == 0, lines[: spec.get("lines")]))
+        return found
+
+    problems = []
+    expected = results(solution)
+    if not all(x if isinstance(x, bool) else x[0] for x in expected):
+        problems.append(f"{exercise.name}: the solution fails checks.yaml")
+    if results(start) == expected:
+        problems.append(f"{exercise.name}: the unchanged starter passes checks.yaml")
     return problems
 
 
@@ -570,6 +610,7 @@ def check_section(section: dict, root: Path = ROOT) -> list[str]:
             problems.append(f"{path.parent.name} has no solution")
         elif "Rubric" not in (answer / "README.md").read_text(encoding="utf-8"):
             problems.append(f"{path.parent.name} solution has no Rubric")
+        problems += check_grading(path.parent, answer)
         if list(answer.glob("test_*.py")):
             problems += run_tests(answer)
         problems += check_links(path)

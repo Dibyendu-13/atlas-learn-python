@@ -1,0 +1,6 @@
+# The website grades this exercise with these rules. See check_grading in tools/bootcamp.py.
+replace:
+  - {}
+  - {"visitors = 80": "visitors = 130"}
+require:
+  - {pattern: "^# (?!print)", message: "Add a comment that gives the reason for the limit."}

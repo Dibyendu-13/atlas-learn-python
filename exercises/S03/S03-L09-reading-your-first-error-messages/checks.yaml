@@ -1,0 +1,7 @@
+# The website grades this exercise with these rules. See check_grading in tools/bootcamp.py.
+start: |
+  tank = "Reef
+    fish = 48
+  food_each = "0.5 g"
+  total_food = fish * float(food_each)
+  print("Food for " + tank + ": " + totl_food + " g")
