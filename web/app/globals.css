@@ -191,7 +191,14 @@ details[open] > summary { margin-bottom: 0.9rem; }
 .stepper > .controls { padding: 0.8rem 1rem; border-top: 1px solid var(--line); }
 
 .watch { max-width: 68rem; }
-.watch video { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 10px; background: #000; margin-bottom: 1.25rem; }
+.watch video, .watch iframe, .play { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 10px; background: #000; margin-bottom: 1.25rem; }
+
+.watch iframe { border: 0; }
+.play { position: relative; padding: 0; border: 0; overflow: hidden; cursor: pointer; }
+.play img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.play span { position: absolute; inset: 0; margin: auto; width: 5.5rem; height: 5.5rem; border-radius: 50%; background: #17263c; display: grid; place-items: center; }
+.play span::after { content: ""; margin-left: 0.4rem; border-left: 1.9rem solid #ffd343; border-block: 1.15rem solid transparent; }
+.play:hover span { background: #1e6fb0; }
 
 /* Slides */
 .deck { background: var(--ground); max-width: 68rem; }

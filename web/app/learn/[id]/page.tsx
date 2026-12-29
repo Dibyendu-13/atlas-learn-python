@@ -7,6 +7,7 @@ import Quiz from "@/components/Quiz";
 import Segments from "@/components/Segments";
 import Slides from "@/components/Slides";
 import { assessmentFor, lessonFor, linksFor, pages, sectionOf } from "@/lib/content";
+import YouTube from "@/components/YouTube";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -42,9 +43,13 @@ export default async function Page({ params }: Props) {
     label: "Watch",
     content: (
       <div className="watch">
-        <video controls preload="metadata" playsInline poster={video.poster} src={video.src}>
-          <track kind="captions" src={video.captions} srcLang="en" label="English" />
-        </video>
+        {video.youtube ? (
+          <YouTube id={video.youtube} poster={video.poster} title={lecture.title} />
+        ) : (
+          <video controls preload="metadata" playsInline poster={video.poster} src={video.src}>
+            <track kind="captions" src={video.captions} srcLang="en" label="English" />
+          </video>
+        )}
         <p className="actions">
           <a className="button primary" href="#learn">Read the lesson</a>
           <a className="button" href="#practice">Practice this</a>

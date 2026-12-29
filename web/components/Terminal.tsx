@@ -102,6 +102,6 @@ export function StopButton() {
 
 /** Some browsers cannot pause a program for an answer, so answers are typed beforehand. */
 export function useMustAnswerFirst(code: string) {
-  const able = useSyncExternalStore(() => () => {}, canAsk, () => true);
+  const able = useSyncExternalStore(engine.watch, canAsk, () => true);
   return !able && /\binput\s*\(/.test(code);
 }

@@ -121,17 +121,20 @@ function slidesIn(id: string): Slide[] {
   );
 }
 
-/** The explainer video for a lesson, when one exists in public/videos. */
+/** The explainer video for a lesson: on YouTube when it is listed, otherwise our own file. */
 function videoFor(id: string) {
   const file = path.join(process.cwd(), "public/videos", `${id}.mp4`);
-  if (!existsSync(file)) return null;
+  const listed = JSON.parse(read(path.join(process.cwd(), "content/youtube.json")));
+  const youtube = listed[id] ? /(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/.exec(listed[id])?.[1] : null;
+  if (youtube === undefined) throw new Error(`content/youtube.json: ${id} is not a YouTube address`);
+  if (!youtube && !existsSync(file)) return null;
   const captions = read(file.replace(".mp4", ".vtt"));
   const transcript = captions
     .split(/\n\n+/)
     .slice(1)
     .map((cue) => cue.split("\n").filter((line) => line && !/^\d+$|-->/.test(line)).join(" "))
     .join(" ");
-  return { src: `/videos/${id}.mp4`, captions: `/videos/${id}.vtt`, poster: `/videos/${id}.jpg`, transcript };
+  return { youtube, src: `/videos/${id}.mp4`, captions: `/videos/${id}.vtt`, poster: `/videos/${id}.jpg`, transcript };
 }
 
 export function lessonFor(page: string) {

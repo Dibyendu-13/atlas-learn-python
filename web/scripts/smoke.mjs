@@ -179,6 +179,13 @@ await test("search finds a lesson", async () => {
 
 await test("a lesson opens with its video, which plays with captions", async () => {
   await page.goto(`${site}/learn/s01-l02/`);
+  const poster = page.locator(".play");
+  if (await poster.count()) {
+    await poster.click();
+    const frame = page.frameLocator(".watch iframe");
+    await frame.locator("video").waitFor({ state: "attached", timeout: 30_000 });
+    return;
+  }
   const video = page.locator("video");
   await video.evaluate((v) => ((v.muted = true), v.play()));
   await page.waitForFunction(() => document.querySelector("video").currentTime > 0.5);
@@ -216,6 +223,19 @@ await test("every page loads, fits a phone, and has only working links", async (
   for (const link of links) {
     expect((await page.request.get(site + link)).ok(), `broken link: ${link}`);
   }
+});
+
+await test("a browser that refuses the helper asks for answers first", async () => {
+  const strict = await browser.newContext({ serviceWorkers: "block" });
+  const other = await strict.newPage();
+  await other.addInitScript(() => delete Navigator.prototype.serviceWorker);
+  await other.goto(`${site}/playground/`);
+  const box = other.locator(".workbench textarea");
+  await box.waitFor({ timeout: 60_000 });
+  await box.fill("Ana");
+  await button(other.locator(".workbench"), "Run").click();
+  await other.getByText("Hello, Ana!").waitFor({ timeout: 60_000 });
+  await strict.close();
 });
 
 await test("no page reported an error", async () => expect(!errors.length, errors.join("\n")));

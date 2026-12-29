@@ -2,10 +2,22 @@
 const version = new URL(self.location.href).searchParams.get("v");
 const LIMIT = 100_000;
 
-let control = null; // shared memory used to wait for typed answers
-let bytes = null;
+const tab = Math.random().toString(36).slice(2);
+let asked = 0;
 let answers = null; // answers supplied in advance, or null to ask the person
 let written = 0;
+
+/** Ask input-worker.js something and pause until it replies. Null when it is not there. */
+function request(path) {
+  const call = new XMLHttpRequest();
+  call.open("GET", `/__input/${path}`, false);
+  try {
+    call.send();
+  } catch {
+    return null;
+  }
+  return call.getResponseHeader("X-Input") ? call : null;
+}
 
 const HARNESS = `
 import linecache, sys, traceback
@@ -35,12 +47,13 @@ function answer() {
     self.postMessage({ type: "write", stream: "typed", text });
     return text;
   }
-  if (!control) return undefined;
-  Atomics.store(control, 0, 0);
-  self.postMessage({ type: "ask" });
-  Atomics.wait(control, 0, 0);
-  const typed = bytes.slice(0, Atomics.load(control, 1));
-  return new TextDecoder().decode(new Uint8Array(typed)) + "\n";
+  const id = `${tab}-${++asked}`;
+  self.postMessage({ type: "ask", id });
+  for (;;) {
+    const reply = request(`ask?id=${id}`);
+    if (!reply) return undefined;
+    if (reply.status === 200) return reply.responseText + "\n";
+  }
 }
 
 const send = (stream) => {
@@ -69,17 +82,13 @@ const starting = (async () => {
 })();
 
 starting.then(
-  (python) => self.postMessage({ type: "ready", version: python.runPython("sys.version.split()[0]") }),
+  (python) => self.postMessage({ type: "ready", asks: request("test") !== null }),
   (error) => self.postMessage({ type: "failed", message: String(error) }),
 );
 
 self.onmessage = async ({ data }) => {
   const python = await starting;
   written = 0;
-  if (data.memory) {
-    control = new Int32Array(data.memory, 0, 2);
-    bytes = new Uint8Array(data.memory, 8);
-  }
   answers = data.answers;
   try {
     if (data.type === "trace") {

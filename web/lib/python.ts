@@ -11,10 +11,11 @@ type Job = {
 };
 
 /** True when a running program can pause and wait for a typed answer. */
-export const canAsk = () => typeof SharedArrayBuffer !== "undefined" && globalThis.crossOriginIsolated;
+export const canAsk = () => asks ?? "serviceWorker" in navigator;
 
 let worker: Worker | null = null;
-let memory: SharedArrayBuffer | null = null;
+let asks: boolean | null = null;
+let question = "";
 let job: Job | null = null;
 let count = 0;
 let failure = "";
@@ -30,13 +31,38 @@ export const engine = {
 };
 const changed = () => watchers.forEach((listener) => listener());
 
+/** Start the helper that carries typed answers. Without it, programs still run. */
+async function connect() {
+  if (!("serviceWorker" in navigator)) return;
+  try {
+    await navigator.serviceWorker.register("/input-worker.js");
+    const { active } = await navigator.serviceWorker.ready;
+    if (navigator.serviceWorker.controller) return;
+    await new Promise<void>((done) => {
+      navigator.serviceWorker.addEventListener("controllerchange", () => done(), { once: true });
+      setTimeout(done, 3000);
+      active?.postMessage("claim");
+    });
+  } catch {
+    // Private windows can refuse. Learners then type their answers before running.
+  }
+}
+let connected: Promise<void> | null = null;
+
+/** Python must start after the helper, or the helper cannot see its questions. */
+async function send(message: object) {
+  const id = job?.id;
+  await (connected ??= connect());
+  if (job?.id === id) start().postMessage(message);
+}
+
 function start(): Worker {
   if (worker) return worker;
   worker = new Worker(`/py-worker.js?v=${process.env.NEXT_PUBLIC_PYODIDE}`, { type: "module" });
-  memory = canAsk() ? new SharedArrayBuffer(8 + 65536) : null;
   worker.onmessage = ({ data }) => {
     if (data.type === "ready") {
       ready = true;
+      asks = data.asks;
       failure = "";
       changed();
     } else if (data.type === "failed") {
@@ -45,7 +71,10 @@ function start(): Worker {
       end({ ok: false });
       reset();
     } else if (data.type === "write") job?.write(data.text, data.stream);
-    else if (data.type === "ask") job?.ask?.();
+    else if (data.type === "ask") {
+      question = data.id;
+      job?.ask?.();
+    }
     else if (data.type === "flood") stop("Stopped: the program printed too much text.");
     else if (data.type === "done" && data.id === job?.id) end(data);
   };
@@ -67,7 +96,7 @@ function reset() {
 }
 
 /** Load Python early, so that the first run starts quickly. */
-export const warmUp = () => void start();
+export const warmUp = () => void (connected ??= connect()).then(start);
 
 export function stop(message = "Stopped.") {
   if (!job) return;
@@ -77,13 +106,7 @@ export function stop(message = "Stopped.") {
 }
 
 export function reply(text: string) {
-  if (!memory) return;
-  const control = new Int32Array(memory, 0, 2);
-  const data = new TextEncoder().encode(text).slice(0, 65536);
-  new Uint8Array(memory, 8).set(data);
-  Atomics.store(control, 1, data.length);
-  Atomics.store(control, 0, 1);
-  Atomics.notify(control, 0);
+  void fetch(`/__input/answer?id=${question}`, { method: "POST", body: text });
 }
 
 function submit(
@@ -93,7 +116,7 @@ function submit(
   stop("Stopped, because another program was started.");
   return new Promise<{ ok: boolean; stopped?: boolean; steps?: Step[] }>((finish) => {
     job = { id: ++count, finish, ...handlers };
-    start().postMessage({ ...message, id: job.id, memory });
+    void send({ ...message, id: job.id });
   });
 }
 
@@ -127,8 +150,25 @@ export type Verdict =
   | { ok: true; message: string }
   | { ok: false; message: string; answers?: string[]; expected?: string; actual?: string };
 
+/** Wait until Python has loaded, so a slow connection does not use up a program's time. */
+async function loaded() {
+  await (connected ??= connect());
+  failure = "";
+  start();
+  await new Promise<void>((done) => {
+    const look = () => {
+      if (!ready && !failure) return;
+      forget();
+      done();
+    };
+    const forget = engine.watch(look);
+    look();
+  });
+}
+
 async function capture(code: string, answers: string[]) {
   let text = "";
+  await loaded();
   const timer = setTimeout(() => stop("Stopped: the program ran for more than 10 seconds."), 10_000);
   const result = await run(code, { answers, write: (part) => (text += part) });
   clearTimeout(timer);
@@ -145,7 +185,6 @@ const tidy = (text: string, lines: number | null) =>
 
 /** Compare a program with the reference solution, using the same answers for both. */
 export async function check(code: string, solution: string, checks: Checks): Promise<Verdict> {
-  start();
   for (const variant of checks.replace) {
     const change = (source: string) =>
       Object.entries(variant).reduce((text, [from, to]) => text.replaceAll(from, to), source);

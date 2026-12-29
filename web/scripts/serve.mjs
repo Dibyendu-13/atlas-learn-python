@@ -37,8 +37,6 @@ createServer((request, response) => {
     "Content-Length": end - start + 1,
     ...(range ? { "Content-Range": `bytes ${start}-${end}/${size}` } : {}),
     "Content-Type": types[extname(file)] ?? "application/octet-stream",
-    "Cross-Origin-Opener-Policy": "same-origin",
-    "Cross-Origin-Embedder-Policy": "require-corp",
   });
   createReadStream(file, { start, end }).pipe(response);
 }).listen(port, "127.0.0.1", () => console.log(`Open http://localhost:${port}`));
