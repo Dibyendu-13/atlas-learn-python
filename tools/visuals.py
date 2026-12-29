@@ -140,6 +140,8 @@ def memory(visual: dict) -> str:
         rows = max(len(state["names"]), len(state["objects"]))
         position = {}
         for index, (key, (kind, value)) in enumerate(state["objects"].items()):
+            if len(str(value)) > 26:
+                raise ValueError(f"memory value is over 26 characters: {value}")
             top = y + index * 70
             position[key] = top + 27
             used = key in state["names"].values()
@@ -147,7 +149,7 @@ def memory(visual: dict) -> str:
                 box(480, top, 440, 54, GREEN if used else LINE, dash="" if used else "6 5")
             )
             parts.append(text(500, top + 34, kind, 16, MUTED))
-            parts.append(text(580, top + 34, value, 19, TEXT if used else MUTED, mono=True))
+            parts.append(text(608, top + 34, value, 19, TEXT if used else MUTED, mono=True))
         for index, (name, target) in enumerate(state["names"].items()):
             top = y + index * 70
             parts.append(box(MARGIN + 20, top + 4, 230, 46, BLUE))
@@ -255,10 +257,11 @@ body {{ padding: 20px 24px; font-size: 16px; }} h1 {{ font-size: 21px; margin: 0
 .grid {{ display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; }}
 .panel {{ background: {PANEL}; border: 1px solid {LINE}; border-radius: 10px; padding: 14px; }}
 .panel h2 {{ margin: 0 0 8px; font-size: 14px; color: {MUTED}; font-weight: 600; }}
-.code div {{ font: 16px/1.7 {MONO}; white-space: pre; padding: 0 8px; border-radius: 4px;
-  border-left: 4px solid transparent; overflow-x: auto; }}
+.code div {{ font: 16px/1.7 {MONO}; white-space: pre-wrap; overflow-wrap: anywhere;
+  padding: 0 8px 0 calc(8px + 2em); text-indent: -2em; border-radius: 4px;
+  border-left: 4px solid transparent; }}
 .code div.now {{ background: #33331f; border-left-color: {YELLOW}; }}
-.code b {{ display: inline-block; width: 2em; color: {MUTED}; font-weight: 400; }}
+.code b {{ display: inline-block; width: 2em; text-indent: 0; color: {MUTED}; font-weight: 400; }}
 .frame {{ border: 1px solid {LINE}; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }}
 .frame.top {{ border-color: {BLUE}; }} .frame h3 {{ font-size: 14px; margin: 0 0 6px; }}
 .name {{ display: grid; grid-template-columns: 9em 1fr; gap: 8px; font: 15px/1.7 {MONO}; }}

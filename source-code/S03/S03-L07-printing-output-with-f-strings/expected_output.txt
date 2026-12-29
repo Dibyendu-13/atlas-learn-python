@@ -1,0 +1,7 @@
+Our 24 panels made 31.746 kWh ( 1.3227499999999999 each ).
+Our 24 panels made 31.7 kWh (1.32 each).
+Energy this year: 11,587.3 kWh
+Money saved: 2,780.95
+Shown: 3.33
+Three shares: 10.00
+share=3.3333333333333335

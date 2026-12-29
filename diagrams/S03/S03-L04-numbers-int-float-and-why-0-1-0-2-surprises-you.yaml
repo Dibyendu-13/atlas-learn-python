@@ -1,0 +1,43 @@
+- id: V1
+  kind: compare
+  title: "Counting, measuring or labeling?"
+  alt: "Three columns. Counting uses int: whole numbers, always exact, such as 48 passengers. Measuring uses float: has a decimal point, very close but approximate, such as 12.5 kilometers. Labeling uses text: codes and phone numbers, in quotation marks, no arithmetic."
+  columns:
+    - title: "Count: int"
+      items:
+        - "Whole numbers"
+        - "Always exact"
+        - "passengers = 48"
+    - title: "Measure: float"
+      color: yellow
+      items:
+        - "Has a decimal point"
+        - "Very close, not always exact"
+        - "distance_km = 12.5"
+    - title: "Label: text"
+      color: green
+      items:
+        - "Codes, phone numbers"
+        - "No arithmetic; zeros at the front matter"
+        - "code = \"007\""
+- id: V2
+  kind: flow
+  title: "What happens to 0.1"
+  alt: "Three stages joined by arrows. You type 0.1. The computer stores the nearest value it can build from halves, quarters, eighths and so on, slightly more than 0.1. Print shows the shortest decimal that leads back to it, 0.1."
+  nodes:
+    - {label: "You type", sub: "0.1"}
+    - {label: "Python stores", sub: "the nearest binary value: 0.10000000000000000555…", color: yellow}
+    - {label: "print shows", sub: "the shortest decimal that leads back to it: 0.1", color: green}
+- id: V3
+  kind: trace
+  title: "Step through the leaking tap"
+  alt: "A total grows by 0.1 three times. It shows 0.1, then 0.2, then 0.30000000000000004. Rounding to two places for display prints 0.3, while the total itself stays unchanged."
+  code: |
+    leaked = 0.0
+    leaked = leaked + 0.1
+    print("Hour 1:", leaked)
+    leaked = leaked + 0.1
+    print("Hour 2:", leaked)
+    leaked = leaked + 0.1
+    print("Hour 3:", leaked)
+    print("For the report:", round(leaked, 2))

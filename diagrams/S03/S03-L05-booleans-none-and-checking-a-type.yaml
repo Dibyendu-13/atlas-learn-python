@@ -1,0 +1,24 @@
+- id: V1
+  kind: memory
+  title: "Four objects that people mix up"
+  alt: "Four names, each pointing to its own object. children points to the integer 0, nickname to empty text of type str, is_member to the Boolean False, and birthday to None of type NoneType."
+  states:
+    - names: {children: zero, nickname: empty, is_member: no_answer, birthday: nothing}
+      objects:
+        zero: [int, "0   the answer is none"]
+        empty: [str, "\"\"   text, but empty"]
+        no_answer: [bool, "False   the answer is no"]
+        nothing: [NoneType, " None   no answer yet"]
+- id: V2
+  kind: trace
+  title: "Step through the sensor readings"
+  alt: "last_reading starts as None, then refers to the float -18.5, then to -17.0. A Boolean, too_warm, is calculated by asking whether the reading is greater than -18 and becomes True."
+  code: |
+    last_reading = None
+    door_open = False
+    print(last_reading, type(last_reading))
+    last_reading = -18.5
+    print(last_reading, type(last_reading))
+    last_reading = -17.0
+    too_warm = last_reading > -18
+    print(too_warm, type(too_warm))

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S03-L04 Numbers: int, float and why 0.1 + 0.2 surprises you</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>Numbers: int, float and a surprise</h1><div class="screen"><pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">)</span>
+</code></pre>
+<p>Your prediction?</p>
+</div></section><section class="slide"><h1>That&#x27;s not 0.3</h1><div class="screen"><pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">0.30000000000000004
+</code></pre>
+</div></section><section class="slide"><h1>Counting or measuring?</h1><div class="screen"><img src="../../diagrams/S03/S03-L04-V1.svg" alt="Three columns. Counting uses int: whole numbers, always exact, such as 48 passengers. Measuring uses float: has a decimal point, very close but approximate, such as 12.5 kilometers. Labeling uses text: codes and phone numbers, in quotation marks, no arithmetic."></div></section><section class="slide"><h1>The trouble with a third</h1><div class="screen"><p>One third in decimals: <strong>0.3333333…</strong></p>
+<p>One tenth in binary: the same problem</p>
+<ul>
+<li>Exact: a half, a quarter, an eighth</li>
+<li>Not exact: 0.1, 0.2, 0.3</li>
+</ul>
+</div></section><section class="slide"><h1>What really gets stored</h1><div class="screen"><img src="../../diagrams/S03/S03-L04-V2.svg" alt="Three stages joined by arrows. You type 0.1. The computer stores the nearest value it can build from halves, quarters, eighths and so on, slightly more than 0.1. Print shows the shortest decimal that leads back to it, 0.1."></div></section><section class="slide"><h1>Watch it appear</h1><div class="screen"><iframe src="../../diagrams/S03/S03-L04-V3.html" title="A total grows by 0.1 three times. It shows 0.1, then 0.2, then 0.30000000000000004. Rounding to two places for display prints 0.3, while the total itself stays unchanged."></iframe></div></section><section class="slide"><h1>Rounding for people</h1><div class="screen"><pre><code class="language-python"><span class="n">average_rain_mm</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">/</span> <span class="mi">3</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">average_rain_mm</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">average_rain_mm</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</code></pre>
+<pre><code class="language-output">3.3333333333333335
+3.33
+</code></pre>
+</div></section><section class="slide"><h1>Don&#x27;t round too soon</h1><div class="screen"><p>Three gauges, <strong>0.44 mm</strong> each</p>
+<ul>
+<li>Add, then round: <strong>1.3</strong></li>
+<li>Round, then add: <strong>1.2</strong></li>
+</ul>
+<p>Round <strong>once</strong>, at the <strong>end</strong></p>
+</div></section><section class="slide"><h1>Commas don&#x27;t group digits</h1><div class="screen"><pre><code class="language-python"><span class="n">city_population</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">000</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">city_population</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">(8, 100, 0)
+</code></pre>
+<p>Write <code>8_100_000</code></p>
+</div></section><section class="slide"><h1>Your turn</h1><div class="screen"><p><strong>Exercise:</strong> a rain report</p>
+<ul>
+<li>Count or measure?</li>
+<li>Where should you round?</li>
+</ul>
+</div></section><div class="speech"><div class="words" hidden><p>Here's a sum for you. Zero point one, plus zero point two. Say your answer out loud.</p>
+<p>Now let's ask Python.</p>
+</div><div class="words" hidden><p>Look at that. It's nearly zero point three, and then, a long way down the line, there's a four that nobody invited.</p>
+<p>Is Python broken? Is your computer? Neither. You'd see the same thing in most other languages. It's very tempting to decide you've found a bug. By the end of this lesson, you'll know why it happens. And you'll know what to do about it, which matters more.</p>
+</div><div class="words" hidden><p>Let's meet the two kinds of number first. An int, short for integer, is a whole number. Five passengers. Zero complaints. Ints are always exact, however large they get.</p>
+<p>A float has a decimal point. Seven point five kilos. Even three point zero is a float. It's the point that decides, not the value.</p>
+<p>How do you choose? Ask whether you're counting or measuring. You count people, and you'll never have four and a half of them. You measure distance, and no measurement is perfect anyway.</p>
+<p>And there's a third case hiding here. A phone number isn't a number at all. You'd never add two of them together. It's text that happens to be made of digits.</p>
+</div><div class="words" hidden><p>So where did that four come from? Try writing one third as a decimal. Zero point three three three three. At some point you run out of paper, and you stop. What you've got is very close to a third, but it isn't a third.</p>
+<p>There's nothing wrong with thirds. It's our way of writing them. We build fractions out of tenths and hundredths, and those pieces don't fit.</p>
+<p>Your computer builds fractions out of other pieces: halves, quarters, eighths. With those, a half is perfect. But a tenth? It doesn't fit. A tenth is to your computer what a third is to you.</p>
+</div><div class="words" hidden><p>So when you type zero point one, the computer keeps the closest value it has. It's off by a truly tiny amount. No ruler could ever find it.</p>
+<p>When you print it, Python is considerate. It shows you the shortest number that leads back to what's stored, so you see zero point one, and you never suspect a thing.</p>
+<p>Then you add two of these near misses. The result lands right beside the value that's stored for zero point three, but not on it. This time the short version won't do, and Python shows you the extra digits. The error didn't appear when we added. It was there all along.</p>
+</div><div class="words" hidden><p>A tap leaks a tenth of a liter every hour. Let's watch.</p>
+<p>After one hour, zero point one. After two, zero point two. All good. What'll the third hour say? Take a guess before I go on.</p>
+<p>There it is again. Nothing special happened in hour three. It's only that we've landed on a number whose nearest neighbor isn't the one we hoped for.</p>
+<p>And that's the annoying part. Some sums look perfect and others don't, so you can't rely on how the first few turned out.</p>
+</div><div class="words" hidden><p>What do we do about it? When a person's going to read the number, round it. Round takes a number, and how many decimal places you'd like. Here, ten millimeters of rain over three days becomes three point three three.</p>
+<p>Did average rain change? No. Round gives you a new number, and the old name stays where it was. It's the same name-tag idea as before.</p>
+<p>You can also see that division with a slash gave us a float. It always does, even for ten divided by two.</p>
+</div><div class="words" hidden><p>There's one way to turn this harmless thing into a real mistake, and that's rounding too early.</p>
+<p>Three rain gauges, each showing zero point four four. Add them up and then round, and you get one point three. Now round each of them first. Zero point four, three times. That makes one point two. We've lost rain!</p>
+<p>Float errors live a very long way after the decimal point. This mistake is in the first place after it. So keep every digit while you're calculating, and round once, at the end, when somebody's about to read it.</p>
+<p>And round has a habit you should know about. An exact half goes to the nearest even number. So two point five rounds to two, and three point five rounds to four. That's a rule, not an accident.</p>
+</div><div class="words" hidden><p>Time for a mistake. We want a population of eight million, one hundred thousand, and we've typed it the way we'd write it in a letter, with commas.</p>
+<p>There's no error. But look at the output: eight, one hundred, and zero, as three separate things. To Python, a comma separates.</p>
+<p>If you want the digits grouped, use underscores. Python skips over them, and your eyes will thank you.</p>
+<p>What about money? An invoice has to be right to the last cent, and floats can't promise that. Later on you'll learn to handle money exactly. For now, small practice amounts are fine.</p>
+</div><div class="words" hidden><p>In the exercise, you'll write a short rain report. You'll choose the right kind of number for each fact, and see for yourself what early rounding costs.</p>
+<p>After that, there are a few objects that aren't numbers or text at all. One of them stands for &quot;nothing here&quot;, and it's more useful than it sounds.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S03-L04 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

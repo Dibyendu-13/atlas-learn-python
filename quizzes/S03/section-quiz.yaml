@@ -1,0 +1,77 @@
+section: S03
+questions:
+  - prompt: "Which part of this line does Python ignore?\n\n```python\nspeed = 30  # km per hour\n```"
+    options:
+      - {text: "`# km per hour`", correct: true, why: "Everything from `#` to the end of the line is a comment for people."}
+      - {text: "`speed =`", why: "This gives the value a name, so it matters."}
+      - {text: "Nothing, because Python reads the comment too", why: "Python skips comments. They have no effect when the program runs."}
+  - prompt: "What happens when you run this file?\n\n```python broken\nprint(\"Bus\")\n    print(\"Tram\")\n```"
+    options:
+      - {text: "`Bus` appears, then an error about line 2", why: "Indentation is checked before anything runs, so `Bus` never appears."}
+      - {text: "`Bus` and `Tram` appear, because spaces are ignored", why: "Spaces at the start of a line have meaning in Python."}
+      - {text: "Nothing appears except an `IndentationError`", correct: true, why: "Line 2 is indented for no reason, and the whole file is checked first."}
+  - prompt: "What does this show?\n\n```python\nstart = 10\nfinish = start\nstart = 25\nprint(finish)\n```"
+    options:
+      - {text: "`25`, because `finish` follows `start`", why: "Names are not linked to each other. `finish` was attached to the value 10."}
+      - {text: "`10`, because only the name `start` was moved", correct: true, why: "`finish` still refers to the same value as before."}
+      - {text: "An error, because `start` was already used", why: "A name can be moved to another value at any time."}
+  - prompt: "A program needs a fixed limit of 8 passengers that never changes while it runs. Which name follows Python's conventions best?"
+    options:
+      - {text: "`MAX_PASSENGERS = 8`", correct: true, why: "Capitals with underscores tell the reader that this is a constant."}
+      - {text: "`MaxPassengers = 8`", why: "Python runs it, but this style is not used for constants."}
+      - {text: "`mp = 8`", why: "It is short, and the next reader has to guess what it means."}
+  - prompt: "Which of these names is **not** allowed by Python?"
+    options:
+      - {text: "`route_2`", why: "Digits are fine anywhere except at the start."}
+      - {text: "`_route`", why: "A name may begin with an underscore."}
+      - {text: "`2nd_route`", correct: true, why: "A name cannot begin with a digit, so this is a `SyntaxError`."}
+  - prompt: "What is the main reason that `print(0.1 + 0.2)` shows `0.30000000000000004`?"
+    options:
+      - {text: "Python has a bug in its addition", why: "The same thing happens in most languages, because of how floats are stored."}
+      - {text: "0.1 and 0.2 cannot be stored exactly as floats", correct: true, why: "Each is stored as the nearest possible value, and the tiny differences show up."}
+      - {text: "`print` adds random digits to decimal numbers", why: "The digits are not random. You get the same result every time."}
+  - prompt: "What type does `6 / 2` give?"
+    options:
+      - {text: "`int`, because the answer is a whole number", why: "`/` gives a float even when the division is exact."}
+      - {text: "`str`, because `print` shows it as text", why: "Showing a value does not change its type."}
+      - {text: "`float`, because `/` always gives one for ints", correct: true, why: "The result is `3.0`."}
+  - prompt: "A form has a question that nobody has answered yet. Which value says \"there is no answer\" most clearly?"
+    options:
+      - {text: "`None`", correct: true, why: "`None` stands for the absence of a value."}
+      - {text: "`0`", why: "Zero could be a real answer, so the two cases could not be told apart."}
+      - {text: "`\"None\"`", why: "With quotes, this is ordinary text of four characters."}
+  - prompt: "What does this show?\n\n```python\nopen_today = \"True\"\nprint(type(open_today))\n```"
+    options:
+      - {text: "`<class 'bool'>`", why: "That would need `True` without quotes."}
+      - {text: "`<class 'str'>`", correct: true, why: "The quotes make it text, whatever the text says."}
+      - {text: "`True`", why: "`type` gives the type of the value, not the value itself."}
+  - prompt: "Which conversion gives `7`?"
+    options:
+      - {text: "`int(\"7.9\")`", why: "This raises a `ValueError`: the text is not a whole number."}
+      - {text: "`round(7.9)`", why: "This gives 8, the nearest whole number."}
+      - {text: "`int(7.9)`", correct: true, why: "Converting a float with `int` cuts off the decimals."}
+  - prompt: "`fare = 1249.5`. Which line prints `Fare: 1,249.50`?"
+    options:
+      - {text: "`print(\"Fare: {fare:,.2f}\")`", why: "Without the `f` before the quote, the braces are printed as they are."}
+      - {text: "`print(f\"Fare: {fare:,.2f}\")`", correct: true, why: "The comma separates thousands and `.2f` shows two decimals."}
+      - {text: "`print(f\"Fare: {fare:.2f}\")`", why: "This shows 1249.50, without the comma."}
+  - prompt: "The person types `8`. What does this show after the prompt?\n\n```python\nstops = input(\"Stops? \")\nprint(stops * 2)\n```"
+    options:
+      - {text: "`88`", correct: true, why: "`input()` returned the text `\"8\"`, and `*` repeats text."}
+      - {text: "`16`", why: "That needs `int(input(\"Stops? \"))`."}
+      - {text: "A `TypeError`", why: "Multiplying text by a whole number is allowed. It repeats the text."}
+  - prompt: "A traceback ends with `NameError: name 'tickt' is not defined. Did you mean: 'ticket'?` What is the most likely cause?"
+    options:
+      - {text: "The value of `ticket` has the wrong type", why: "A wrong type would give a `TypeError` or a `ValueError`."}
+      - {text: "The program needs to be installed again", why: "The message is about one name in your own code."}
+      - {text: "A name was misspelled where it was used", correct: true, why: "Python knows `ticket`, but not `tickt`."}
+  - prompt: "This program stops on line 3. Which line should you change?\n\n```python\nweight = \"12 kg\"\nboxes = 5\ntotal = float(weight) * boxes\n```"
+    options:
+      - {text: "Line 3, by removing `float`", why: "That gives the text repeated five times, not a weight."}
+      - {text: "Line 1, where the unit is part of the text", correct: true, why: "`float` cannot read `12 kg`. The cause is where the text was created."}
+      - {text: "Line 2, by putting quotes around the 5", why: "`boxes` is a number already, and it should stay one."}
+  - prompt: "Three people split 20.00, and each share is rounded to 6.67. What is true?"
+    options:
+      - {text: "They collect 20.01, so the group needs a rule for the cent", correct: true, why: "3 × 6.67 is 20.01. Rounding can miss in both directions."}
+      - {text: "They collect exactly 20.00, because `round` corrects it", why: "`round` looks at one share. It does not know about the total."}
+      - {text: "The program has a bug, because 20 can be divided by 3", why: "20 / 3 has endless decimals, so no equal share in whole cents exists."}

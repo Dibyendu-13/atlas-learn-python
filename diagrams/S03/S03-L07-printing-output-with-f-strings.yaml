@@ -1,0 +1,19 @@
+- id: V1
+  kind: flow
+  title: 'The parts of f"{energy:.2f}"'
+  alt: "Four boxes in order: the letter f before the quote turns on the gaps, the name energy says what to show, the colon separates, and .2f says to show two digits after the point."
+  nodes:
+    - {label: 'f before "', sub: "look for gaps in this text"}
+    - {label: "energy", sub: "WHAT to show: a name or a calculation"}
+    - {label: ":", sub: "optional divider"}
+    - {label: ".2f", sub: "HOW to show it: two digits after the point", color: yellow}
+- id: V2
+  kind: trace
+  title: "Showing is not changing"
+  alt: "Five lines run one at a time. share is 3.3333333333333335. The output shows 3.33 but share keeps its long value, so three shares print as 10.00. A rounded share is a new number, 3.33, and three of those print as 9.99."
+  code: |
+    share = 10 / 3
+    print(f"Shown: {share:.2f}")
+    print(f"Three shares: {share * 3:.2f}")
+    rounded = round(share, 2)
+    print(f"Rounded: {rounded * 3:.2f}")

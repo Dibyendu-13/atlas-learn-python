@@ -1,0 +1,30 @@
+- id: V1
+  kind: compare
+  title: "Four kinds of line in a Python file"
+  alt: "Two columns. Lines that Python skips: blank lines, which separate ideas, and comments, which start with a hash sign. Lines that Python follows: statements at the left edge, reached in order from top to bottom, and indented statements, which belong to the header above them."
+  columns:
+    - title: "Python skips"
+      items:
+        - "Blank line: separates ideas for people"
+        - "Comment: starts with # and is a note for people"
+    - title: "Python follows"
+      color: yellow
+      items:
+        - "Statement at the left edge: reached in order, top to bottom"
+        - "Indented statement: belongs to the header above it, the line ending with a colon"
+- id: V2
+  kind: trace
+  title: "Step through the harbor notice"
+  alt: "A program with a wind speed of 35. The condition, more than 40, is not met, so both indented lines are skipped and the final update line runs. Comments and blank lines are never highlighted."
+  code: |
+    # Notice board for the harbor office
+    wind_speed = 35  # knots
+
+    print("Ferry to Elm Island")
+
+    # Above 40 knots the crew may not dock
+    if wind_speed > 40:
+        print("Sailing canceled")
+        print("Refunds at the ticket office")
+
+    print("Next update at 14:00")

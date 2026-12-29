@@ -1,0 +1,38 @@
+lecture: S03-L08
+questions:
+  - prompt: "Someone types `15` and presses Enter. What is `age`?\n\n```python\nage = input(\"Age? \")\n```"
+    options:
+      - text: "The number `15`"
+        why: "`input()` never returns a number. You must convert the text yourself."
+      - text: "The text `\"15\"`"
+        correct: true
+        why: "`input()` always returns a string, whatever was typed."
+      - text: "Text or a number, depending on what was typed"
+        why: "The type never depends on the answer. It is always `str`."
+  - prompt: "In `int(input(\"Boxes? \"))`, what happens first?"
+    options:
+      - text: "`int` prepares to accept only digits from the keyboard"
+        why: "`int` has no effect on typing. It receives finished text afterwards."
+      - text: "`int` converts the prompt `\"Boxes? \"` to a number"
+        why: "The prompt is only shown. It is the typed answer that is converted."
+      - text: "`input` shows the prompt and waits for a line of text"
+        correct: true
+        why: "The inner brackets run first, and their result is passed to `int`."
+  - prompt: "A person enters `2.5` for a rope length in meters. Which line works and keeps the full value?"
+    options:
+      - text: "`length = float(input(\"Length? \"))`"
+        correct: true
+        why: "`float` reads decimal text and keeps the 2.5."
+      - text: "`length = int(input(\"Length? \"))`"
+        why: "`int` cannot read the text `\"2.5\"` and raises a `ValueError`."
+      - text: "`length = int(float(input(\"Length? \")))`"
+        why: "This works, but it cuts the length to 2."
+  - prompt: "You run a program. The terminal shows nothing, and the program does not end. The first line is `code = input()`. What is happening?"
+    options:
+      - text: "It crashed without showing any message"
+        why: "A crash ends the program and shows a traceback."
+      - text: "It is waiting for someone to type a line"
+        correct: true
+        why: "There is no prompt, so it waits in silence. Add one."
+      - text: "It needs a conversion before it can continue"
+        why: "Converting is optional and would happen after the answer arrives."

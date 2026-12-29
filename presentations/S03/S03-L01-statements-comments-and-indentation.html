@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S03-L01 Statements, comments and indentation</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>Statements, comments and indentation</h1><div class="screen"><p>Four spaces can change what a program does</p>
+</div></section><section class="slide"><h1>Four kinds of line</h1><div class="screen"><img src="../../diagrams/S03/S03-L01-V1.svg" alt="Two columns. Lines that Python skips: blank lines, which separate ideas, and comments, which start with a hash sign. Lines that Python follows: statements at the left edge, reached in order from top to bottom, and indented statements, which belong to the header above them."></div></section><section class="slide"><h1>Comments talk to people</h1><div class="screen"><pre><code class="language-python"><span class="n">wind_speed</span> <span class="o">=</span> <span class="mi">45</span>  <span class="c1"># knots</span>
+
+<span class="c1"># Above 40 knots the crew may not dock</span>
+</code></pre>
+<ul>
+<li><strong>Weak:</strong> repeats the code</li>
+<li><strong>Strong:</strong> gives a reason, a unit or a source</li>
+</ul>
+</div></section><section class="slide"><h1>Read the shape</h1><div class="screen"><pre><code class="language-python"><span class="n">wind_speed</span> <span class="o">=</span> <span class="mi">35</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ferry to Elm Island"</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">wind_speed</span> <span class="o">&gt;</span> <span class="mi">40</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Sailing canceled"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Refunds at the ticket office"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Next update at 14:00"</span><span class="p">)</span>
+</code></pre>
+</div></section><section class="slide"><h1>Watch the block get skipped</h1><div class="screen"><iframe src="../../diagrams/S03/S03-L01-V2.html" title="A program with a wind speed of 35. The condition, more than 40, is not met, so both indented lines are skipped and the final update line runs. Comments and blank lines are never highlighted."></iframe></div></section><section class="slide"><h1>The mistake Python catches</h1><div class="screen"><pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="s2">"Doors open at 18:00"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Show starts at 19:00"</span><span class="p">)</span>
+</code></pre>
+<p><code>IndentationError: unexpected indent</code></p>
+</div></section><section class="slide"><h1>The mistake Python can&#x27;t catch</h1><div class="screen"><pre><code class="language-python"><span class="n">wind_speed</span> <span class="o">=</span> <span class="mi">35</span>
+<span class="k">if</span> <span class="n">wind_speed</span> <span class="o">&gt;</span> <span class="mi">40</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Sailing canceled"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Next update at 14:00"</span><span class="p">)</span>
+</code></pre>
+<p>Valid. Runs. <strong>Prints nothing.</strong></p>
+</div></section><section class="slide"><h1>Your turn</h1><div class="screen"><p><strong>Exercise:</strong> repair a museum notice</p>
+<ol>
+<li>Look at the left edge</li>
+<li>Decide who owns each line</li>
+<li>Then run it</li>
+</ol>
+</div></section><div class="speech"><div class="words" hidden><p>A small harbor has a program that shows ferry news. It's been fine for months. Then somebody tidies the file and nudges the last line a little to the right. Four spaces. Nothing else changes.</p>
+<p>From that day on, passengers stop seeing the time of the next update. There's no crash and no error message. The line has gone quiet, and nobody can work out why.</p>
+<p>By the end of this lesson you'll be able to spot that problem without running the program at all.</p>
+</div><div class="words" hidden><p>Start with a wide view. Open any Python file, and each line you see is one of four kinds.</p>
+<p>Some lines are blank. They give your eyes a rest, and Python skips them. Some are comments, which are notes for people, and Python skips those too.</p>
+<p>The rest are statements. A statement is one complete instruction: show this text, remember this number. And statements come in two kinds. Some begin at the left edge. Others are pushed to the right, and those belong to a line above them.</p>
+<p>So half of reading a file is looking at its left edge. You don't have to know every word to do that.</p>
+</div><div class="words" hidden><p>Here's the harbor file. A hash sign starts a comment, and Python ignores everything after it on that line.</p>
+<p>Look at what these two comments give you. The first says the wind is measured in knots. You'd never get that from the number alone. The second explains why the limit exists at all. That's a comment doing its job.</p>
+<p>What would a poor one look like? Imagine a line that prints a title, and above it a note saying &quot;print the title&quot;. You could see that already. Worse, when the code changes and the note doesn't, now you have two stories, and you don't know which to believe.</p>
+</div><div class="words" hidden><p>Now look at the left edge of this program and find the line that ends with a colon. That's a header. A colon at the end is a promise: something that belongs to me is coming next.</p>
+<p>Under it, two lines are set in by four spaces. They're the block, and the header controls them. Then the last line comes back to the left, and that's what closes the block. There's no closing symbol. Moving back is the signal.</p>
+<p>You won't write an if statement until section five, so don't worry about the details. All I want you to notice is ownership. Which lines does the if own? The canceled message and the refunds message. That's all.</p>
+<p>So with a wind of thirty-five, what'll appear? Take a moment and decide.</p>
+</div><div class="words" hidden><p>Let's step through. The wind speed is set. The ferry title appears. Now Python asks its question: is thirty-five more than forty? It isn't.</p>
+<p>Watch where the highlight goes. It leaps over both indented lines and lands on the last one. The block is skipped as a unit, and the update still appears, since it was never part of the block.</p>
+<p>Did you notice what else the highlight ignored? The comment. It never stopped there, not even for a moment.</p>
+<p>If you change the wind to forty-five, all four messages appear. Try that yourself when we're done.</p>
+</div><div class="words" hidden><p>Let's break something. Here's a theater notice, and I've let the second line drift to the right. There's no header above it, so there's no reason for it to be there.</p>
+<p>Run it, and Python says &quot;unexpected indent&quot;, along with the line number. And look: the doors message didn't appear either. Python checks the layout while it's reading the file, before it performs a single line.</p>
+<p>The opposite can happen too. If you write a header and forget to indent the next line, Python tells you it expected an indented block. Both messages are friendly once you know that word, block.</p>
+</div><div class="words" hidden><p>Now back to our harbor. Here's the tidied version. The update line has slipped inside the block, so it only appears when a sailing is canceled. On a calm day, silence.</p>
+<p>Python has no complaint, because this is a perfectly good program. It's a different program from the one they wanted.</p>
+<p>So when a line isn't running and you can't see why, check its left edge first. Ask: should this happen every time, or only when the condition's true? That question finds a lot of bugs.</p>
+</div><div class="words" hidden><p>In the exercise, you'll repair a notice for a museum. One line's been switched off, and another is in the wrong block. Work out what's wrong by reading, and use the run to confirm it.</p>
+<p>You've also seen lines like &quot;wind speed equals thirty-five&quot; a few times now. It looks as if the number goes into a box with a label on it. That picture's popular, and it'll mislead you. Next, we'll replace it with a better one.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S03-L01 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

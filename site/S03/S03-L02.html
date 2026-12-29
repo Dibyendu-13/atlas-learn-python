@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Variables are name tags, not boxes · S03-L02</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+.shell { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 100vh; }
+nav { background: #182235; border-right: 1px solid #33425C; padding: 20px; font-size: 15px; }
+nav .inner { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; }
+nav a { display: block; padding: 7px 10px; color: inherit; text-decoration: none; border-radius: 6px; }
+nav a:hover { background: #33425C; } nav a.here { color: #FFD343; font-weight: 600; }
+nav a.done::after { content: " ✓"; color: #5FD38D; }
+main { max-width: 860px; padding: 40px 48px 80px; }
+h1 { font-size: 36px; line-height: 1.2; margin: 0 0 8px; } h2 { margin: 2.2em 0 .6em; font-size: 26px; }
+h3 { margin: 1.6em 0 .4em; font-size: 20px; } .meta { color: #A9B6C9; margin-top: 0; }
+img { max-width: 100%; display: block; margin: 24px 0; } figure { margin: 24px 0; }
+iframe.demo { width: 100%; height: 560px; border: 1px solid #33425C; border-radius: 10px; }
+figcaption { font-size: 15px; color: #A9B6C9; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid #33425C; padding: 8px 12px; text-align: left; vertical-align: top; }
+th { background: #182235; } blockquote { margin: 20px 0; padding: 2px 20px; background: #182235;
+  border-radius: 8px; }
+details { background: #182235; border-radius: 8px; padding: 12px 18px; margin: 12px 0; }
+summary { cursor: pointer; font-weight: 600; }
+fieldset { border: 1px solid #33425C; border-radius: 10px; margin: 20px 0; padding: 16px 20px; }
+fieldset label { display: block; padding: 8px; border-radius: 6px; cursor: pointer; }
+fieldset label:hover { background: #182235; } .why { display: block; font-size: 16px; margin: 4px 0 0 28px; }
+[hidden] { display: none !important; }
+.right .why { color: #5FD38D; } .wrong .why { color: #FF7B7B; }
+.ends { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; }
+pre.source { max-height: 480px; } fieldset pre { margin: 12px 0; }
+@media (max-width: 860px) { .shell { display: block; } nav .inner { position: static; max-height: 220px; }
+  main { padding: 24px 20px 60px; } }
+</style></head>
+<body><div class="shell"><nav aria-label="Section"><div class="inner"><a href="../index.html">All sections</a><strong>S03</strong><a href="S03-L01.html" data-id="S03-L01">Statements, comments and indentation</a><a href="S03-L02.html" data-id="S03-L02" class="here" aria-current="page">Variables are name tags, not boxes</a><a href="S03-L03.html" data-id="S03-L03">Naming conventions and constants</a><a href="S03-L04.html" data-id="S03-L04">Numbers: int, float and why 0.1 + 0.2 surprises you</a><a href="S03-L05.html" data-id="S03-L05">Booleans, None and checking a type</a><a href="S03-L06.html" data-id="S03-L06">Converting between types</a><a href="S03-L07.html" data-id="S03-L07">Printing output with f-strings</a><a href="S03-L08.html" data-id="S03-L08">Reading input from the user</a><a href="S03-L09.html" data-id="S03-L09">Reading your first error messages</a><a href="S03-L10.html" data-id="S03-L10">Build together: a tip splitter</a><a href="S03-quiz.html" data-id="S03-quiz">Section assessment</a></div></nav><main><h1>Variables are name tags, not boxes</h1><p class="meta">S03-L02 · about 9 minutes of slides · <a href="../../presentations/S03/S03-L02-variables-are-name-tags-not-boxes.html">Open the slides and narration</a></p><h2>In one minute</h2>
+<p>A <strong>variable</strong> is a name that refers to an <strong>object</strong>, which is a value such as a number or a piece of text. The <code>=</code> sign ties the name on its left to the object on its right. Using <code>=</code> again moves the name to a different object; it does not change the old one. If two names refer to the same object, moving one of them leaves the other where it was.</p>
+<h2>The problem</h2>
+<p>A game keeps a record score. Before a new match, it notes the score to beat. Then the record improves.</p>
+<pre><code class="language-python"><span class="n">high_score</span> <span class="o">=</span> <span class="mi">120</span>
+<span class="n">score_to_beat</span> <span class="o">=</span> <span class="n">high_score</span>
+<span class="n">high_score</span> <span class="o">=</span> <span class="mi">150</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">score_to_beat</span><span class="p">)</span>
+</code></pre>
+<p>Does this print 120 or 150? Line 2 says that <code>score_to_beat</code> equals <code>high_score</code>, so perhaps it follows along. Or perhaps it does not.</p>
+<p>If you have to guess here, you will have to guess in every program you write. You need a picture that always gives the right answer.</p>
+<h2>The idea</h2>
+<p>A common picture is a box: the variable is the box, and the value goes inside. It works for one variable, then causes trouble with two. Here is a better one.</p>
+<p><strong>A variable is a name tag tied to an object.</strong> The object exists in the computer's memory. The tag is a way to find it. One object can have several tags, and a tag can be untied and tied to something else.</p>
+<p><img src="../../diagrams/S03/S03-L02-V1.svg" alt="The name a refers to 4, then a and b both refer to 4, then a moves to 10 while b stays on 4" /></p>
+<p>Read the picture from top to bottom:</p>
+<ol>
+<li><code>a = 4</code> creates the tag <code>a</code> and ties it to the object 4.</li>
+<li><code>b = a</code> finds the object that <code>a</code> refers to, and ties a second tag to it. Nothing was copied, and <code>b</code> was not connected to <code>a</code>. Both refer to the same 4.</li>
+<li><code>a = 10</code> moves the tag <code>a</code> to the object 10. Nobody touched <code>b</code>.</li>
+</ol>
+<p>Tying a name to an object is called <strong>assignment</strong>. Doing it again with the same name is called <strong>reassignment</strong>.</p>
+<p>The tag comparison has a limit. A tag moves only when you assign to that name. In section 7 you will meet objects that can be changed <em>while</em> tags are tied to them, and there the picture becomes even more useful. Numbers and text can never be changed in that way, so today every change is a tag moving.</p>
+<h3>How to read the <code>=</code> sign</h3>
+<p>In math, <code>=</code> says that two sides are equal. In Python, it is an action with two steps:</p>
+<ol>
+<li>Work out the <strong>right</strong> side, until you have one object.</li>
+<li>Tie the name on the <strong>left</strong> to that object.</li>
+</ol>
+<p>&quot;Right first, then left&quot; explains every example in this lesson. In your head, read <code>a = 10</code> as &quot;a now refers to 10&quot;.</p>
+<h2>See it work</h2>
+<p>Back to the game. Use the two steps on each line, then check.</p>
+<pre><code class="language-python"><span class="n">high_score</span> <span class="o">=</span> <span class="mi">120</span>
+<span class="n">score_to_beat</span> <span class="o">=</span> <span class="n">high_score</span>
+<span class="n">high_score</span> <span class="o">=</span> <span class="mi">150</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">score_to_beat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">high_score</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">120
+150
+</code></pre>
+<p>On line 2, the right side was worked out <em>at that moment</em>. It gave 120, and <code>score_to_beat</code> was tied to 120. Line 3 moved a different tag.</p>
+<h3>Using a name to update itself</h3>
+<pre><code class="language-python"><span class="n">visitors</span> <span class="o">=</span> <span class="mi">40</span>
+<span class="n">visitors</span> <span class="o">=</span> <span class="n">visitors</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">visitors</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">41
+</code></pre>
+<p>As math, line 2 is impossible: nothing equals itself plus one. As two steps, it makes sense. First the right side: look up <code>visitors</code>, find 40, add 1, get the object 41. Then the left: move the tag <code>visitors</code> to 41.</p>
+<p><img src="../../diagrams/S03/S03-L02-V3.svg" alt="The name visitors refers to 40, then moves to the new object 41, leaving 40 without a name" /></p>
+<p>The 40 did not turn into 41. A different object was found, and the tag moved to it. An object that no name can reach is of no use to the program, and Python can clear it away for you.</p>
+<h3>A result does not update itself</h3>
+<p>If you have used a spreadsheet, this one may surprise you.</p>
+<pre><code class="language-python"><span class="n">hours</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">hourly_rate</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="n">pay</span> <span class="o">=</span> <span class="n">hours</span> <span class="o">*</span> <span class="n">hourly_rate</span>
+<span class="n">hourly_rate</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pay</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">60
+</code></pre>
+<p>A spreadsheet cell remembers its <em>formula</em>. A Python name refers to a <em>result</em>. Line 3 worked out 60 and tied <code>pay</code> to it. To use the new rate, the program has to calculate again after line 4, with another <code>pay = hours * hourly_rate</code>.</p>
+<h2>Try it interactively</h2>
+<p>Step through the pay program with one more line at the end. Before each step, say which tag will move and which will stay.</p>
+<figure><iframe class="demo" src="../../diagrams/S03/S03-L02-V2.html" title="Step through the pay calculation" loading="lazy"></iframe><figcaption><a href="../../diagrams/S03/S03-L02-V2.html" target="_blank">Step through the pay calculation (full screen)</a></figcaption></figure>
+<p>Yellow marks the name that has moved. At the line that changes <code>hourly_rate</code>, notice that <code>pay</code> does not light up. It changes only when the program assigns to <code>pay</code> again.</p>
+<h2>Common mistakes</h2>
+<p><strong>Using a name before it exists.</strong> A tag has to be tied before you can follow it.</p>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="n">high_score</span><span class="p">)</span>
+<span class="n">high_score</span> <span class="o">=</span> <span class="mi">120</span>
+</code></pre>
+<pre><code class="language-output">Traceback (most recent call last):
+  File "example.py", line 1, in &lt;module&gt;
+    print(high_score)
+          ^^^^^^^^^^
+NameError: name 'high_score' is not defined
+</code></pre>
+<p>Line 2 does create the name, but Python had not reached it yet. Move the assignment above the first use. You will see the same <code>NameError</code> when you misspell a name.</p>
+<p><strong>Writing the assignment backwards.</strong> The name always goes on the left.</p>
+<pre><code class="language-python"><span class="mi">10</span> <span class="o">=</span> <span class="n">guests</span>
+</code></pre>
+<pre><code class="language-output">  File "example.py", line 1
+    10 = guests
+    ^^
+SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
+</code></pre>
+<p>A <em>literal</em> is a value written directly in the code, such as 10. Python can tie a name to 10, but it cannot tie 10 to a name. Here the suggestion about <code>==</code> is not what you need; swap the two sides.</p>
+<p><strong>Losing a value while trying to swap two names.</strong></p>
+<pre><code class="language-python"><span class="n">left_seat</span> <span class="o">=</span> <span class="s2">"Bruno"</span>
+<span class="n">right_seat</span> <span class="o">=</span> <span class="s2">"Hana"</span>
+<span class="n">left_seat</span> <span class="o">=</span> <span class="n">right_seat</span>
+<span class="n">right_seat</span> <span class="o">=</span> <span class="n">left_seat</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">left_seat</span><span class="p">,</span> <span class="n">right_seat</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">Hana Hana
+</code></pre>
+<p>After line 3, no tag refers to &quot;Bruno&quot;, so line 4 cannot bring him back. You will fix this in the exercise.</p>
+<h2>In industry</h2>
+<p>A frequent bug in billing and reporting code is a <strong>stale value</strong>: a total was calculated, one of its inputs changed later, and nobody calculated again. The code looks right line by line. Developers find it by asking exactly what you asked here: &quot;When was this name last assigned, and what were its inputs at that moment?&quot; A debugger, which you will meet later, shows the same view as the step-through demo.</p>
+<h2>Interview questions</h2>
+<details><summary>After <code>a = 5</code>, <code>b = a</code> and <code>a = 7</code>, what is <code>b</code>, and why?</summary>
+<ol start="5">
+<li>The assignment <code>b = a</code> made <code>b</code> refer to the object that <code>a</code> referred to at that moment. It created no lasting link between the names. Then <code>a = 7</code> tied <code>a</code> to a different object. The interviewer wants the reason, not only the number, so describe names and objects and avoid saying that &quot;the value was copied&quot;.</li>
+</ol>
+</details>
+<details><summary>Why is "a variable is a box that holds a value" a poor description of Python?</summary>
+<p>A box suggests that each variable has its own private copy. In Python, assignment never copies an object. It makes a name refer to one, so two names can refer to the same object. With numbers and text, both pictures predict the same output. With objects that can change, the box picture gives wrong predictions, and that causes real bugs.</p>
+</details>
+<h2>Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a = 4</code></td>
+<td>The name <code>a</code> refers to 4</td>
+</tr>
+<tr>
+<td><code>b = a</code></td>
+<td><code>b</code> refers to the same object as <code>a</code></td>
+</tr>
+<tr>
+<td><code>a = 10</code></td>
+<td><code>a</code> moves to 10; <code>b</code> stays</td>
+</tr>
+<tr>
+<td><code>a = a + 1</code></td>
+<td>Work out the right side, then move <code>a</code> to the result</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Right first, then left.</strong> Work out the right side, then tie the name.</p>
+<p><strong>Nothing updates itself.</strong> A name moves only when a statement assigns to it.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://docs.python.org/3/faq/programming.html">Python programming FAQ: names, objects and assignment</a>. Checked 2026-12-29.</li>
+<li>Outputs and error messages were produced by running the examples.</li>
+</ul>
+<h2>Demonstration code</h2><h3><code>main.py</code></h3><pre class="source"><code><span class="c1"># S03-L02 · Variables are name tags, not boxes</span>
+
+<span class="c1"># Two names, one object: moving high_score leaves score_to_beat alone.</span>
+<span class="n">high_score</span> <span class="o">=</span> <span class="mi">120</span>
+<span class="n">score_to_beat</span> <span class="o">=</span> <span class="n">high_score</span>
+<span class="n">high_score</span> <span class="o">=</span> <span class="mi">150</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Score to beat:"</span><span class="p">,</span> <span class="n">score_to_beat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"High score:"</span><span class="p">,</span> <span class="n">high_score</span><span class="p">)</span>
+
+<span class="c1"># The right side is worked out first, then the name moves.</span>
+<span class="n">visitors</span> <span class="o">=</span> <span class="mi">40</span>
+<span class="n">visitors</span> <span class="o">=</span> <span class="n">visitors</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Visitors:"</span><span class="p">,</span> <span class="n">visitors</span><span class="p">)</span>
+
+<span class="c1"># A name refers to a result, not to a formula.</span>
+<span class="n">hours</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">hourly_rate</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="n">pay</span> <span class="o">=</span> <span class="n">hours</span> <span class="o">*</span> <span class="n">hourly_rate</span>
+<span class="n">hourly_rate</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Not calculated again:"</span><span class="p">,</span> <span class="n">pay</span><span class="p">)</span>
+<span class="n">pay</span> <span class="o">=</span> <span class="n">hours</span> <span class="o">*</span> <span class="n">hourly_rate</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Calculated again:"</span><span class="p">,</span> <span class="n">pay</span><span class="p">)</span>
+</code></pre><h3><code>expected_output.txt</code></h3><pre class="source"><code>Score to beat: 120
+High score: 150
+Visitors: 41
+Not calculated again: 60
+Calculated again: 75
+</code></pre><h2>Practice</h2><h2>Warm-up</h2>
+<p>Write down the output before you run it. For each line, say which name moves.</p>
+<pre><code class="language-python"><span class="n">morning</span> <span class="o">=</span> <span class="mi">18</span>
+<span class="n">noon</span> <span class="o">=</span> <span class="n">morning</span>
+<span class="n">morning</span> <span class="o">=</span> <span class="mi">15</span>
+<span class="n">evening</span> <span class="o">=</span> <span class="n">noon</span> <span class="o">+</span> <span class="n">morning</span>
+<span class="n">noon</span> <span class="o">=</span> <span class="mi">26</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">morning</span><span class="p">,</span> <span class="n">noon</span><span class="p">,</span> <span class="n">evening</span><span class="p">)</span>
+</code></pre>
+<h2>Main exercise</h2>
+<p>Two people want to change seats, but this attempt loses one of them:</p>
+<pre><code class="language-python"><span class="n">left_seat</span> <span class="o">=</span> <span class="s2">"Bruno"</span>
+<span class="n">right_seat</span> <span class="o">=</span> <span class="s2">"Hana"</span>
+<span class="n">left_seat</span> <span class="o">=</span> <span class="n">right_seat</span>
+<span class="n">right_seat</span> <span class="o">=</span> <span class="n">left_seat</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">left_seat</span><span class="p">,</span> <span class="n">right_seat</span><span class="p">)</span>
+</code></pre>
+<ol>
+<li>Draw the names and objects after <strong>each</strong> line. Mark the line after which no name refers to &quot;Bruno&quot;.</li>
+<li>Open <code>starter.py</code> and make the swap work. The output should be:</li>
+</ol>
+<pre><code class="language-text">Hana Bruno
+</code></pre>
+<p>Rules:</p>
+<ul>
+<li>Do not type <code>&quot;Bruno&quot;</code> or <code>&quot;Hana&quot;</code> a second time. Your lines must work for any two people.</li>
+<li>Do not change the <code>print</code> line.</li>
+</ul>
+<p>Then test your lines: change the two names at the top to any others and run it again.</p>
+<h2>Stretch</h2>
+<p>Three friends move one seat to the right, and the person at the right end walks around to the left. So <code>&quot;Ada&quot;, &quot;Ben&quot;, &quot;Chloe&quot;</code> becomes <code>&quot;Chloe&quot;, &quot;Ada&quot;, &quot;Ben&quot;</code>.</p>
+<pre><code class="language-python"><span class="n">seat_1</span> <span class="o">=</span> <span class="s2">"Ada"</span>
+<span class="n">seat_2</span> <span class="o">=</span> <span class="s2">"Ben"</span>
+<span class="n">seat_3</span> <span class="o">=</span> <span class="s2">"Chloe"</span>
+</code></pre>
+<p>Do it with only <strong>one</strong> extra name. The order of your lines matters: before you move a name away from a person, ask whether another name still refers to that person.</p>
+<h2>Hints</h2>
+<details><summary>Hint 1: the warm-up</summary>
+<p>Work out the right side using what each name refers to at that moment, not at the end.</p>
+</details>
+<details><summary>Hint 2: the main exercise</summary>
+<p>&quot;Bruno&quot; disappears because his only tag is moved. What if he had a second tag before that happened?</p>
+</details>
+<details><summary>Hint 3: the stretch</summary>
+<p>Give the person at the end an extra tag first. That frees <code>seat_3</code>. Who moves into it? Which seat does that free?</p>
+</details>
+<h3><code>starter.py</code></h3><pre class="source"><code><span class="n">left_seat</span> <span class="o">=</span> <span class="s2">"Bruno"</span>
+<span class="n">right_seat</span> <span class="o">=</span> <span class="s2">"Hana"</span>
+
+<span class="c1"># These two lines lose someone. Make the swap work for any two people.</span>
+<span class="n">left_seat</span> <span class="o">=</span> <span class="n">right_seat</span>
+<span class="n">right_seat</span> <span class="o">=</span> <span class="n">left_seat</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">left_seat</span><span class="p">,</span> <span class="n">right_seat</span><span class="p">)</span>
+</code></pre><details><summary>Show the solutions</summary><h2>Warm-up</h2>
+<pre><code class="language-python"><span class="n">morning</span> <span class="o">=</span> <span class="mi">18</span>
+<span class="n">noon</span> <span class="o">=</span> <span class="n">morning</span>
+<span class="n">morning</span> <span class="o">=</span> <span class="mi">15</span>
+<span class="n">evening</span> <span class="o">=</span> <span class="n">noon</span> <span class="o">+</span> <span class="n">morning</span>
+<span class="n">noon</span> <span class="o">=</span> <span class="mi">26</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">morning</span><span class="p">,</span> <span class="n">noon</span><span class="p">,</span> <span class="n">evening</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">15 26 33
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>After line</th>
+<th><code>morning</code></th>
+<th><code>noon</code></th>
+<th><code>evening</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>18</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>18</td>
+<td>18</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>15</td>
+<td>18</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>15</td>
+<td>18</td>
+<td>33</td>
+</tr>
+<tr>
+<td>5</td>
+<td>15</td>
+<td>26</td>
+<td>33</td>
+</tr>
+</tbody>
+</table>
+<p><code>evening</code> was worked out on line 4 as 18 + 15. Moving <code>noon</code> on line 5 does not change it.</p>
+<h2>Main exercise</h2>
+<p>In the failing version, &quot;Bruno&quot; has only one tag, <code>left_seat</code>. Line 3 moves that tag to &quot;Hana&quot;, so after line 3 no name refers to &quot;Bruno&quot;. Line 4 then follows <code>left_seat</code> and finds &quot;Hana&quot; again.</p>
+<p>The fix is to give &quot;Bruno&quot; a second tag <em>before</em> moving the first.</p>
+<pre><code class="language-python"><span class="n">left_seat</span> <span class="o">=</span> <span class="s2">"Bruno"</span>
+<span class="n">right_seat</span> <span class="o">=</span> <span class="s2">"Hana"</span>
+
+<span class="n">waiting</span> <span class="o">=</span> <span class="n">left_seat</span>
+<span class="n">left_seat</span> <span class="o">=</span> <span class="n">right_seat</span>
+<span class="n">right_seat</span> <span class="o">=</span> <span class="n">waiting</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">left_seat</span><span class="p">,</span> <span class="n">right_seat</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">Hana Bruno
+</code></pre>
+<ul>
+<li><code>waiting = left_seat</code>: &quot;Bruno&quot; now has two tags.</li>
+<li><code>left_seat = right_seat</code>: one tag leaves, but <code>waiting</code> still refers to him.</li>
+<li><code>right_seat = waiting</code>: &quot;Hana&quot; is safe, because <code>left_seat</code> refers to her.</li>
+</ul>
+<h2>Stretch</h2>
+<pre><code class="language-python"><span class="n">seat_1</span> <span class="o">=</span> <span class="s2">"Ada"</span>
+<span class="n">seat_2</span> <span class="o">=</span> <span class="s2">"Ben"</span>
+<span class="n">seat_3</span> <span class="o">=</span> <span class="s2">"Chloe"</span>
+
+<span class="n">waiting</span> <span class="o">=</span> <span class="n">seat_3</span>
+<span class="n">seat_3</span> <span class="o">=</span> <span class="n">seat_2</span>
+<span class="n">seat_2</span> <span class="o">=</span> <span class="n">seat_1</span>
+<span class="n">seat_1</span> <span class="o">=</span> <span class="n">waiting</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">seat_1</span><span class="p">,</span> <span class="n">seat_2</span><span class="p">,</span> <span class="n">seat_3</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">Chloe Ada Ben
+</code></pre>
+<p>Start by protecting the person at the end, then fill each free seat from its neighbor. If you began with <code>seat_2 = seat_1</code>, &quot;Ben&quot; would lose his only tag and could not be recovered.</p>
+<h2>Other valid approaches</h2>
+<p>You could protect &quot;Hana&quot; first instead: <code>waiting = right_seat</code>, then <code>right_seat = left_seat</code>, then <code>left_seat = waiting</code>. It is equally good.</p>
+<p>Python also has a one-line swap, <code>left_seat, right_seat = right_seat, left_seat</code>. It works because the whole right side is worked out before any name moves: right first, then left. You will learn exactly how it works with tuples in section 7. The longer version is worth understanding first, because many bugs come from moving a name too early.</p>
+<h3><code>solution.py</code></h3><pre class="source"><code><span class="n">left_seat</span> <span class="o">=</span> <span class="s2">"Bruno"</span>
+<span class="n">right_seat</span> <span class="o">=</span> <span class="s2">"Hana"</span>
+
+<span class="n">waiting</span> <span class="o">=</span> <span class="n">left_seat</span>  <span class="c1"># a second tag, so that nobody is lost</span>
+<span class="n">left_seat</span> <span class="o">=</span> <span class="n">right_seat</span>
+<span class="n">right_seat</span> <span class="o">=</span> <span class="n">waiting</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">left_seat</span><span class="p">,</span> <span class="n">right_seat</span><span class="p">)</span>
+</code></pre></details><h2>Check your understanding</h2><form class="quiz" data-id="S03-L02"><fieldset><legend>Question 1</legend><p>What does this print?</p>
+<pre><code class="language-python"><span class="n">room</span> <span class="o">=</span> <span class="mi">204</span>
+<span class="n">old_room</span> <span class="o">=</span> <span class="n">room</span>
+<span class="n">room</span> <span class="o">=</span> <span class="mi">310</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">old_room</span><span class="p">)</span>
+</code></pre>
+<label data-correct="0"><input type="radio" name="q1" value="0"> <code>310</code>, because <code>old_room</code> follows <code>room</code><span class="why" hidden>Not quite. There is no link between names. <code>old_room</code> was tied to an object, not to the name <code>room</code>.</span></label><label data-correct="1"><input type="radio" name="q1" value="1"> <code>204</code>, because only <code>room</code> was moved<span class="why" hidden>Correct. <code>old_room</code> was tied to 204 on line 2. Line 3 moves the other name.</span></label><label data-correct="0"><input type="radio" name="q1" value="2"> An error, because <code>room</code> is assigned twice<span class="why" hidden>Not quite. Reassignment is allowed. A name can be moved as often as you like.</span></label></fieldset><fieldset><legend>Question 2</legend><p>In <code>score = score + 5</code>, what does Python do first?</p>
+<label data-correct="0"><input type="radio" name="q2" value="0"> It ties <code>score</code> to a new, empty object<span class="why" hidden>Not quite. If the name moved first, the old number would be lost before it could be used.</span></label><label data-correct="0"><input type="radio" name="q2" value="1"> It checks whether the two sides are equal<span class="why" hidden>Not quite. That is what <code>=</code> means in math. In Python, <code>=</code> is an action, not a question.</span></label><label data-correct="1"><input type="radio" name="q2" value="2"> It looks up <code>score</code> and adds 5 to get a result<span class="why" hidden>Correct. The right side is worked out first. Then the name is tied to the result.</span></label></fieldset><fieldset><legend>Question 3</legend><p>A program calculates <code>area = width * height</code>. Two lines later, <code>width</code> is reassigned. What must you do to get the new area?</p>
+<label data-correct="1"><input type="radio" name="q3" value="0"> Assign <code>area = width * height</code> again<span class="why" hidden>Correct. <code>area</code> refers to a result, not to a formula, so it needs a fresh calculation.</span></label><label data-correct="0"><input type="radio" name="q3" value="1"> Nothing, because <code>area</code> depends on <code>width</code><span class="why" hidden>Not quite. That is how a spreadsheet behaves. A Python name does not remember its calculation.</span></label><label data-correct="0"><input type="radio" name="q3" value="2"> Print <code>area</code> once more to refresh it<span class="why" hidden>Not quite. Printing shows the object that <code>area</code> refers to. It never moves a name.</span></label></fieldset><fieldset><legend>Question 4</legend><p>This program stops with <code>NameError: name 'speed' is not defined</code>. Why?</p>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="n">speed</span><span class="p">)</span>
+<span class="n">speed</span> <span class="o">=</span> <span class="mi">90</span>
+</code></pre>
+<label data-correct="0"><input type="radio" name="q4" value="0"> <code>print</code> cannot show a number without quotation marks<span class="why" hidden>Not quite. <code>print</code> shows numbers without a problem. The error is about the name, not the number.</span></label><label data-correct="1"><input type="radio" name="q4" value="1"> <code>speed</code> is used before the line that creates it<span class="why" hidden>Correct. Statements run from top to bottom. On line 1, no name <code>speed</code> exists yet.</span></label><label data-correct="0"><input type="radio" name="q4" value="2"> <code>speed</code> is a word that Python keeps for itself<span class="why" hidden>Not quite. A reserved word would give a <code>SyntaxError</code>. <code>speed</code> is a perfectly good name.</span></label></fieldset><button type="submit">Check answers</button> <output role="status"></output></form><div class="ends"><a href="S03-L01.html">Previous</a><a href="S03-L03.html">Next</a></div></main></div><script>
+let done = {};
+try { done = JSON.parse(localStorage.getItem('bootcamp-done') || '{}'); } catch {}
+const mark = () => document.querySelectorAll('nav a[data-id]').forEach(a =>
+  a.classList.toggle('done', !!done[a.dataset.id]));
+document.querySelectorAll('form.quiz').forEach(form => form.addEventListener('submit', e => {
+  e.preventDefault();
+  const sets = [...form.querySelectorAll('fieldset')];
+  const open = sets.filter(s => !s.querySelector('input:checked'));
+  const result = form.querySelector('output');
+  if (open.length) { result.textContent = `Answer every question first: ${open.length} left.`; return; }
+  let score = 0;
+  sets.forEach(s => s.querySelectorAll('label').forEach(l => {
+    const input = l.querySelector('input'), correct = l.dataset.correct === '1';
+    l.className = correct ? 'right' : input.checked ? 'wrong' : '';
+    l.querySelector('.why').hidden = false;
+    if (correct && input.checked) score++;
+  }));
+  result.textContent = `You scored ${score} out of ${sets.length}.` +
+    (score / sets.length >= .7 ? ' Ready to move on.' : ' Review the explanations, then try again.');
+  if (score / sets.length >= .7) { done[form.dataset.id] = 1;
+    try { localStorage.setItem('bootcamp-done', JSON.stringify(done)); } catch {} mark(); }
+}));
+mark();
+</script></body></html>

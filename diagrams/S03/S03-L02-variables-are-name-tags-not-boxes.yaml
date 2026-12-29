@@ -1,0 +1,37 @@
+- id: V1
+  kind: memory
+  title: "Reassignment moves one name tag"
+  alt: "Three states. First, the name a points to the integer 4. Second, names a and b both point to the same 4. Third, a points to 10 while b still points to 4."
+  states:
+    - caption: "a = 4"
+      names: {a: four}
+      objects: {four: [int, "4"]}
+    - caption: "b = a   (two tags, one object)"
+      names: {a: four, b: four}
+      objects: {four: [int, "4"]}
+    - caption: "a = 10   (only a moves)"
+      names: {a: ten, b: four}
+      objects: {ten: [int, "10"], four: [int, "4"]}
+- id: V2
+  kind: trace
+  title: "Step through the pay calculation"
+  alt: "Pay is calculated as 60. When the hourly rate changes to 25, pay stays at 60. It becomes 75 only when it is calculated and assigned again."
+  code: |
+    hours = 3
+    hourly_rate = 20
+    pay = hours * hourly_rate
+    hourly_rate = 25
+    print("Not calculated again:", pay)
+    pay = hours * hourly_rate
+    print("Calculated again:", pay)
+- id: V3
+  kind: memory
+  title: "visitors = visitors + 1"
+  alt: "Two states. First, visitors points to 40. Then visitors points to a different object, 41, and 40 has no name pointing to it."
+  states:
+    - caption: "Before: look up visitors and find 40"
+      names: {visitors: old}
+      objects: {old: [int, "40"]}
+    - caption: "After: the name has moved to 41, and 40 did not change"
+      names: {visitors: new}
+      objects: {new: [int, "41"], old: [int, "40"]}

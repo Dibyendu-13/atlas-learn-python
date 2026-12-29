@@ -1,0 +1,38 @@
+lecture: S03-L02
+questions:
+  - prompt: "What does this print?\n\n```python\nroom = 204\nold_room = room\nroom = 310\nprint(old_room)\n```"
+    options:
+      - text: "`310`, because `old_room` follows `room`"
+        why: "There is no link between names. `old_room` was tied to an object, not to the name `room`."
+      - text: "`204`, because only `room` was moved"
+        correct: true
+        why: "`old_room` was tied to 204 on line 2. Line 3 moves the other name."
+      - text: "An error, because `room` is assigned twice"
+        why: "Reassignment is allowed. A name can be moved as often as you like."
+  - prompt: "In `score = score + 5`, what does Python do first?"
+    options:
+      - text: "It ties `score` to a new, empty object"
+        why: "If the name moved first, the old number would be lost before it could be used."
+      - text: "It checks whether the two sides are equal"
+        why: "That is what `=` means in math. In Python, `=` is an action, not a question."
+      - text: "It looks up `score` and adds 5 to get a result"
+        correct: true
+        why: "The right side is worked out first. Then the name is tied to the result."
+  - prompt: "A program calculates `area = width * height`. Two lines later, `width` is reassigned. What must you do to get the new area?"
+    options:
+      - text: "Assign `area = width * height` again"
+        correct: true
+        why: "`area` refers to a result, not to a formula, so it needs a fresh calculation."
+      - text: "Nothing, because `area` depends on `width`"
+        why: "That is how a spreadsheet behaves. A Python name does not remember its calculation."
+      - text: "Print `area` once more to refresh it"
+        why: "Printing shows the object that `area` refers to. It never moves a name."
+  - prompt: "This program stops with `NameError: name 'speed' is not defined`. Why?\n\n```python\nprint(speed)\nspeed = 90\n```"
+    options:
+      - text: "`print` cannot show a number without quotation marks"
+        why: "`print` shows numbers without a problem. The error is about the name, not the number."
+      - text: "`speed` is used before the line that creates it"
+        correct: true
+        why: "Statements run from top to bottom. On line 1, no name `speed` exists yet."
+      - text: "`speed` is a word that Python keeps for itself"
+        why: "A reserved word would give a `SyntaxError`. `speed` is a perfectly good name."

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S03-L06 Converting between types</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>Converting between types</h1><div class="screen"><p>Is <code>&quot;128&quot;</code> a number?</p>
+</div></section><section class="slide"><h1>Text that looks like a number</h1><div class="screen"><pre><code class="language-python"><span class="n">morning</span> <span class="o">=</span> <span class="s2">"128"</span>
+<span class="n">afternoon</span> <span class="o">=</span> <span class="s2">"94"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">morning</span> <span class="o">+</span> <span class="n">afternoon</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">12894
+</code></pre>
+</div></section><section class="slide"><h1>Three converters</h1><div class="screen"><table>
+<thead>
+<tr>
+<th>Write</th>
+<th>You get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int(&quot;128&quot;)</code></td>
+<td><code>128</code></td>
+</tr>
+<tr>
+<td><code>float(&quot;4.5&quot;)</code></td>
+<td><code>4.5</code></td>
+</tr>
+<tr>
+<td><code>str(128)</code></td>
+<td><code>&quot;128&quot;</code></td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="slide"><h1>Keep the result</h1><div class="screen"><iframe src="../../diagrams/S03/S03-L06-V2.html" title="Five lines run one at a time. price stays the text 4.50 after an unnamed conversion, then becomes the number 4.5 when the result is assigned, and doubling it gives 9.0."></iframe></div></section><section class="slide"><h1>Fixing the museum</h1><div class="screen"><pre><code class="language-python"><span class="n">morning</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="s2">"128"</span><span class="p">)</span>
+<span class="n">afternoon</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="s2">"94"</span><span class="p">)</span>
+<span class="n">total</span> <span class="o">=</span> <span class="n">morning</span> <span class="o">+</span> <span class="n">afternoon</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Visitors today: "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">total</span><span class="p">))</span>
+</code></pre>
+<pre><code class="language-output">Visitors today: 222
+</code></pre>
+</div></section><section class="slide"><h1>Cutting is not rounding</h1><div class="screen"><pre><code class="language-python"><span class="n">tour_minutes</span> <span class="o">=</span> <span class="mf">47.9</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">tour_minutes</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">tour_minutes</span><span class="p">))</span>
+</code></pre>
+</div></section><section class="slide"><h1>When Python refuses</h1><div class="screen"><pre><code class="language-python"><span class="n">ticket_price</span> <span class="o">=</span> <span class="s2">"4.5"</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">ticket_price</span><span class="p">))</span>
+</code></pre>
+<pre><code class="language-text">ValueError: invalid literal for int()
+with base 10: '4.5'
+</code></pre>
+</div></section><section class="slide"><h1>Will it convert?</h1><div class="screen"><img src="../../diagrams/S03/S03-L06-V1.svg" alt="Three columns. int accepts 128, 42 with spaces around it, and -7. float accepts 4.5, 7 and 0.25. Neither accepts 12,50, 42 kg or empty text; those raise ValueError."></div></section><section class="slide"><h1>Your turn</h1><div class="screen"><p>Convert <strong>once</strong>, when the value arrives</p>
+<p><strong>Name</strong> the result</p>
+<p>Text to add up: a delivery van</p>
+</div></section><div class="speech"><div class="words" hidden><p>A small museum counts its visitors twice a day. A hundred and twenty-eight in the morning. Ninety-four in the afternoon. You write a tiny program to add them up, and it proudly reports twelve thousand, eight hundred and ninety-four visitors.</p>
+<p>That's a busy day for a small museum. So what went wrong?</p>
+</div><div class="words" hidden><p>Look at the quote marks. The counting machine saved its numbers as text, so these are two strings. And plus, between two strings, means join them together. One-two-eight, followed by nine-four.</p>
+<p>Notice there's no error. Nothing crashed. Joining text is a reasonable thing to want, so Python did it. The type decided the meaning, and the type was wrong for the job.</p>
+<p>You'll meet this often, because text is how most data arrives. From files, from web pages, and soon, from the keyboard.</p>
+</div><div class="words" hidden><p>Python gives you a converter for each type. Int builds a whole number. Float builds a number with a decimal point. And str, short for string, builds text.</p>
+<p>I say &quot;builds&quot; on purpose. Think of a translator. You hand over a letter, and they write a new letter in another language. Your original hasn't changed. Now there are two.</p>
+<p>Here's where that comparison ends. A translator who can't read a word might have a guess. Python won't. If it can't read the value, it stops.</p>
+</div><div class="words" hidden><p>Let's watch that happen. Price is a string. You can see the quote marks. On the next line we convert it... and look at price. Still a string! We built a number, and then nobody put a name tag on it, so it was gone.</p>
+<p>Now the third line. This time we convert, and we move the name price to the new number. The quote marks disappear. From here on, arithmetic works.</p>
+<p>So a conversion on its own does nothing useful. Convert, and keep it.</p>
+</div><div class="words" hidden><p>Back to the museum. We convert each count as soon as we have it, so everything after that is ordinary arithmetic. Two hundred and twenty-two. Much more believable.</p>
+<p>Then on the last line, we go the other way. Why? Because we're joining the number to a sentence, and plus refuses to mix text with numbers. It'll add, or it'll join, but you have to choose. Turning the total into text makes our choice clear.</p>
+</div><div class="words" hidden><p>Here's one to predict. A tour takes forty-seven point nine minutes. What does int make of that? And what does round make of it? Decide on both before I tell you.</p>
+<p>Int gives forty-seven. Round gives forty-eight.</p>
+<p>Int doesn't look for the nearest whole number. It cuts off everything after the point, even when it's point nine. The word for that is truncation. Sometimes that's what you want. If you're asking how many full minutes have passed, forty-seven is the honest answer. But choose it. Don't let it happen to you.</p>
+</div><div class="words" hidden><p>Now for a real mistake. We've got a ticket price, four point five, stored as text. We need a number, so we reach for int. And we get a value error.</p>
+<p>Hang on. Int was happy to shorten forty-seven point nine a moment ago. Why not this?</p>
+<p>Because that was already a number. This is text, and int will only read text that's written as a whole number. It won't quietly throw away part of what you gave it.</p>
+<p>Read the end of the message. It shows you the exact text that failed, and that's usually all you need. The fix here is float.</p>
+</div><div class="words" hidden><p>So before you convert, ask: does this text look like the type I'm asking for? Digits only? Int is fine, and spaces around them don't matter. A decimal point? Use float. A unit, a comma, or nothing at all? Expect an error.</p>
+<p>And sometimes the right answer is not to convert. A postal code like oh-one-nine-five-oh looks like a number, but turn it into one and the zero at the front disappears. If you'd never do arithmetic with it, leave it as text.</p>
+</div><div class="words" hidden><p>In the practice, a delivery company gives you three numbers, all stored as text. You'll decide which converter each one needs, and see what cutting and rounding do to the same weight.</p>
+<p>Next, we'll deal with something untidy: all those plus signs and calls to str, needed for one short sentence. There's a much nicer way.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S03-L06 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

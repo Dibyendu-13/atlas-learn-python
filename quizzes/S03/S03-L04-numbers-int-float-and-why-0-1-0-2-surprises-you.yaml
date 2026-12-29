@@ -1,0 +1,38 @@
+lecture: S03-L04
+questions:
+  - prompt: "What does `print(12 / 3)` show?"
+    options:
+      - text: "`4`"
+        why: "The value is right, but `/` always gives a float, so the decimal point appears."
+      - text: "`4.0`"
+        correct: true
+        why: "Division with `/` gives a float even when the answer is whole."
+      - text: "`4.000000000000001`"
+        why: "Not every float has extra digits. Whole numbers of this size are stored exactly."
+  - prompt: "Why does `0.1 + 0.2` show `0.30000000000000004`?"
+    options:
+      - text: "Python's `+` is less careful with small numbers"
+        why: "Addition works the same way for all floats. The approximation was there before the addition."
+      - text: "`print` adds digits when a number has a decimal point"
+        why: "`print` shows the shortest decimal that leads back to the stored value. It invents nothing."
+      - text: "0.1 and 0.2 have no exact form in binary"
+        correct: true
+        why: "The nearest values are stored in their place, and their sum lands beside the value stored for 0.3."
+  - prompt: "You calculate a week's average temperature from seven readings, to show on a sign with one decimal place. Where should you round?"
+    options:
+      - text: "Once, when the average is shown"
+        correct: true
+        why: "The calculation keeps all its digits, and only the reader's copy is shortened."
+      - text: "On each reading, before adding them"
+        why: "Every rounding throws information away, and seven small losses can move the final digit."
+      - text: "After each addition, to remove extra digits"
+        why: "The extra digits can come back with the next addition, and you lose precision each time."
+  - prompt: "A form collects membership numbers such as `00482`. How should a program store them?"
+    options:
+      - text: "As an int, since they contain only digits"
+        why: "Python rejects the zeros at the front in code, and they are part of the number's identity."
+      - text: "As a float, so no digits are lost"
+        why: "A float would drop the zeros at the front and add a decimal point."
+      - text: "As text, since they are labels"
+        correct: true
+        why: "Nobody calculates with membership numbers, and text keeps every character."

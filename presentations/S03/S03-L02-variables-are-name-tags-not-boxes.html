@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S03-L02 Variables are name tags, not boxes</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>Variables are name tags, not boxes</h1><div class="screen"><pre><code class="language-python"><span class="n">high_score</span> <span class="o">=</span> <span class="mi">120</span>
+<span class="n">score_to_beat</span> <span class="o">=</span> <span class="n">high_score</span>
+<span class="n">high_score</span> <span class="o">=</span> <span class="mi">150</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">score_to_beat</span><span class="p">)</span>
+</code></pre>
+<p>120 or 150?</p>
+</div></section><section class="slide"><h1>Forget the box</h1><div class="screen"><p><strong>Not</strong> a box with a value inside</p>
+<p>A <strong>name tag</strong> tied to an <strong>object</strong></p>
+<ul>
+<li>One object can have several tags</li>
+<li>A tag can be moved</li>
+</ul>
+</div></section><section class="slide"><h1>Three lines, one picture</h1><div class="screen"><img src="../../diagrams/S03/S03-L02-V1.svg" alt="Three states. First, the name a points to the integer 4. Second, names a and b both point to the same 4. Third, a points to 10 while b still points to 4."></div></section><section class="slide"><h1>Right first, then left</h1><div class="screen"><p><code>name = something</code></p>
+<ol>
+<li>Work out the <strong>right</strong> side</li>
+<li>Tie the name on the <strong>left</strong> to the result</li>
+</ol>
+<p>Say: &quot;a <strong>now refers to</strong> 10&quot;</p>
+</div></section><section class="slide"><h1>Back to the game</h1><div class="screen"><pre><code class="language-python"><span class="n">high_score</span> <span class="o">=</span> <span class="mi">120</span>
+<span class="n">score_to_beat</span> <span class="o">=</span> <span class="n">high_score</span>
+<span class="n">high_score</span> <span class="o">=</span> <span class="mi">150</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">score_to_beat</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">120
+</code></pre>
+</div></section><section class="slide"><h1>Adding one to itself</h1><div class="screen"><img src="../../diagrams/S03/S03-L02-V3.svg" alt="Two states. First, visitors points to 40. Then visitors points to a different object, 41, and 40 has no name pointing to it."></div></section><section class="slide"><h1>A result isn&#x27;t a formula</h1><div class="screen"><iframe src="../../diagrams/S03/S03-L02-V2.html" title="Pay is calculated as 60. When the hourly rate changes to 25, pay stays at 60. It becomes 75 only when it is calculated and assigned again."></iframe></div></section><section class="slide"><h1>Too early</h1><div class="screen"><pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="n">high_score</span><span class="p">)</span>
+<span class="n">high_score</span> <span class="o">=</span> <span class="mi">120</span>
+</code></pre>
+<p><code>NameError: name 'high_score' is not defined</code></p>
+</div></section><section class="slide"><h1>Your turn</h1><div class="screen"><p><strong>Exercise:</strong> swap two seats</p>
+<p><code>left_seat = right_seat</code></p>
+<p><code>right_seat = left_seat</code></p>
+<p>Why does this lose someone?</p>
+</div></section><div class="speech"><div class="words" hidden><p>A game stores its high score: one hundred and twenty. Before the next match starts, it makes a note of the score to beat. Then someone plays brilliantly, and the high score goes up to one fifty.</p>
+<p>So what's the score to beat? Is it still one twenty? Or did it follow the high score upwards?</p>
+<p>Pick an answer, and be honest about how sure you are. If you're a little unsure, good. Let's get you a picture that settles it every time.</p>
+</div><div class="words" hidden><p>You may have heard that a variable is a box, and you put a value in it. It's a friendly picture, and for one variable it's fine. With two, it starts giving you wrong answers.</p>
+<p>Try this instead. Out in the computer's memory there are objects. A number is an object. A piece of text is an object. A variable is a name tag, tied to one of them with a bit of string.</p>
+<p>That gives you two facts the box never could. One object can wear several tags. And you can untie a tag and tie it onto something else.</p>
+</div><div class="words" hidden><p>Let's follow three small lines of code from top to bottom.</p>
+<p>First, a equals four. Python makes a tag called a, and ties it to four.</p>
+<p>Second, b equals a. Here's the important moment. Python asks, what does a refer to? Four. So it ties a new tag, b, to that same four. Now there's one object wearing two tags. And notice that b isn't tied to a. There's no string between the tags themselves.</p>
+<p>Third, a equals ten. The tag a comes off the four and goes onto the ten. And b? Nobody mentioned b. It's exactly where we left it, on the four.</p>
+<p>That's called reassignment, and it only ever moves the name you write on the left.</p>
+</div><div class="words" hidden><p>So what does that equals sign really do? In math class, it states a fact: these two sides are the same. In Python, it's an action, and it has two steps.</p>
+<p>Step one, work out the right side until there's a single object. Step two, tie the name on the left to it. Right first, then left.</p>
+<p>It helps to change what you say in your head. Don't say &quot;a equals ten&quot;. Say &quot;a now refers to ten&quot;. The word &quot;now&quot; does a lot of work there. It reminds you that this happens at one moment, and later lines can change it.</p>
+</div><div class="words" hidden><p>With that picture, let's try our game again.</p>
+<p>High score goes onto one twenty. On line two, the right side is worked out, and we get one twenty, so score to beat is tied to that same object. On line three, high score moves away to one fifty.</p>
+<p>Nobody moved score to beat. So it's one twenty. When we run it, that's what we get.</p>
+<p>If you said one fifty at the start, you were imagining a permanent link between the two names. There isn't one, and now you know where to look.</p>
+</div><div class="words" hidden><p>Here's a line that upsets anyone who enjoyed algebra. Visitors equals visitors plus one. As an equation, it's nonsense. No number is one bigger than itself.</p>
+<p>But you know it's not an equation. Right side first. Look up visitors, and we find forty. Add one, and we've got forty-one. Now the left side: move the visitors tag over to forty-one.</p>
+<p>And please notice what didn't happen. The forty didn't grow. Numbers never change. We found a different number, and the tag moved to it. The old forty is left with no tag, and Python can tidy it away when it likes.</p>
+</div><div class="words" hidden><p>Now a trap for anyone who uses spreadsheets. We've worked three hours, at twenty an hour, so pay is sixty. Then the hourly rate rises to twenty-five.</p>
+<p>Before we step on, what do you think happens to pay?</p>
+<p>Watch the highlight. The rate moves to twenty-five. Pay stays at sixty. In a spreadsheet, that cell would remember its formula and update. A Python name remembers nothing about where its object came from. It was tied to a result, and the result was sixty.</p>
+<p>If we want the new pay, we have to ask again. That's what the last calculation does, and there it is: seventy-five.</p>
+<p>When a total looks out of date in your own programs, this is the first thing to check.</p>
+</div><div class="words" hidden><p>Let's make a mistake on purpose. I'm printing the high score, and on the line below, I'm creating it.</p>
+<p>Python stops with a name error: high score is not defined. You might want to argue, because the name's right there on line two! But Python works from top to bottom. When it reached line one, no such tag existed yet.</p>
+<p>So a name error means one of two things. Either you're too early, or you've spelled the name differently in two places. Check the order, then check the spelling.</p>
+</div><div class="words" hidden><p>Here's your puzzle. Bruno's in the left seat and Hana's in the right one, and they'd like to swap. The two lines on screen look reasonable, and yet you end up with two Hanas and no Bruno.</p>
+<p>Draw the tags on paper and find the moment he disappears. Then fix it. There's a tidy solution, and you already know everything you need.</p>
+<p>You've also noticed that our names have been fairly long. That's on purpose. Next, we'll look at what makes a name good, and which names Python won't accept.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S03-L02 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

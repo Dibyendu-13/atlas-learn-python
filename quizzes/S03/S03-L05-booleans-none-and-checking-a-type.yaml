@@ -1,0 +1,38 @@
+lecture: S03-L05
+questions:
+  - prompt: "A parking app stores the time a car left. The car is still parked. What should `left_at` refer to?"
+    options:
+      - text: "`0`"
+        why: "Zero could be read as a real time, such as midnight. The app would seem to know something it does not."
+      - text: "`\"\"`"
+        why: "Empty text says that we have a text and it contains no characters. It does not clearly say \"not yet\"."
+      - text: "`None`"
+        correct: true
+        why: "There is no value yet, and `None` says exactly that."
+  - prompt: "What does `print(type(\"True\"))` show?"
+    options:
+      - text: "`<class 'bool'>`"
+        why: "It would without the quotation marks. With them, it is a piece of text."
+      - text: "`<class 'str'>`"
+        correct: true
+        why: "Anything inside quotation marks is text, whatever word it spells."
+      - text: "`True`"
+        why: "`type` reports the kind of object, not its value."
+  - prompt: "A program stops with `TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'`. What is the most likely cause?"
+    options:
+      - text: "A name refers to `None` where a number was expected"
+        correct: true
+        why: "One side of the `+` had no value. Find out where that name should have received its number."
+      - text: "A name was used before it was ever assigned"
+        why: "That gives a `NameError`. Here the name exists, and it refers to `None`."
+      - text: "One of the two numbers was equal to zero"
+        why: "Adding zero works. `0` is an `int`, not a `NoneType`."
+  - prompt: "What does this print?\n\n```python\nseat = None\nseat = 14\nprint(type(seat))\n```"
+    options:
+      - text: "`<class 'NoneType'>`"
+        why: "The type is not fixed when a name is first used. It belongs to the object the name refers to now."
+      - text: "`<class 'int'>`"
+        correct: true
+        why: "The name moved to 14, and `type` reports on that object."
+      - text: "An error, because `seat` changed its type"
+        why: "A Python name may refer to objects of different types at different moments."

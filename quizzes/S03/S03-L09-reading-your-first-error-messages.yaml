@@ -1,0 +1,38 @@
+lecture: S03-L09
+questions:
+  - prompt: "Which part of a traceback should you read first?"
+    options:
+      - text: "The first line, because it names the file"
+        why: "The first line is always the same. It tells you nothing about your problem."
+      - text: "The last line, because it says what happened"
+        correct: true
+        why: "It gives the error type and an explanation, so you know what to look for."
+      - text: "The line with the small `^` marks"
+        why: "The marks help with *where*, once you know *what* went wrong."
+  - prompt: "What will this program do?\n\n```python\nprint(\"Start\")\nprint(citty)\nprint(\"End\")\n```"
+    options:
+      - text: "Print `Start`, then stop with a `NameError`"
+        correct: true
+        why: "The grammar is valid, so line 1 runs. Line 2 uses a name that does not exist."
+      - text: "Stop with a `NameError` before printing anything"
+        why: "Only grammar errors stop a file before it starts."
+      - text: "Print `Start`, skip line 2 and print `End`"
+        why: "An unhandled error ends the program, so later lines never run."
+  - prompt: "You see `ValueError: invalid literal for int() with base 10: '3 nights'` on line 7. What is the best next step?"
+    options:
+      - text: "Delete line 7 and run the program again"
+        why: "The message disappears, but so does the conversion your program needs."
+      - text: "Replace `int` with `str` on line 7"
+        why: "That avoids the error and leaves you with text you cannot calculate with."
+      - text: "Find where the text `'3 nights'` was created"
+        correct: true
+        why: "The conversion is reasonable. The value it received is the problem."
+  - prompt: "You fix an error on line 2 and run again. Now there is a different error on line 6. What does that tell you?"
+    options:
+      - text: "Your change on line 2 damaged line 6"
+        why: "It is possible, but usually line 6 was already wrong and had never been reached."
+      - text: "Line 2 now works, and Python got further than before"
+        correct: true
+        why: "A new message on a later line normally means progress."
+      - text: "You should undo the change on line 2"
+        why: "That would bring the first error back."

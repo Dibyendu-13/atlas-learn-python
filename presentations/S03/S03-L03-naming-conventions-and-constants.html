@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S03-L03 Naming conventions and constants</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>Naming conventions and constants</h1><div class="screen"><pre><code class="language-python"><span class="n">x</span> <span class="o">=</span> <span class="mi">31</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">23</span>
+<span class="n">z</span> <span class="o">=</span> <span class="mi">12</span>
+<span class="n">q</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">*</span> <span class="n">z</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+</code></pre>
+<p>What is this for?</p>
+</div></section><section class="slide"><h1>The same program, awake</h1><div class="screen"><pre><code class="language-python"><span class="n">BAG_LIMIT_KG</span> <span class="o">=</span> <span class="mi">23</span>
+<span class="n">FEE_PER_EXTRA_KG</span> <span class="o">=</span> <span class="mi">12</span>
+
+<span class="n">bag_weight_kg</span> <span class="o">=</span> <span class="mi">31</span>
+<span class="n">extra_kg</span> <span class="o">=</span> <span class="n">bag_weight_kg</span> <span class="o">-</span> <span class="n">BAG_LIMIT_KG</span>
+<span class="n">fee</span> <span class="o">=</span> <span class="n">extra_kg</span> <span class="o">*</span> <span class="n">FEE_PER_EXTRA_KG</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fee</span><span class="p">)</span>
+</code></pre>
+</div></section><section class="slide"><h1>Rules and manners</h1><div class="screen"><img src="../../diagrams/S03/S03-L03-V1.svg" alt="Two columns. Python&#x27;s rules: only letters, digits and underscores; no digit first; no keywords; capitals matter. People&#x27;s conventions: lowercase words with underscores; capitals for constants; say the meaning and the unit; do not reuse names such as print."></div></section><section class="slide"><h1>Three questions for a name</h1><div class="screen"><ol>
+<li>What does it <strong>represent</strong>?</li>
+<li>In what <strong>unit</strong>?</li>
+<li>Is any word doing <strong>no work</strong>?</li>
+</ol>
+<p><code>n</code> → <code>delay</code> → <code>delay_minutes</code></p>
+</div></section><section class="slide"><h1>Why capitals?</h1><div class="screen"><iframe src="../../diagrams/S03/S03-L03-V2.html" title="Two constants are set: a limit of 23 kilograms and a fee of 12. A bag weighs 31, so there are 8 extra kilograms and the fee is 96."></iframe></div></section><section class="slide"><h1>The name that bites back</h1><div class="screen"><pre><code class="language-python"><span class="nb">print</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Boarding closes at 18:40"</span><span class="p">)</span>
+</code></pre>
+<p><code>TypeError: 'int' object is not callable</code></p>
+</div></section><section class="slide"><h1>Your turn</h1><div class="screen"><p><strong>Exercise:</strong> rescue a program full of single letters</p>
+<p>The output must not change. Only the names do.</p>
+</div></section><div class="speech"><div class="words" hidden><p>This program works. It prints ninety-six. Now tell me what it's for.</p>
+<p>You can follow the arithmetic, no problem. But is twenty-three a price? Somebody's age? If your manager says &quot;the limit's going up next month&quot;, which number do you touch?</p>
+<p>Python's perfectly happy with this code. The person who has to change it on a Monday morning won't be.</p>
+</div><div class="words" hidden><p>Here it is again, with better names. Same numbers, same answer. And now you know everything. It's an airline, there's a weight limit, and you pay for each extra kilogram.</p>
+<p>You could even check whether it's correct, and that's the real prize. You can't check code if you don't know what it's trying to do.</p>
+</div><div class="words" hidden><p>There are two kinds of advice about names, and it's worth keeping them apart.</p>
+<p>On the left are Python's rules. No spaces, no hyphens, no starting with a digit, and you can't borrow a word that's part of the language. Capitals count too. Break a rule, and Python complains.</p>
+<p>On the right are manners. They come from a style guide called pep eight. Use lowercase words, joined by underscores. Python won't object if you ignore that, but people will, because nearly all the Python they read looks this way.</p>
+</div><div class="words" hidden><p>So how do you find a good one? Ask what the thing represents. The letter n tells me nothing. Delay is better.</p>
+<p>Then ask about the unit. A delay of thirty what? Seconds? Minutes? Call it delay minutes, and nobody has to wonder.</p>
+<p>And then stop. If you add &quot;the&quot; at the front and &quot;number&quot; at the end, the name's longer but it isn't clearer.</p>
+</div><div class="words" hidden><p>You'll have spotted two names in capitals. Those are constants. They're values that stay put for the whole run, like a limit or a fee.</p>
+<p>Let's step through. The two constants are set first, at the top, where they're quick to find. Then the bag arrives, thirty-one kilos. Eight over. Ninety-six to pay.</p>
+<p>If the airline changes its fee, you edit one line. You don't go hunting for every twelve in the file, wondering which of them means money.</p>
+<p>Is a constant locked? No. Python will let you reassign it without a word. The capitals are a sign on the door for other people. Please don't move this.</p>
+</div><div class="words" hidden><p>Now for a mistake that catches people out. I've used print as the name of a variable. It's not a reserved word, so Python allows it. But look at line two.</p>
+<p>&quot;Int object is not callable.&quot; That sounds dreadful. What it means is that print is a name tag like any other, and I've moved it. It used to be tied to the thing that shows text. Now it's tied to the number five, and five can't show you anything.</p>
+<p>So if something that always worked suddenly isn't callable, ask yourself whether you've taken its name.</p>
+</div><div class="words" hidden><p>In the exercise, there's a small program for a bakery that nobody can read. Rename everything, pull out the constants, and keep the output exactly the same. Changing how code reads without changing what it does is a skill you'll use for years.</p>
+<p>Next, we'll look at the numbers themselves. Python has two main kinds, and one of them has a surprise for you.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S03-L03 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

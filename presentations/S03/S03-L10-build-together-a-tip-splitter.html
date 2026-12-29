@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S03-L10 Build together: a tip splitter</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>Build together: a tip splitter</h1><div class="screen"><p><strong>84.60</strong> for dinner</p>
+<p><strong>15%</strong> tip</p>
+<p><strong>4</strong> friends</p>
+<p>Who pays what?</p>
+</div></section><section class="slide"><h1>Plan before typing</h1><div class="screen"><img src="../../diagrams/S03/S03-L10-V1.svg" alt="Three boxes joined by arrows. In: bill, tip percent, people. Steps: work out the tip, the total and the share. Out: tip, total, amount per person and amount collected."></div></section><section class="slide"><h1>Stage 1: only the arithmetic</h1><div class="screen"><pre><code class="language-python"><span class="n">bill</span> <span class="o">=</span> <span class="mi">50</span>
+<span class="n">tip_percent</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">people</span> <span class="o">=</span> <span class="mi">2</span>
+
+<span class="n">tip</span> <span class="o">=</span> <span class="n">bill</span> <span class="o">*</span> <span class="n">tip_percent</span> <span class="o">/</span> <span class="mi">100</span>
+<span class="n">total</span> <span class="o">=</span> <span class="n">bill</span> <span class="o">+</span> <span class="n">tip</span>
+<span class="n">share</span> <span class="o">=</span> <span class="n">total</span> <span class="o">/</span> <span class="n">people</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tip</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="n">share</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">5.0 55.0 27.5
+</code></pre>
+</div></section><section class="slide"><h1>Stage 2: ask the questions</h1><div class="screen"><pre><code class="language-python"><span class="n">bill</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Bill total: "</span><span class="p">))</span>
+<span class="n">tip_percent</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Tip in percent: "</span><span class="p">))</span>
+<span class="n">people</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Number of people: "</span><span class="p">))</span>
+</code></pre>
+<p>Then run it with <strong>the same test values</strong></p>
+</div></section><section class="slide"><h1>Stage 3: make it readable</h1><div class="screen"><pre><code class="language-python"><span class="n">tip</span> <span class="o">=</span> <span class="mf">12.69</span>
+<span class="n">total</span> <span class="o">=</span> <span class="mf">97.29</span>
+<span class="n">share</span> <span class="o">=</span> <span class="n">total</span> <span class="o">/</span> <span class="mi">4</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tip:         </span><span class="si">{</span><span class="n">tip</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total:       </span><span class="si">{</span><span class="n">total</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Each person: </span><span class="si">{</span><span class="n">share</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">Tip:         12.69
+Total:       97.29
+Each person: 24.32
+</code></pre>
+</div></section><section class="slide"><h1>Nobody can pay a quarter of a cent</h1><div class="screen"><p>Exact share: <strong>24.3225</strong></p>
+<ul>
+<li>Hide the difference?</li>
+<li>Round to the nearest cent, and <strong>show</strong> what's collected?</li>
+<li>Round everyone <strong>up</strong>?</li>
+</ul>
+</div></section><section class="slide"><h1>Stage 4: write the decision down</h1><div class="screen"><pre><code class="language-python"><span class="c1"># Round amounts that are really paid to whole cents.</span>
+<span class="n">tip</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">bill</span> <span class="o">*</span> <span class="n">tip_percent</span> <span class="o">/</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">total</span> <span class="o">=</span> <span class="n">bill</span> <span class="o">+</span> <span class="n">tip</span>
+<span class="n">share</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">total</span> <span class="o">/</span> <span class="n">people</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">collected</span> <span class="o">=</span> <span class="n">share</span> <span class="o">*</span> <span class="n">people</span>
+</code></pre>
+</div></section><section class="slide"><h1>The whole thing, step by step</h1><div class="screen"><iframe src="../../diagrams/S03/S03-L10-V2.html" title="Eight lines run one at a time. The bill is 84.6, the tip 12.69, the total 97.29 and the share 24.32. Four shares make 97.28, one cent less than the total."></iframe></div></section><section class="slide"><h1>What it can&#x27;t do yet</h1><div class="screen"><pre><code class="language-text">Number of people: four
+ValueError: invalid literal for int()
+with base 10: 'four'
+</code></pre>
+<ul>
+<li><code>0</code> people: it stops</li>
+<li><code>-4</code> people: <strong>a silly answer</strong></li>
+</ul>
+</div></section><section class="slide"><h1>Your turn</h1><div class="screen"><p>Make it add up <strong>exactly</strong></p>
+<p>The last person pays the rest</p>
+</div></section><div class="speech"><div class="words" hidden><p>Four friends have finished dinner. The bill is eighty-four sixty. They'd like to add fifteen percent for the tip, and split it evenly. How much does each of them pay?</p>
+<p>You already have everything you need to build this. Input, conversions, arithmetic and f-strings. What's new today is putting them together without getting lost. And there's a trap hiding in this little sum. See if you spot it before I point it out.</p>
+</div><div class="words" hidden><p>Keep your hands off the keyboard for one minute. What comes in? The bill, the tip as a percentage, and the number of people. What comes out? The tip, the total, and what each person pays. And in the middle, a few small calculations.</p>
+<p>Now let's work out one example by hand, with friendly numbers. A bill of fifty, ten percent, two people. The tip is five. The total's fifty-five. Each person pays twenty-seven fifty. Write that down. In a moment, it'll tell us whether our program is telling the truth.</p>
+</div><div class="words" hidden><p>Type this with me. Three fixed values, no questions yet. Why not start with input? Because we're going to run this several times, and typing three answers each time gets old quickly.</p>
+<p>The tip is the bill times the percentage, divided by a hundred, because percent means out of a hundred. Then the total, then the share. We print all three, and it doesn't have to be pretty.</p>
+<p>Run it. Five, fifty-five, twenty-seven and a half. The same as on paper. So now we trust the arithmetic, and we can stop thinking about it.</p>
+</div><div class="words" hidden><p>Next, we swap the three fixed values for three questions. Pause and decide: which converter does each one need?</p>
+<p>The bill has decimals, so float. The tip? Somebody might want twelve and a half percent, so float again. People are counted, and half a friend isn't coming to dinner. That's int.</p>
+<p>Run it, and answer fifty, ten and two. Yes, the same numbers as before. We changed how the values arrive, so the result shouldn't change at all. If it does, we know precisely which three lines to look at. That's the whole point of working in stages.</p>
+</div><div class="words" hidden><p>Now for the real dinner. The raw output has long tails of digits, so we use our f-strings, with two decimals everywhere. On the slide I've filled in the tip and the total, to keep it short.</p>
+<p>A tip of twelve sixty-nine. A total of ninety-seven twenty-nine. Each person pays twenty-four thirty-two. It looks done. Shall we go home?</p>
+<p>Not yet. Be the suspicious friend for a second. Four people each put down twenty-four thirty-two. How much money is on the table?</p>
+<p>Ninety-seven twenty-eight. And the restaurant wants ninety-seven twenty-nine. We're a cent short, and our program never mentioned it.</p>
+</div><div class="words" hidden><p>That's the trap. The exact share has a quarter of a cent in it, and there's no such coin. No clever formatting will fix this, because it isn't a mistake in the code. It's a decision that somebody has to make.</p>
+<p>We could hide it. We could round everyone up, so the bill's always covered, but then people pay a little too much. Or we round to the nearest cent, and say openly what the group will collect.</p>
+<p>I'd like us to take the last one. It's fair, and it's honest. And if you'd choose differently, that's fine too. What matters is that you choose, and that you write it down.</p>
+</div><div class="words" hidden><p>So here's the decision, in code. The comment says what our rule is. Then we round the tip and the share, because those are amounts that real people pay.</p>
+<p>Notice that we're using round, and not only a format. Remember, a format changes what you see and never what you have. This time we do want to change what we have, because the next line has to use the amount that people really put on the table.</p>
+</div><div class="words" hidden><p>Let's run the finished calculation and watch the names. The bill. The percentage. The people. The tip comes out at twelve sixty-nine. Then the total. Then the share, and look at it: no long tail this time. It's a real amount of money.</p>
+<p>And what's collected? Ninety-seven twenty-eight. Now everybody can see that a cent is missing, and somebody can throw it in.</p>
+</div><div class="words" hidden><p>Let's be honest about our program, though. If someone types the word four, it stops with a value error. You know how to read that now. With zero people, it can't divide, so it stops as well. And with minus four people, it doesn't stop at all. It cheerfully gives you nonsense, which is worse.</p>
+<p>Can we fix that today? Not yet. We need a way for the program to make decisions and to ask again, and you'll learn both in the coming sections. Knowing where your program fails isn't embarrassing. It's part of the job.</p>
+</div><div class="words" hidden><p>In the practice, you'll go one better. Everyone pays the rounded share, except the last person, who pays whatever's left. Then the money on the table always matches the bill.</p>
+<p>And look at what you've done in this section. You started with a single statement, and you've finished with a program that asks, thinks and answers. After the section assessment, we'll look closely at text, because names, addresses and messages need the same care that we've given to numbers.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S03-L10 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

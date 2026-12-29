@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S03 assessment</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+.shell { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 100vh; }
+nav { background: #182235; border-right: 1px solid #33425C; padding: 20px; font-size: 15px; }
+nav .inner { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; }
+nav a { display: block; padding: 7px 10px; color: inherit; text-decoration: none; border-radius: 6px; }
+nav a:hover { background: #33425C; } nav a.here { color: #FFD343; font-weight: 600; }
+nav a.done::after { content: " ✓"; color: #5FD38D; }
+main { max-width: 860px; padding: 40px 48px 80px; }
+h1 { font-size: 36px; line-height: 1.2; margin: 0 0 8px; } h2 { margin: 2.2em 0 .6em; font-size: 26px; }
+h3 { margin: 1.6em 0 .4em; font-size: 20px; } .meta { color: #A9B6C9; margin-top: 0; }
+img { max-width: 100%; display: block; margin: 24px 0; } figure { margin: 24px 0; }
+iframe.demo { width: 100%; height: 560px; border: 1px solid #33425C; border-radius: 10px; }
+figcaption { font-size: 15px; color: #A9B6C9; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid #33425C; padding: 8px 12px; text-align: left; vertical-align: top; }
+th { background: #182235; } blockquote { margin: 20px 0; padding: 2px 20px; background: #182235;
+  border-radius: 8px; }
+details { background: #182235; border-radius: 8px; padding: 12px 18px; margin: 12px 0; }
+summary { cursor: pointer; font-weight: 600; }
+fieldset { border: 1px solid #33425C; border-radius: 10px; margin: 20px 0; padding: 16px 20px; }
+fieldset label { display: block; padding: 8px; border-radius: 6px; cursor: pointer; }
+fieldset label:hover { background: #182235; } .why { display: block; font-size: 16px; margin: 4px 0 0 28px; }
+[hidden] { display: none !important; }
+.right .why { color: #5FD38D; } .wrong .why { color: #FF7B7B; }
+.ends { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; }
+pre.source { max-height: 480px; } fieldset pre { margin: 12px 0; }
+@media (max-width: 860px) { .shell { display: block; } nav .inner { position: static; max-height: 220px; }
+  main { padding: 24px 20px 60px; } }
+</style></head>
+<body><div class="shell"><nav aria-label="Section"><div class="inner"><a href="../index.html">All sections</a><strong>S03</strong><a href="S03-L01.html" data-id="S03-L01">Statements, comments and indentation</a><a href="S03-L02.html" data-id="S03-L02">Variables are name tags, not boxes</a><a href="S03-L03.html" data-id="S03-L03">Naming conventions and constants</a><a href="S03-L04.html" data-id="S03-L04">Numbers: int, float and why 0.1 + 0.2 surprises you</a><a href="S03-L05.html" data-id="S03-L05">Booleans, None and checking a type</a><a href="S03-L06.html" data-id="S03-L06">Converting between types</a><a href="S03-L07.html" data-id="S03-L07">Printing output with f-strings</a><a href="S03-L08.html" data-id="S03-L08">Reading input from the user</a><a href="S03-L09.html" data-id="S03-L09">Reading your first error messages</a><a href="S03-L10.html" data-id="S03-L10">Build together: a tip splitter</a><a href="S03-quiz.html" data-id="S03-quiz" class="here" aria-current="page">Section assessment</a></div></nav><main><h1>First Programs: Syntax, Variables and Input: assessment</h1><p class="meta">Pass mark: 70%. Take it without looking at the lessons.</p><form class="quiz" data-id="S03-quiz"><fieldset><legend>Question 1</legend><p>Which part of this line does Python ignore?</p>
+<pre><code class="language-python"><span class="n">speed</span> <span class="o">=</span> <span class="mi">30</span>  <span class="c1"># km per hour</span>
+</code></pre>
+<label data-correct="1"><input type="radio" name="q1" value="0"> <code># km per hour</code><span class="why" hidden>Correct. Everything from <code>#</code> to the end of the line is a comment for people.</span></label><label data-correct="0"><input type="radio" name="q1" value="1"> <code>speed =</code><span class="why" hidden>Not quite. This gives the value a name, so it matters.</span></label><label data-correct="0"><input type="radio" name="q1" value="2"> Nothing, because Python reads the comment too<span class="why" hidden>Not quite. Python skips comments. They have no effect when the program runs.</span></label></fieldset><fieldset><legend>Question 2</legend><p>What happens when you run this file?</p>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="s2">"Bus"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Tram"</span><span class="p">)</span>
+</code></pre>
+<label data-correct="0"><input type="radio" name="q2" value="0"> <code>Bus</code> appears, then an error about line 2<span class="why" hidden>Not quite. Indentation is checked before anything runs, so <code>Bus</code> never appears.</span></label><label data-correct="0"><input type="radio" name="q2" value="1"> <code>Bus</code> and <code>Tram</code> appear, because spaces are ignored<span class="why" hidden>Not quite. Spaces at the start of a line have meaning in Python.</span></label><label data-correct="1"><input type="radio" name="q2" value="2"> Nothing appears except an <code>IndentationError</code><span class="why" hidden>Correct. Line 2 is indented for no reason, and the whole file is checked first.</span></label></fieldset><fieldset><legend>Question 3</legend><p>What does this show?</p>
+<pre><code class="language-python"><span class="n">start</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">finish</span> <span class="o">=</span> <span class="n">start</span>
+<span class="n">start</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">finish</span><span class="p">)</span>
+</code></pre>
+<label data-correct="0"><input type="radio" name="q3" value="0"> <code>25</code>, because <code>finish</code> follows <code>start</code><span class="why" hidden>Not quite. Names are not linked to each other. <code>finish</code> was attached to the value 10.</span></label><label data-correct="1"><input type="radio" name="q3" value="1"> <code>10</code>, because only the name <code>start</code> was moved<span class="why" hidden>Correct. <code>finish</code> still refers to the same value as before.</span></label><label data-correct="0"><input type="radio" name="q3" value="2"> An error, because <code>start</code> was already used<span class="why" hidden>Not quite. A name can be moved to another value at any time.</span></label></fieldset><fieldset><legend>Question 4</legend><p>A program needs a fixed limit of 8 passengers that never changes while it runs. Which name follows Python's conventions best?</p>
+<label data-correct="1"><input type="radio" name="q4" value="0"> <code>MAX_PASSENGERS = 8</code><span class="why" hidden>Correct. Capitals with underscores tell the reader that this is a constant.</span></label><label data-correct="0"><input type="radio" name="q4" value="1"> <code>MaxPassengers = 8</code><span class="why" hidden>Not quite. Python runs it, but this style is not used for constants.</span></label><label data-correct="0"><input type="radio" name="q4" value="2"> <code>mp = 8</code><span class="why" hidden>Not quite. It is short, and the next reader has to guess what it means.</span></label></fieldset><fieldset><legend>Question 5</legend><p>Which of these names is <strong>not</strong> allowed by Python?</p>
+<label data-correct="0"><input type="radio" name="q5" value="0"> <code>route_2</code><span class="why" hidden>Not quite. Digits are fine anywhere except at the start.</span></label><label data-correct="0"><input type="radio" name="q5" value="1"> <code>_route</code><span class="why" hidden>Not quite. A name may begin with an underscore.</span></label><label data-correct="1"><input type="radio" name="q5" value="2"> <code>2nd_route</code><span class="why" hidden>Correct. A name cannot begin with a digit, so this is a <code>SyntaxError</code>.</span></label></fieldset><fieldset><legend>Question 6</legend><p>What is the main reason that <code>print(0.1 + 0.2)</code> shows <code>0.30000000000000004</code>?</p>
+<label data-correct="0"><input type="radio" name="q6" value="0"> Python has a bug in its addition<span class="why" hidden>Not quite. The same thing happens in most languages, because of how floats are stored.</span></label><label data-correct="1"><input type="radio" name="q6" value="1"> 0.1 and 0.2 cannot be stored exactly as floats<span class="why" hidden>Correct. Each is stored as the nearest possible value, and the tiny differences show up.</span></label><label data-correct="0"><input type="radio" name="q6" value="2"> <code>print</code> adds random digits to decimal numbers<span class="why" hidden>Not quite. The digits are not random. You get the same result every time.</span></label></fieldset><fieldset><legend>Question 7</legend><p>What type does <code>6 / 2</code> give?</p>
+<label data-correct="0"><input type="radio" name="q7" value="0"> <code>int</code>, because the answer is a whole number<span class="why" hidden>Not quite. <code>/</code> gives a float even when the division is exact.</span></label><label data-correct="0"><input type="radio" name="q7" value="1"> <code>str</code>, because <code>print</code> shows it as text<span class="why" hidden>Not quite. Showing a value does not change its type.</span></label><label data-correct="1"><input type="radio" name="q7" value="2"> <code>float</code>, because <code>/</code> always gives one for ints<span class="why" hidden>Correct. The result is <code>3.0</code>.</span></label></fieldset><fieldset><legend>Question 8</legend><p>A form has a question that nobody has answered yet. Which value says &quot;there is no answer&quot; most clearly?</p>
+<label data-correct="1"><input type="radio" name="q8" value="0"> <code>None</code><span class="why" hidden>Correct. <code>None</code> stands for the absence of a value.</span></label><label data-correct="0"><input type="radio" name="q8" value="1"> <code>0</code><span class="why" hidden>Not quite. Zero could be a real answer, so the two cases could not be told apart.</span></label><label data-correct="0"><input type="radio" name="q8" value="2"> <code>&quot;None&quot;</code><span class="why" hidden>Not quite. With quotes, this is ordinary text of four characters.</span></label></fieldset><fieldset><legend>Question 9</legend><p>What does this show?</p>
+<pre><code class="language-python"><span class="n">open_today</span> <span class="o">=</span> <span class="s2">"True"</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">open_today</span><span class="p">))</span>
+</code></pre>
+<label data-correct="0"><input type="radio" name="q9" value="0"> <code>&lt;class 'bool'&gt;</code><span class="why" hidden>Not quite. That would need <code>True</code> without quotes.</span></label><label data-correct="1"><input type="radio" name="q9" value="1"> <code>&lt;class 'str'&gt;</code><span class="why" hidden>Correct. The quotes make it text, whatever the text says.</span></label><label data-correct="0"><input type="radio" name="q9" value="2"> <code>True</code><span class="why" hidden>Not quite. <code>type</code> gives the type of the value, not the value itself.</span></label></fieldset><fieldset><legend>Question 10</legend><p>Which conversion gives <code>7</code>?</p>
+<label data-correct="0"><input type="radio" name="q10" value="0"> <code>int(&quot;7.9&quot;)</code><span class="why" hidden>Not quite. This raises a <code>ValueError</code>: the text is not a whole number.</span></label><label data-correct="0"><input type="radio" name="q10" value="1"> <code>round(7.9)</code><span class="why" hidden>Not quite. This gives 8, the nearest whole number.</span></label><label data-correct="1"><input type="radio" name="q10" value="2"> <code>int(7.9)</code><span class="why" hidden>Correct. Converting a float with <code>int</code> cuts off the decimals.</span></label></fieldset><fieldset><legend>Question 11</legend><p><code>fare = 1249.5</code>. Which line prints <code>Fare: 1,249.50</code>?</p>
+<label data-correct="0"><input type="radio" name="q11" value="0"> <code>print(&quot;Fare: {fare:,.2f}&quot;)</code><span class="why" hidden>Not quite. Without the <code>f</code> before the quote, the braces are printed as they are.</span></label><label data-correct="1"><input type="radio" name="q11" value="1"> <code>print(f&quot;Fare: {fare:,.2f}&quot;)</code><span class="why" hidden>Correct. The comma separates thousands and <code>.2f</code> shows two decimals.</span></label><label data-correct="0"><input type="radio" name="q11" value="2"> <code>print(f&quot;Fare: {fare:.2f}&quot;)</code><span class="why" hidden>Not quite. This shows 1249.50, without the comma.</span></label></fieldset><fieldset><legend>Question 12</legend><p>The person types <code>8</code>. What does this show after the prompt?</p>
+<pre><code class="language-python"><span class="n">stops</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Stops? "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stops</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+</code></pre>
+<label data-correct="1"><input type="radio" name="q12" value="0"> <code>88</code><span class="why" hidden>Correct. <code>input()</code> returned the text <code>&quot;8&quot;</code>, and <code>*</code> repeats text.</span></label><label data-correct="0"><input type="radio" name="q12" value="1"> <code>16</code><span class="why" hidden>Not quite. That needs <code>int(input(&quot;Stops? &quot;))</code>.</span></label><label data-correct="0"><input type="radio" name="q12" value="2"> A <code>TypeError</code><span class="why" hidden>Not quite. Multiplying text by a whole number is allowed. It repeats the text.</span></label></fieldset><fieldset><legend>Question 13</legend><p>A traceback ends with <code>NameError: name 'tickt' is not defined. Did you mean: 'ticket'?</code> What is the most likely cause?</p>
+<label data-correct="0"><input type="radio" name="q13" value="0"> The value of <code>ticket</code> has the wrong type<span class="why" hidden>Not quite. A wrong type would give a <code>TypeError</code> or a <code>ValueError</code>.</span></label><label data-correct="0"><input type="radio" name="q13" value="1"> The program needs to be installed again<span class="why" hidden>Not quite. The message is about one name in your own code.</span></label><label data-correct="1"><input type="radio" name="q13" value="2"> A name was misspelled where it was used<span class="why" hidden>Correct. Python knows <code>ticket</code>, but not <code>tickt</code>.</span></label></fieldset><fieldset><legend>Question 14</legend><p>This program stops on line 3. Which line should you change?</p>
+<pre><code class="language-python"><span class="n">weight</span> <span class="o">=</span> <span class="s2">"12 kg"</span>
+<span class="n">boxes</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="n">total</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">weight</span><span class="p">)</span> <span class="o">*</span> <span class="n">boxes</span>
+</code></pre>
+<label data-correct="0"><input type="radio" name="q14" value="0"> Line 3, by removing <code>float</code><span class="why" hidden>Not quite. That gives the text repeated five times, not a weight.</span></label><label data-correct="1"><input type="radio" name="q14" value="1"> Line 1, where the unit is part of the text<span class="why" hidden>Correct. <code>float</code> cannot read <code>12 kg</code>. The cause is where the text was created.</span></label><label data-correct="0"><input type="radio" name="q14" value="2"> Line 2, by putting quotes around the 5<span class="why" hidden>Not quite. <code>boxes</code> is a number already, and it should stay one.</span></label></fieldset><fieldset><legend>Question 15</legend><p>Three people split 20.00, and each share is rounded to 6.67. What is true?</p>
+<label data-correct="1"><input type="radio" name="q15" value="0"> They collect 20.01, so the group needs a rule for the cent<span class="why" hidden>Correct. 3 × 6.67 is 20.01. Rounding can miss in both directions.</span></label><label data-correct="0"><input type="radio" name="q15" value="1"> They collect exactly 20.00, because <code>round</code> corrects it<span class="why" hidden>Not quite. <code>round</code> looks at one share. It does not know about the total.</span></label><label data-correct="0"><input type="radio" name="q15" value="2"> The program has a bug, because 20 can be divided by 3<span class="why" hidden>Not quite. 20 / 3 has endless decimals, so no equal share in whole cents exists.</span></label></fieldset><button type="submit">Check answers</button> <output role="status"></output></form><h2>Assessment: a trip-cost planner</h2>
+<p>Write a program that asks about a group trip and prints a clear cost summary.</p>
+<p><strong>Time:</strong> about 60 minutes. <strong>Pass mark:</strong> 70 points out of 100. You may use your notes and the lessons.</p>
+<h2>The questions</h2>
+<p>Ask these six questions, in this order, with exactly these prompts. Each prompt ends with one space.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Order</th>
+<th>Prompt</th>
+<th>Example answer</th>
+<th>Kind of value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td><code>Destination: </code></td>
+<td><code>Lisbon</code></td>
+<td>text</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td><code>Travelers: </code></td>
+<td><code>3</code></td>
+<td>whole number</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td><code>Nights: </code></td>
+<td><code>4</code></td>
+<td>whole number</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td><code>Ticket per person: </code></td>
+<td><code>125.50</code></td>
+<td>decimal number</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td><code>Room per night: </code></td>
+<td><code>96</code></td>
+<td>decimal number</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td><code>Food per person per day: </code></td>
+<td><code>32.50</code></td>
+<td>decimal number</td>
+</tr>
+</tbody>
+</table>
+<h2>The rules</h2>
+<ul>
+<li><strong>Tickets:</strong> every traveler needs one ticket.</li>
+<li><strong>Room:</strong> the whole group shares one room, so its price does not depend on the number of travelers.</li>
+<li><strong>Food:</strong> everyone eats on every day of the trip. A trip has <strong>one more day than it has nights</strong>: 4 nights are 5 days.</li>
+<li><strong>Total:</strong> tickets, room and food together.</li>
+<li><strong>Per person:</strong> the total divided equally among the travelers.</li>
+<li>Calculate with the full values. Round only when you print.</li>
+</ul>
+<h2>The output</h2>
+<p>After the last answer, print an empty line and then exactly these eight lines. Every amount has two decimals and a comma between thousands. There is one space after each colon and no space at the end of a line.</p>
+<pre><code class="language-text">Trip to Lisbon
+Travelers: 3
+Days: 5
+Tickets: 376.50
+Room: 384.00
+Food: 487.50
+Total: 1,248.00
+Per person: 416.00
+</code></pre>
+<p>A complete run in the terminal begins like this:</p>
+<pre><code class="language-text">Destination: Lisbon
+Travelers: 3
+Nights: 4
+Ticket per person: 125.50
+Room per night: 96
+Food per person per day: 32.50
+
+Trip to Lisbon
+Travelers: 3
+</code></pre>
+<h2>What you can assume</h2>
+<p>The answers are always suitable: whole numbers where whole numbers are needed, a dot in decimal numbers, and at least one traveler. Your program does not have to handle anything else. It will stop with an error if someone types &quot;three&quot;, and that is acceptable here.</p>
+<h2>How to work</h2>
+<ol>
+<li>Work out the Lisbon example by hand and compare it with the output above.</li>
+<li>Build the calculation with fixed values first.</li>
+<li>Add the questions, then the formatted output. Run the program after each stage.</li>
+<li>Save the finished program as <code>solution.py</code>.</li>
+<li>Add at least one comment that explains a <em>reason</em>, not what a line does.</li>
+</ol>
+<h2>Check your work</h2>
+<table>
+<thead>
+<tr>
+<th>Destination</th>
+<th style="text-align:right">Travelers</th>
+<th style="text-align:right">Nights</th>
+<th style="text-align:right">Ticket</th>
+<th style="text-align:right">Room</th>
+<th style="text-align:right">Food</th>
+<th style="text-align:right">Total</th>
+<th style="text-align:right">Per person</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lisbon</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">125.50</td>
+<td style="text-align:right">96</td>
+<td style="text-align:right">32.50</td>
+<td style="text-align:right">1,248.00</td>
+<td style="text-align:right">416.00</td>
+</tr>
+<tr>
+<td>Kyoto</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">80</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">65.00</td>
+<td style="text-align:right">65.00</td>
+</tr>
+<tr>
+<td>Cusco</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">380.00</td>
+<td style="text-align:right">54.29</td>
+</tr>
+</tbody>
+</table>
+<p>Kyoto is a day trip: no nights, but one day of food.</p>
+<p>The solution folder has automatic tests in <code>test_solution.py</code>. You do not need to understand them yet. To use them, put a copy beside your <code>solution.py</code> and run <code>python -m pytest</code> in that folder, if pytest is installed. They compare every character, so check spaces and capital letters first if a test fails.</p>
+<p>When you have finished, give yourself points with the rubric in the solution.</p>
+<h2>Hints</h2>
+<details><summary>Hint 1: the food is too low</summary>
+<p>Did you use the nights or the days?</p>
+</details>
+<details><summary>Hint 2: the room is too high</summary>
+<p>Read the rule about the room again. Who pays for it, and how many rooms are there?</p>
+</details>
+<h2>Assessment: repair a broken receipt program</h2>
+<p>A plant shop wrote a program that prints a receipt. It has <strong>five planted bugs</strong>. Your task is to find them, repair them and explain them.</p>
+<p><strong>Time:</strong> about 40 minutes. <strong>Pass mark:</strong> 70 points out of 100. You may use your notes and the lessons.</p>
+<h2>What the program should do</h2>
+<p>It asks three questions, in this order:</p>
+<ol>
+<li><code>Customer: </code></li>
+<li><code>Number of plants: </code></li>
+<li><code>Price per plant: </code></li>
+</ol>
+<p>Then it prints an empty line and the receipt. The rules are:</p>
+<ul>
+<li>The <strong>subtotal</strong> is the number of plants times the price.</li>
+<li>Every customer gets a <strong>discount</strong> of 10 percent of the subtotal.</li>
+<li><strong>Delivery</strong> costs 4.50 and is added after the discount.</li>
+<li>The <strong>total</strong> is the subtotal, minus the discount, plus delivery.</li>
+<li>All four amounts are shown with exactly two decimals.</li>
+</ul>
+<p>A correct run looks like this:</p>
+<pre><code class="language-text">Customer: Noor
+Number of plants: 3
+Price per plant: 12.50
+
+Receipt for Noor
+Subtotal: 37.50
+Discount: 3.75
+Delivery: 4.50
+Total: 38.25
+</code></pre>
+<h2>Your task</h2>
+<ol>
+<li>Copy <code>broken.py</code> to a new file named <code>solution.py</code>, and work on the copy. Keep the original so that you can compare.</li>
+<li>Work out the example above by hand, so that you know why the total is 38.25.</li>
+<li>Find and repair the five bugs. There is one of each kind:
+<ul>
+<li>a grammar problem (<code>SyntaxError</code>)</li>
+<li>a wrong name (<code>NameError</code>)</li>
+<li>a missing or wrong type conversion</li>
+<li>a wrong formula, which gives <strong>no error message</strong></li>
+<li>a formatting problem, which gives <strong>no error message</strong></li>
+</ul>
+</li>
+<li>Fix one bug at a time and run the program after each repair.</li>
+<li>Keep a bug log. For each bug, write its kind, the line where you noticed it, the line you changed, and the cause in one sentence. You can write the log as comments at the end of your file.</li>
+</ol>
+<p>Repair the program; do not rewrite it. The questions, their order and the words on the receipt must stay the same.</p>
+<h2>Check your work</h2>
+<p>Run your program with these answers and compare every line:</p>
+<table>
+<thead>
+<tr>
+<th>Customer</th>
+<th style="text-align:right">Plants</th>
+<th style="text-align:right">Price</th>
+<th style="text-align:right">Subtotal</th>
+<th style="text-align:right">Discount</th>
+<th style="text-align:right">Delivery</th>
+<th style="text-align:right">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Noor</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">12.50</td>
+<td style="text-align:right">37.50</td>
+<td style="text-align:right">3.75</td>
+<td style="text-align:right">4.50</td>
+<td style="text-align:right">38.25</td>
+</tr>
+<tr>
+<td>Tomas</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">20.00</td>
+<td style="text-align:right">2.00</td>
+<td style="text-align:right">4.50</td>
+<td style="text-align:right">22.50</td>
+</tr>
+<tr>
+<td>Yuki</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">4.50</td>
+<td style="text-align:right">4.50</td>
+</tr>
+</tbody>
+</table>
+<p>The solution folder also has a file of automatic tests, <code>test_solution.py</code>. You do not need to understand it yet. To use it, put a copy beside your <code>solution.py</code> and run <code>python -m pytest</code> in that folder, if pytest is installed.</p>
+<p>When you have finished, compare your log with the solution and give yourself points with the rubric there.</p>
+<h2>Hints</h2>
+<details><summary>Hint 1: I repaired the grammar and now there is another error</summary>
+<p>That is progress. The grammar problem hid all the others.</p>
+</details>
+<details><summary>Hint 2: the program runs, but I have found only three bugs</summary>
+<p>The last two are silent. Compare each printed line with your own calculation, from the top down. The first line that differs is the place to begin.</p>
+</details>
+</main></div><script>
+let done = {};
+try { done = JSON.parse(localStorage.getItem('bootcamp-done') || '{}'); } catch {}
+const mark = () => document.querySelectorAll('nav a[data-id]').forEach(a =>
+  a.classList.toggle('done', !!done[a.dataset.id]));
+document.querySelectorAll('form.quiz').forEach(form => form.addEventListener('submit', e => {
+  e.preventDefault();
+  const sets = [...form.querySelectorAll('fieldset')];
+  const open = sets.filter(s => !s.querySelector('input:checked'));
+  const result = form.querySelector('output');
+  if (open.length) { result.textContent = `Answer every question first: ${open.length} left.`; return; }
+  let score = 0;
+  sets.forEach(s => s.querySelectorAll('label').forEach(l => {
+    const input = l.querySelector('input'), correct = l.dataset.correct === '1';
+    l.className = correct ? 'right' : input.checked ? 'wrong' : '';
+    l.querySelector('.why').hidden = false;
+    if (correct && input.checked) score++;
+  }));
+  result.textContent = `You scored ${score} out of ${sets.length}.` +
+    (score / sets.length >= .7 ? ' Ready to move on.' : ' Review the explanations, then try again.');
+  if (score / sets.length >= .7) { done[form.dataset.id] = 1;
+    try { localStorage.setItem('bootcamp-done', JSON.stringify(done)); } catch {} mark(); }
+}));
+mark();
+</script></body></html>

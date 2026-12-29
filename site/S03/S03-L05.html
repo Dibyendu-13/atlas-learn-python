@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Booleans, None and checking a type · S03-L05</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+.shell { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 100vh; }
+nav { background: #182235; border-right: 1px solid #33425C; padding: 20px; font-size: 15px; }
+nav .inner { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; }
+nav a { display: block; padding: 7px 10px; color: inherit; text-decoration: none; border-radius: 6px; }
+nav a:hover { background: #33425C; } nav a.here { color: #FFD343; font-weight: 600; }
+nav a.done::after { content: " ✓"; color: #5FD38D; }
+main { max-width: 860px; padding: 40px 48px 80px; }
+h1 { font-size: 36px; line-height: 1.2; margin: 0 0 8px; } h2 { margin: 2.2em 0 .6em; font-size: 26px; }
+h3 { margin: 1.6em 0 .4em; font-size: 20px; } .meta { color: #A9B6C9; margin-top: 0; }
+img { max-width: 100%; display: block; margin: 24px 0; } figure { margin: 24px 0; }
+iframe.demo { width: 100%; height: 560px; border: 1px solid #33425C; border-radius: 10px; }
+figcaption { font-size: 15px; color: #A9B6C9; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid #33425C; padding: 8px 12px; text-align: left; vertical-align: top; }
+th { background: #182235; } blockquote { margin: 20px 0; padding: 2px 20px; background: #182235;
+  border-radius: 8px; }
+details { background: #182235; border-radius: 8px; padding: 12px 18px; margin: 12px 0; }
+summary { cursor: pointer; font-weight: 600; }
+fieldset { border: 1px solid #33425C; border-radius: 10px; margin: 20px 0; padding: 16px 20px; }
+fieldset label { display: block; padding: 8px; border-radius: 6px; cursor: pointer; }
+fieldset label:hover { background: #182235; } .why { display: block; font-size: 16px; margin: 4px 0 0 28px; }
+[hidden] { display: none !important; }
+.right .why { color: #5FD38D; } .wrong .why { color: #FF7B7B; }
+.ends { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; }
+pre.source { max-height: 480px; } fieldset pre { margin: 12px 0; }
+@media (max-width: 860px) { .shell { display: block; } nav .inner { position: static; max-height: 220px; }
+  main { padding: 24px 20px 60px; } }
+</style></head>
+<body><div class="shell"><nav aria-label="Section"><div class="inner"><a href="../index.html">All sections</a><strong>S03</strong><a href="S03-L01.html" data-id="S03-L01">Statements, comments and indentation</a><a href="S03-L02.html" data-id="S03-L02">Variables are name tags, not boxes</a><a href="S03-L03.html" data-id="S03-L03">Naming conventions and constants</a><a href="S03-L04.html" data-id="S03-L04">Numbers: int, float and why 0.1 + 0.2 surprises you</a><a href="S03-L05.html" data-id="S03-L05" class="here" aria-current="page">Booleans, None and checking a type</a><a href="S03-L06.html" data-id="S03-L06">Converting between types</a><a href="S03-L07.html" data-id="S03-L07">Printing output with f-strings</a><a href="S03-L08.html" data-id="S03-L08">Reading input from the user</a><a href="S03-L09.html" data-id="S03-L09">Reading your first error messages</a><a href="S03-L10.html" data-id="S03-L10">Build together: a tip splitter</a><a href="S03-quiz.html" data-id="S03-quiz">Section assessment</a></div></nav><main><h1>Booleans, None and checking a type</h1><p class="meta">S03-L05 · about 6 minutes of slides · <a href="../../presentations/S03/S03-L05-booleans-none-and-checking-a-type.html">Open the slides and narration</a></p><h2>In one minute</h2>
+<p>Every object has a <strong>type</strong>, which decides what you can do with it. <code>type()</code> tells you what it is. You know <code>int</code> and <code>float</code>; text has the type <code>str</code>, short for <em>string</em>. A <strong>Boolean</strong>, type <code>bool</code>, is either <code>True</code> or <code>False</code>. <code>None</code> is a special object that means &quot;no value here&quot;. It is not the same as zero, empty text or <code>False</code>, and choosing it on purpose keeps your data honest.</p>
+<h2>The problem</h2>
+<p>A cold-storage room sends its temperature to a program every hour. At 03:00 the sensor failed and sent nothing. The program recorded this:</p>
+<pre><code class="language-python"><span class="n">temperature_at_3</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Temperature at 03:00:"</span><span class="p">,</span> <span class="n">temperature_at_3</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">Temperature at 03:00: 0
+</code></pre>
+<p>Zero degrees is a real temperature. Tomorrow, nobody will be able to tell &quot;it was freezing&quot; from &quot;we do not know&quot;. The program needs a way to say <em>there is no reading</em>.</p>
+<h2>The idea</h2>
+<h3>Four things that mean different things</h3>
+<p><img src="../../diagrams/S03/S03-L05-V1.svg" alt="Four names refer to four different objects: None, 0, empty text and False" /></p>
+<p>Think of a paper form with a box for &quot;Number of children&quot;:</p>
+<ul>
+<li><strong><code>0</code></strong> is an answer: none.</li>
+<li><strong><code>&quot;&quot;</code></strong> is a text box that contains no characters. The two quotation marks have nothing between them, not even a space.</li>
+<li><strong><code>False</code></strong> is the answer &quot;no&quot; to a yes-or-no question.</li>
+<li><strong><code>None</code></strong> says that there is no answer: not asked, not known, or not yet.</li>
+</ul>
+<p>The comparison has a limit. A blank space on paper is nothing at all, while <code>None</code> is a real object that a name can refer to and <code>print</code> can show. It exists to represent absence.</p>
+<h3>Booleans</h3>
+<p>A <strong>Boolean</strong> answers a yes-or-no question. There are only two, <code>True</code> and <code>False</code>, and both need a capital letter. They are named after George Boole, a mathematician who studied logic.</p>
+<p>You can write a Boolean directly, or get one by asking a question. You have already seen questions such as <code>wind_speed &gt; 40</code>. Such an expression produces an object, like any other:</p>
+<pre><code class="language-python"><span class="n">door_open</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">too_warm</span> <span class="o">=</span> <span class="mi">9</span> <span class="o">&gt;</span> <span class="mi">8</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">door_open</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">too_warm</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">False
+True
+</code></pre>
+<p>Section 5 covers comparisons properly and uses them to make decisions.</p>
+<h3>Asking for a type</h3>
+<p>Put an object, or a name that refers to one, inside <code>type()</code>:</p>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="mi">12</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="mf">12.0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="s2">"12"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="kc">True</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="kc">None</span><span class="p">))</span>
+</code></pre>
+<pre><code class="language-output">&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'str'&gt;
+&lt;class 'bool'&gt;
+&lt;class 'NoneType'&gt;
+</code></pre>
+<p>Read the word between the single quotation marks. In Python, <em>class</em> and <em>type</em> mean the same thing here. Notice the third line: the quotation marks make <code>&quot;12&quot;</code> a piece of text, although it looks like a number.</p>
+<h2>See it work</h2>
+<p>The cold-storage program can now be honest. <code>None</code> is a promise that a value may come later.</p>
+<pre><code class="language-python"><span class="n">temperature</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">temperature</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">temperature</span><span class="p">))</span>
+
+<span class="n">temperature</span> <span class="o">=</span> <span class="o">-</span><span class="mf">18.5</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">temperature</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">temperature</span><span class="p">))</span>
+</code></pre>
+<pre><code class="language-output">None &lt;class 'NoneType'&gt;
+-18.5 &lt;class 'float'&gt;
+</code></pre>
+<p>The <em>name</em> <code>temperature</code> has no type of its own. Types belong to objects. When the tag moves, <code>type()</code> reports on the new object.</p>
+<h3>Similar on screen, different underneath</h3>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"True"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="kc">True</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="s2">"True"</span><span class="p">))</span>
+</code></pre>
+<pre><code class="language-output">True
+True
+&lt;class 'bool'&gt;
+&lt;class 'str'&gt;
+</code></pre>
+<p><code>print</code> leaves out quotation marks, so the first two lines look identical. When a value behaves strangely, do not trust its appearance. Ask for its type.</p>
+<h3><code>None</code> from <code>print</code></h3>
+<p><code>print</code> <em>shows</em> something, but it has no result to hand back. If you tie a name to it, you get <code>None</code>:</p>
+<pre><code class="language-python"><span class="n">message</span> <span class="o">=</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"Door closed"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">Door closed
+None
+</code></pre>
+<p>If an unexpected <code>None</code> appears in your output, look for a line like the first one.</p>
+<h2>Try it interactively</h2>
+<p>Step through one night in the cold store. Before each step, predict the value <em>and</em> the type of the name that changes.</p>
+<figure><iframe class="demo" src="../../diagrams/S03/S03-L05-V2.html" title="Step through the sensor readings" loading="lazy"></iframe><figcaption><a href="../../diagrams/S03/S03-L05-V2.html" target="_blank">Step through the sensor readings (full screen)</a></figcaption></figure>
+<p>The small gray word beside each value is its type. Watch it change as <code>last_reading</code> moves from <code>None</code> to a number.</p>
+<h2>Common mistakes</h2>
+<p><strong>Forgetting the capital letter.</strong> Other languages write <code>true</code>. Python thinks it is a name you have not created:</p>
+<pre><code class="language-python"><span class="n">delivered</span> <span class="o">=</span> <span class="n">true</span>
+</code></pre>
+<pre><code class="language-output">Traceback (most recent call last):
+  File "example.py", line 1, in &lt;module&gt;
+    delivered = true
+                ^^^^
+NameError: name 'true' is not defined. Did you mean: 'True'?
+</code></pre>
+<p><strong>Calculating with <code>None</code>.</strong></p>
+<pre><code class="language-python"><span class="n">last_reading</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">last_reading</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">Traceback (most recent call last):
+  File "example.py", line 2, in &lt;module&gt;
+    print(last_reading + 0.5)
+          ~~~~~~~~~~~~~^~~~~
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'float'
+</code></pre>
+<p>Read it as &quot;I cannot add nothing and a number&quot;. <code>NoneType</code> in an error message almost always means that a value you expected never arrived. This error is useful: with 0 in place of <code>None</code>, the program would have continued with a false reading.</p>
+<p><strong>Putting quotation marks around <code>None</code>, <code>True</code> or <code>False</code>.</strong> <code>&quot;None&quot;</code> is a four-letter piece of text. A name such as <code>last_reading = &quot;None&quot;</code> will look right when printed and be wrong everywhere else.</p>
+<h2>In industry</h2>
+<p>Databases and web forms separate &quot;zero&quot;, &quot;empty&quot; and &quot;unknown&quot; for the same reason. Suppose a survey asks how many days people exercise. If skipped answers are stored as 0, the average drops and the report is wrong, with no error to warn anyone. Teams agree in advance what a missing answer looks like. In Python it is usually <code>None</code>.</p>
+<h2>Interview questions</h2>
+<details><summary>What is the difference between <code>None</code>, <code>0</code>, <code>""</code> and <code>False</code>?</summary>
+<p>They are different objects with different types: <code>NoneType</code>, <code>int</code>, <code>str</code> and <code>bool</code>. <code>0</code>, <code>&quot;&quot;</code> and <code>False</code> are real values: a quantity, a text of length zero and a &quot;no&quot;. <code>None</code> represents the absence of a value. A good answer gives a case where mixing them up does harm, such as storing 0 for a missing measurement.</p>
+</details>
+<details><summary>Is a Boolean a number in Python?</summary>
+<p>Technically, yes. <code>bool</code> is a special kind of <code>int</code>, so <code>True + True</code> gives 2. The documentation discourages relying on this, because it makes code harder to read. The interviewer is checking that you know the detail and that you would still use Booleans for yes-or-no answers only.</p>
+</details>
+<h2>Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Type</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>7</code></td>
+<td><code>int</code></td>
+<td>A count</td>
+</tr>
+<tr>
+<td><code>7.5</code></td>
+<td><code>float</code></td>
+<td>A measurement</td>
+</tr>
+<tr>
+<td><code>&quot;seven&quot;</code>, <code>&quot;&quot;</code></td>
+<td><code>str</code></td>
+<td>Text, including empty text</td>
+</tr>
+<tr>
+<td><code>True</code>, <code>False</code></td>
+<td><code>bool</code></td>
+<td>The answer to a yes-or-no question</td>
+</tr>
+<tr>
+<td><code>None</code></td>
+<td><code>NoneType</code></td>
+<td>Not known, not yet, or not applicable</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Check a type:</strong> <code>print(type(name))</code></p>
+<p><strong>Before you write 0:</strong> did you measure zero, or do you not know?</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://docs.python.org/3/library/constants.html">Python built-in constants: True, False and None</a>. Checked 2026-12-29.</li>
+<li><a href="https://docs.python.org/3/library/functions.html">Python built-in functions: type()</a>. Checked 2026-12-29.</li>
+<li><a href="https://docs.python.org/3/library/stdtypes.html">Python built-in types: Boolean type</a>. Checked 2026-12-29.</li>
+<li>Outputs and error messages were produced by running the examples.</li>
+</ul>
+<h2>Demonstration code</h2><h3><code>main.py</code></h3><pre class="source"><code><span class="c1"># S03-L05 · Booleans, None and checking a type</span>
+
+<span class="c1"># No reading has arrived yet, and None says so honestly.</span>
+<span class="n">last_reading</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">last_reading</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">last_reading</span><span class="p">))</span>
+
+<span class="c1"># The name moves to a number, so type() now reports a float.</span>
+<span class="n">last_reading</span> <span class="o">=</span> <span class="o">-</span><span class="mf">18.5</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">last_reading</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">last_reading</span><span class="p">))</span>
+
+<span class="c1"># A question gives a Boolean.</span>
+<span class="n">too_warm</span> <span class="o">=</span> <span class="n">last_reading</span> <span class="o">&gt;</span> <span class="o">-</span><span class="mi">18</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">too_warm</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">too_warm</span><span class="p">))</span>
+
+<span class="c1"># These look alike when printed, but they are different objects.</span>
+<span class="n">answer</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">label</span> <span class="o">=</span> <span class="s2">"True"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">answer</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">answer</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">label</span><span class="p">))</span>
+</code></pre><h3><code>expected_output.txt</code></h3><pre class="source"><code>None &lt;class 'NoneType'&gt;
+-18.5 &lt;class 'float'&gt;
+False &lt;class 'bool'&gt;
+True &lt;class 'bool'&gt;
+True &lt;class 'str'&gt;
+</code></pre><h2>Practice</h2><h2>Warm-up</h2>
+<p>Write down the type of each object, then check yourself with <code>print(type(...))</code>.</p>
+<ol>
+<li><code>40</code></li>
+<li><code>&quot;40&quot;</code></li>
+<li><code>40.0</code></li>
+<li><code>False</code></li>
+<li><code>&quot;False&quot;</code></li>
+<li><code>None</code></li>
+<li><code>7 &gt; 9</code></li>
+</ol>
+<h2>Main exercise</h2>
+<p>A hiking club keeps a record for each member. Complete <code>starter.py</code> so that every name refers to the object that tells the truth. The secretary's notes say:</p>
+<blockquote>
+<p><strong>Ines Duarte</strong> joined today. She has not been on a hike yet. Boot size 38.5. She has not paid the fee. For &quot;medical notes&quot; she handed the form back with that line left empty, because there is nothing to write. She will be given a guide next week, but we do not know who.</p>
+</blockquote>
+<p>Your program should print each value and its type, one pair per line:</p>
+<pre><code class="language-text">Ines Duarte &lt;class 'str'&gt;
+0 &lt;class 'int'&gt;
+38.5 &lt;class 'float'&gt;
+False &lt;class 'bool'&gt;
+ &lt;class 'str'&gt;
+None &lt;class 'NoneType'&gt;
+</code></pre>
+<p>The fifth line starts with a space. Work out why before you move on.</p>
+<p>Then a week passes. Below your prints, record that her guide is Kofi, and print the guide and its type once more. Do not change the lines above.</p>
+<pre><code class="language-text">Kofi &lt;class 'str'&gt;
+</code></pre>
+<h2>Stretch</h2>
+<ol>
+<li>
+<p>Predict both lines of output, then explain the second one:</p>
+<pre><code class="language-python"><span class="n">result</span> <span class="o">=</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>
+</code></pre>
+</li>
+<li>
+<p>Three members were asked how many hikes they did last year. One answered 6, one answered 0, and one did not reply. Someone stored the answers as 6, 0 and 0. Calculate the average of those three numbers. Then calculate the average of the answers the club really received. What would have happened in Python if the missing answer had been stored as <code>None</code>, and why might that be better?</p>
+</li>
+</ol>
+<h2>Hints</h2>
+<details><summary>Hint 1: choosing the object</summary>
+<p>For each fact, ask: do we know it? If we do, is it a quantity, a yes-or-no answer or text? If we do not, there is one right choice.</p>
+</details>
+<details><summary>Hint 2: the strange space</summary>
+<p><code>print</code> puts a space between the items you separate with commas, even when the first item has no characters to show.</p>
+</details>
+<h3><code>starter.py</code></h3><pre class="source"><code><span class="c1"># Replace each None below unless None is the honest choice.</span>
+<span class="n">name</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">hikes_completed</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">boot_size</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">has_paid</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">medical_notes</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">guide</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
+<span class="c1"># Print the other five values and their types in the same way.</span>
+
+<span class="c1"># A week later: record the guide and print it again.</span>
+</code></pre><details><summary>Show the solutions</summary><h2>Warm-up</h2>
+<ol>
+<li><code>int</code></li>
+<li><code>str</code>, because of the quotation marks</li>
+<li><code>float</code>, because of the decimal point</li>
+<li><code>bool</code></li>
+<li><code>str</code>: it is a five-letter piece of text</li>
+<li><code>NoneType</code></li>
+<li><code>bool</code>: the question produces the answer <code>False</code>, and that answer is what <code>type</code> receives</li>
+</ol>
+<h2>Main exercise</h2>
+<p>Take the notes one fact at a time:</p>
+<ul>
+<li><strong>Hikes:</strong> we know the number, and it is zero. So <code>0</code>, not <code>None</code>.</li>
+<li><strong>Fee:</strong> a yes-or-no question with a known answer. So <code>False</code>.</li>
+<li><strong>Medical notes:</strong> she answered, and the answer is that there is nothing to write. So empty text, <code>&quot;&quot;</code>.</li>
+<li><strong>Guide:</strong> nobody knows yet. So <code>None</code>.</li>
+</ul>
+<pre><code class="language-python"><span class="n">name</span> <span class="o">=</span> <span class="s2">"Ines Duarte"</span>
+<span class="n">hikes_completed</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">boot_size</span> <span class="o">=</span> <span class="mf">38.5</span>
+<span class="n">has_paid</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">medical_notes</span> <span class="o">=</span> <span class="s2">""</span>
+<span class="n">guide</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">hikes_completed</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">hikes_completed</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">boot_size</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">boot_size</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">has_paid</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">has_paid</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">medical_notes</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">medical_notes</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">guide</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">guide</span><span class="p">))</span>
+
+<span class="n">guide</span> <span class="o">=</span> <span class="s2">"Kofi"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">guide</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">guide</span><span class="p">))</span>
+</code></pre>
+<pre><code class="language-output">Ines Duarte &lt;class 'str'&gt;
+0 &lt;class 'int'&gt;
+38.5 &lt;class 'float'&gt;
+False &lt;class 'bool'&gt;
+ &lt;class 'str'&gt;
+None &lt;class 'NoneType'&gt;
+Kofi &lt;class 'str'&gt;
+</code></pre>
+<p>The fifth line shows empty text, then the space that <code>print</code> puts between its items, then the type. This is why empty text is hard to notice on screen, and why <code>type</code> is worth asking.</p>
+<p>If the form had never been handed back, <code>None</code> would be the honest choice for <code>medical_notes</code>. &quot;There is nothing&quot; and &quot;we have not heard&quot; are different facts, and in a medical record the difference matters.</p>
+<h2>Stretch</h2>
+<ol>
+<li>
+<p>The output is:</p>
+<pre><code class="language-text">Hello
+None &lt;class 'NoneType'&gt;
+</code></pre>
+<p><code>print</code> shows its text, then has no result to hand back. The name <code>result</code> therefore refers to <code>None</code>.</p>
+</li>
+<li>
+<p>The stored numbers give (6 + 0 + 0) / 3 = 2. The answers really received give (6 + 0) / 2 = 3. With <code>None</code>, the addition would have stopped with a <code>TypeError</code>. That is better than a believable wrong number, because someone has to decide what to do about the missing answer.</p>
+</li>
+</ol>
+<h2>Other valid approaches</h2>
+<p>Some programs store <code>&quot;unknown&quot;</code> as text in place of <code>None</code>. It reads well when printed. The cost is that every other part of the program must know that this particular text is special, and a misspelled <code>&quot;unknwon&quot;</code> would pass unnoticed. <code>None</code> has one spelling, and Python complains if you misspell it.</p>
+<h3><code>solution.py</code></h3><pre class="source"><code><span class="n">name</span> <span class="o">=</span> <span class="s2">"Ines Duarte"</span>
+<span class="n">hikes_completed</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">boot_size</span> <span class="o">=</span> <span class="mf">38.5</span>
+<span class="n">has_paid</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">medical_notes</span> <span class="o">=</span> <span class="s2">""</span>  <span class="c1"># she answered: there is nothing to write</span>
+<span class="n">guide</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># not known yet</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">hikes_completed</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">hikes_completed</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">boot_size</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">boot_size</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">has_paid</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">has_paid</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">medical_notes</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">medical_notes</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">guide</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">guide</span><span class="p">))</span>
+
+<span class="c1"># A week later</span>
+<span class="n">guide</span> <span class="o">=</span> <span class="s2">"Kofi"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">guide</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">guide</span><span class="p">))</span>
+</code></pre></details><h2>Check your understanding</h2><form class="quiz" data-id="S03-L05"><fieldset><legend>Question 1</legend><p>A parking app stores the time a car left. The car is still parked. What should <code>left_at</code> refer to?</p>
+<label data-correct="0"><input type="radio" name="q1" value="0"> <code>0</code><span class="why" hidden>Not quite. Zero could be read as a real time, such as midnight. The app would seem to know something it does not.</span></label><label data-correct="0"><input type="radio" name="q1" value="1"> <code>&quot;&quot;</code><span class="why" hidden>Not quite. Empty text says that we have a text and it contains no characters. It does not clearly say &quot;not yet&quot;.</span></label><label data-correct="1"><input type="radio" name="q1" value="2"> <code>None</code><span class="why" hidden>Correct. There is no value yet, and <code>None</code> says exactly that.</span></label></fieldset><fieldset><legend>Question 2</legend><p>What does <code>print(type(&quot;True&quot;))</code> show?</p>
+<label data-correct="0"><input type="radio" name="q2" value="0"> <code>&lt;class 'bool'&gt;</code><span class="why" hidden>Not quite. It would without the quotation marks. With them, it is a piece of text.</span></label><label data-correct="1"><input type="radio" name="q2" value="1"> <code>&lt;class 'str'&gt;</code><span class="why" hidden>Correct. Anything inside quotation marks is text, whatever word it spells.</span></label><label data-correct="0"><input type="radio" name="q2" value="2"> <code>True</code><span class="why" hidden>Not quite. <code>type</code> reports the kind of object, not its value.</span></label></fieldset><fieldset><legend>Question 3</legend><p>A program stops with <code>TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</code>. What is the most likely cause?</p>
+<label data-correct="1"><input type="radio" name="q3" value="0"> A name refers to <code>None</code> where a number was expected<span class="why" hidden>Correct. One side of the <code>+</code> had no value. Find out where that name should have received its number.</span></label><label data-correct="0"><input type="radio" name="q3" value="1"> A name was used before it was ever assigned<span class="why" hidden>Not quite. That gives a <code>NameError</code>. Here the name exists, and it refers to <code>None</code>.</span></label><label data-correct="0"><input type="radio" name="q3" value="2"> One of the two numbers was equal to zero<span class="why" hidden>Not quite. Adding zero works. <code>0</code> is an <code>int</code>, not a <code>NoneType</code>.</span></label></fieldset><fieldset><legend>Question 4</legend><p>What does this print?</p>
+<pre><code class="language-python"><span class="n">seat</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">seat</span> <span class="o">=</span> <span class="mi">14</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">seat</span><span class="p">))</span>
+</code></pre>
+<label data-correct="0"><input type="radio" name="q4" value="0"> <code>&lt;class 'NoneType'&gt;</code><span class="why" hidden>Not quite. The type is not fixed when a name is first used. It belongs to the object the name refers to now.</span></label><label data-correct="1"><input type="radio" name="q4" value="1"> <code>&lt;class 'int'&gt;</code><span class="why" hidden>Correct. The name moved to 14, and <code>type</code> reports on that object.</span></label><label data-correct="0"><input type="radio" name="q4" value="2"> An error, because <code>seat</code> changed its type<span class="why" hidden>Not quite. A Python name may refer to objects of different types at different moments.</span></label></fieldset><button type="submit">Check answers</button> <output role="status"></output></form><div class="ends"><a href="S03-L04.html">Previous</a><a href="S03-L06.html">Next</a></div></main></div><script>
+let done = {};
+try { done = JSON.parse(localStorage.getItem('bootcamp-done') || '{}'); } catch {}
+const mark = () => document.querySelectorAll('nav a[data-id]').forEach(a =>
+  a.classList.toggle('done', !!done[a.dataset.id]));
+document.querySelectorAll('form.quiz').forEach(form => form.addEventListener('submit', e => {
+  e.preventDefault();
+  const sets = [...form.querySelectorAll('fieldset')];
+  const open = sets.filter(s => !s.querySelector('input:checked'));
+  const result = form.querySelector('output');
+  if (open.length) { result.textContent = `Answer every question first: ${open.length} left.`; return; }
+  let score = 0;
+  sets.forEach(s => s.querySelectorAll('label').forEach(l => {
+    const input = l.querySelector('input'), correct = l.dataset.correct === '1';
+    l.className = correct ? 'right' : input.checked ? 'wrong' : '';
+    l.querySelector('.why').hidden = false;
+    if (correct && input.checked) score++;
+  }));
+  result.textContent = `You scored ${score} out of ${sets.length}.` +
+    (score / sets.length >= .7 ? ' Ready to move on.' : ' Review the explanations, then try again.');
+  if (score / sets.length >= .7) { done[form.dataset.id] = 1;
+    try { localStorage.setItem('bootcamp-done', JSON.stringify(done)); } catch {} mark(); }
+}));
+mark();
+</script></body></html>

@@ -178,6 +178,7 @@ summary {{ cursor: pointer; font-weight: 600; }}
 fieldset {{ border: 1px solid {LINE}; border-radius: 10px; margin: 20px 0; padding: 16px 20px; }}
 fieldset label {{ display: block; padding: 8px; border-radius: 6px; cursor: pointer; }}
 fieldset label:hover {{ background: {PANEL}; }} .why {{ display: block; font-size: 16px; margin: 4px 0 0 28px; }}
+[hidden] {{ display: none !important; }}
 .right .why {{ color: {GREEN}; }} .wrong .why {{ color: {RED}; }}
 .ends {{ display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; }}
 pre.source {{ max-height: 480px; }} fieldset pre {{ margin: 12px 0; }}

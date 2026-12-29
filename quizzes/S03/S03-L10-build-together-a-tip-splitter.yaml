@@ -1,0 +1,38 @@
+lecture: S03-L10
+questions:
+  - prompt: "Why does the lesson build the calculation with fixed values before adding `input()`?"
+    options:
+      - text: "Because `input()` gives wrong results in unfinished programs"
+        why: "`input()` works at any time. The order is chosen to help you."
+      - text: "So the arithmetic can be checked quickly, on its own"
+        correct: true
+        why: "You avoid typing answers, and any mistake must be in the few lines you wrote."
+      - text: "Because fixed values are more accurate than typed ones"
+        why: "50 is the same number wherever it came from, once it is converted."
+  - prompt: "A bill of 40 with a 20 percent tip shows a tip of `800.00`. Which line caused it?"
+    options:
+      - text: "`tip = bill * tip_percent`"
+        correct: true
+        why: "40 × 20 is 800. Percent means out of 100, so divide by 100."
+      - text: "`tip_percent = float(input(\"Tip in percent: \"))`"
+        why: "This correctly gives 20.0. The value is used wrongly afterwards."
+      - text: "`print(f\"Tip: {tip:.2f}\")`"
+        why: "The format only shows two decimals. It does not multiply."
+  - prompt: "Why does the program use `round(total / people, 2)` for the share, and not only `:.2f` when printing?"
+    options:
+      - text: "`:.2f` cannot be used with the result of a division"
+        why: "It works with any number, including the result of a division."
+      - text: "`round` makes the shares add up to the exact total"
+        why: "They can still miss by a cent or more, which is why the program shows it."
+      - text: "Later lines must calculate with the amount people really pay"
+        correct: true
+        why: "A format changes only what is shown. `collected` needs the rounded value itself."
+  - prompt: "Someone answers `-2` for the number of people. What does the finished program do?"
+    options:
+      - text: "It shows negative amounts, without any error"
+        correct: true
+        why: "The arithmetic is valid, so Python continues. Checking answers needs decisions."
+      - text: "It stops with a `ValueError` from `int()`"
+        why: "`int(\"-2\")` works, because -2 is a whole number."
+      - text: "It asks for the number of people again"
+        why: "Nothing in the program tells it to repeat a question."

@@ -1,0 +1,20 @@
+- id: V1
+  kind: flow
+  title: "From keys to a number"
+  alt: "Four boxes joined by arrows: someone types 6 and presses Enter, input returns the text 6 in quotes, int turns it into the number 6, and then the program can calculate."
+  nodes:
+    - {label: "Keyboard", sub: "someone types 6 and presses Enter"}
+    - {label: "input()", sub: 'gives you the text "6"'}
+    - {label: "int()", sub: "builds the number 6", color: yellow}
+    - {label: "Calculate", sub: "6 * 2 is 12", color: green}
+- id: V2
+  kind: trace
+  title: "Three questions, three values"
+  alt: "Five lines run one at a time with typed answers. name becomes the text Leila, plants the number 11, liters_each the number 1.5, and total 16.5."
+  inputs: ["Leila", "11", "1.5"]
+  code: |
+    name = input("Whose garden is it? ")
+    plants = int(input("How many plants? "))
+    liters_each = float(input("Liters? "))
+    total = plants * liters_each
+    print(f"{name}: {total:.1f} liters")

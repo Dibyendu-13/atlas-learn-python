@@ -1,0 +1,5 @@
+None <class 'NoneType'>
+-18.5 <class 'float'>
+False <class 'bool'>
+True <class 'bool'>
+True <class 'str'>

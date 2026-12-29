@@ -1,0 +1,31 @@
+- id: V1
+  kind: compare
+  title: "Two kinds of guidance about names"
+  alt: "Two columns. Python's rules: only letters, digits and underscores; no digit first; no keywords; capitals matter. People's conventions: lowercase words with underscores; capitals for constants; say the meaning and the unit; do not reuse names such as print."
+  columns:
+    - title: "Rules: Python checks"
+      items:
+        - "Only letters, digits and underscores"
+        - "A digit cannot come first"
+        - "No keywords, such as if or class"
+        - "Capitals matter: total is not Total"
+    - title: "Conventions: people check"
+      color: yellow
+      items:
+        - "Variables: bag_weight_kg"
+        - "Constants: BAG_LIMIT_KG"
+        - "Say the meaning, and the unit if unclear"
+        - "Leave names such as print alone"
+- id: V2
+  kind: trace
+  title: "Step through the baggage fee"
+  alt: "Two constants are set: a limit of 23 kilograms and a fee of 12. A bag weighs 31, so there are 8 extra kilograms and the fee is 96."
+  code: |
+    BAG_LIMIT_KG = 23
+    FEE_PER_EXTRA_KG = 12
+
+    bag_weight_kg = 31
+    extra_kg = bag_weight_kg - BAG_LIMIT_KG
+    fee = extra_kg * FEE_PER_EXTRA_KG
+    print("Extra weight:", extra_kg)
+    print("Fee:", fee)

@@ -1,0 +1,5 @@
+Score to beat: 120
+High score: 150
+Visitors: 41
+Not calculated again: 60
+Calculated again: 75

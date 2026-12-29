@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import bootcamp  # noqa: E402
+import render  # noqa: E402
 import visuals  # noqa: E402
 
 
@@ -84,3 +85,15 @@ def test_wrong_program_output_is_reported(course):
     files = bootcamp.lecture_files(lecture)
     lesson = files["notes.md"].read_text(encoding="utf-8").replace("\n36\n", "\n37\n", 1)
     assert bootcamp.check_code_blocks(lesson, "notes.md")
+
+
+def test_quiz_explanations_stay_hidden_until_answered():
+    quiz = {"questions": [{"prompt": "q", "options": [{"text": "a", "why": "secret"}]}]}
+    assert '<span class="why" hidden>' in render.quiz_html(quiz, "x")
+    assert "[hidden] { display: none !important; }" in render.SITE_CSS
+
+
+def test_memory_diagram_rejects_values_that_would_overflow():
+    state = {"names": {"a": "x"}, "objects": {"x": ["str", "y" * 27]}}
+    with pytest.raises(ValueError, match="over 26 characters"):
+        visuals.memory({"title": "t", "alt": "a", "states": [state]})

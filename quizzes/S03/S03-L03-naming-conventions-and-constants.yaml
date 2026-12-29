@@ -1,0 +1,38 @@
+lecture: S03-L03
+questions:
+  - prompt: "Which assignment follows PEP 8 and tells a reader the most?"
+    options:
+      - text: "`journeyTimeMin = 45`"
+        why: "The words are clear, but this capital-letter style is not the Python convention for variables."
+      - text: "`journey_minutes = 45`"
+        correct: true
+        why: "It uses lowercase with underscores, and gives both the meaning and the unit."
+      - text: "`the_journey_value = 45`"
+        why: "The style is right, but \"the\" and \"value\" do no work, and the unit is still missing."
+  - prompt: "What happens when this runs?\n\n```python\nMAX_GUESTS = 60\nMAX_GUESTS = 80\nprint(MAX_GUESTS)\n```"
+    options:
+      - text: "It prints `80`"
+        correct: true
+        why: "Capitals are a convention for people. Python moves the name as it would any other."
+      - text: "It prints `60`"
+        why: "That would need Python to ignore the second assignment, and it never does that silently."
+      - text: "It stops with an error"
+        why: "Python has no protection for constants. Only people and extra tools treat capitals as special."
+  - prompt: "You write `class = \"Pottery\"` and get `SyntaxError: invalid syntax`. What is the cause?"
+    options:
+      - text: "Text cannot be assigned to a name"
+        why: "Text is an object like any other, and `course = \"Pottery\"` works."
+      - text: "The name should be in capitals"
+        why: "Capitals would be only a style choice. They are not needed to make an assignment valid."
+      - text: "`class` is part of Python's grammar"
+        correct: true
+        why: "Keywords are reserved. Choose another name, such as `class_name`."
+  - prompt: "A program uses the number 7 in five places. In three of them it means days in a week, and in two it means a delivery fee. What is the best change?"
+    options:
+      - text: "Create one constant named `SEVEN` and use it five times"
+        why: "The name repeats the number and hides the two meanings. It would also be false after a fee change."
+      - text: "Create `DAYS_PER_WEEK` and `DELIVERY_FEE`"
+        correct: true
+        why: "Each meaning gets its own name, so the fee can change without breaking the week."
+      - text: "Add the comment `# seven` beside each number"
+        why: "The comment repeats the code, and there are still five places to edit."

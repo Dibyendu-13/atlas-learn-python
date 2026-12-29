@@ -1,0 +1,38 @@
+lecture: S03-L06
+questions:
+  - prompt: "What does this show?\n\n```python\nadults = \"12\"\nchildren = \"5\"\nprint(adults + children)\n```"
+    options:
+      - text: "`17`"
+        why: "That needs numbers. The quote marks make both values text."
+      - text: "`125`"
+        correct: true
+        why: "`+` joins two strings end to end, so 12 is followed by 5."
+      - text: "A `TypeError`"
+        why: "That happens when text and a number are mixed. Here both values are text."
+  - prompt: "Which line raises a `ValueError`?"
+    options:
+      - text: "`int(6.8)`"
+        why: "This is a number already, so `int` cuts it to 6."
+      - text: "`float(\"6\")`"
+        why: "`float` reads whole numbers too, giving 6.0."
+      - text: "`int(\"6.8\")`"
+        correct: true
+        why: "The text is not written as a whole number. Use `float` for it."
+  - prompt: "After these two lines, what is `count`?\n\n```python\ncount = \"30\"\nint(count)\n```"
+    options:
+      - text: "The text `\"30\"`"
+        correct: true
+        why: "The new number was never given a name, so `count` still refers to the text."
+      - text: "The number `30`"
+        why: "Only `count = int(count)` would move the name to the number."
+      - text: "`None`, because the value was used up"
+        why: "Converting builds a new value and leaves the original alone."
+  - prompt: "A form collects member codes such as `00731`. What should your program do with them?"
+    options:
+      - text: "Convert them with `int`, since they are digits"
+        why: "`int(\"00731\")` is 731, so the leading zeros are lost."
+      - text: "Convert them with `float`, to be safe"
+        why: "That gives 731.0, which loses the zeros and adds a decimal."
+      - text: "Keep them as text, since nobody adds them up"
+        correct: true
+        why: "They are labels, not quantities, and every character matters."

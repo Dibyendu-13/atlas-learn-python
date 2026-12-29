@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S03-L08 Reading input from the user</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>Reading input from the user</h1><div class="screen"><pre><code class="language-python"><span class="n">plants</span> <span class="o">=</span> <span class="mi">6</span>
+<span class="n">liters_each</span> <span class="o">=</span> <span class="mf">1.5</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">plants</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">liters_each</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> liters"</span><span class="p">)</span>
+</code></pre>
+<p>Correct for exactly <strong>one</strong> balcony</p>
+</div></section><section class="slide"><h1>Asking a question</h1><div class="screen"><pre><code class="language-python"><span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"What is your name? "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!"</span><span class="p">)</span>
+</code></pre>
+<p>In the terminal:</p>
+<pre><code class="language-text">What is your name? Leila
+Hello, Leila!
+</code></pre>
+</div></section><section class="slide"><h1>It always gives you text</h1><div class="screen"><pre><code class="language-python"><span class="n">plants</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"How many plants? "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">plants</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+</code></pre>
+<p>Leila types <code>6</code>. What appears?</p>
+</div></section><section class="slide"><h1>From keys to a number</h1><div class="screen"><img src="../../diagrams/S03/S03-L08-V1.svg" alt="Four boxes joined by arrows: someone types 6 and presses Enter, input returns the text 6 in quotes, int turns it into the number 6, and then the program can calculate."></div></section><section class="slide"><h1>Ask and convert</h1><div class="screen"><pre><code class="language-python"><span class="c1"># In two steps</span>
+<span class="n">plants_text</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"How many plants? "</span><span class="p">)</span>
+<span class="n">plants</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">plants_text</span><span class="p">)</span>
+
+<span class="c1"># In one line</span>
+<span class="n">plants</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"How many plants? "</span><span class="p">))</span>
+</code></pre>
+</div></section><section class="slide"><h1>Watch the types</h1><div class="screen"><iframe src="../../diagrams/S03/S03-L08-V2.html" title="Five lines run one at a time with typed answers. name becomes the text Leila, plants the number 11, liters_each the number 1.5, and total 16.5."></iframe></div></section><section class="slide"><h1>When you forget</h1><div class="screen"><pre><code class="language-python"><span class="n">plants</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"How many plants? "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">plants</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">TypeError: can only concatenate str
+(not "int") to str
+</code></pre>
+</div></section><section class="slide"><h1>Someone types &quot;six&quot;</h1><div class="screen"><p><code>int(&quot;six&quot;)</code> stops with a <strong>ValueError</strong></p>
+<p>For now, that's <strong>expected</strong></p>
+</div></section><section class="slide"><h1>Your turn</h1><div class="screen"><p><strong>Ask</strong> with a clear prompt</p>
+<p><strong>Convert</strong> with <code>int</code> or <code>float</code></p>
+<p><strong>Then</strong> calculate</p>
+</div></section><div class="speech"><div class="words" hidden><p>This program tells you how much water a balcony garden needs for a week. Six plants, a liter and a half each, nine liters. It works.</p>
+<p>Then Leila wants to use it, and she has eleven plants. What does she do? Open your code and edit line one? Most people who use a program will never see its code. So the program has to ask.</p>
+</div><div class="words" hidden><p>That's what input is for. Print sends text out. Input brings text in.</p>
+<p>The words in the brackets are called the prompt. That's the question people see. Then the program stops and waits. It'll wait all day. When Leila types her name and presses Enter, whatever she typed becomes the value, and we name it.</p>
+<p>One small thing about the prompt: there's a space before the closing quote. Without it, her answer would be squashed against the question mark.</p>
+</div><div class="words" hidden><p>Now for the surprise. We ask how many plants. Leila types six. We print twice that. What appears on the screen? Decide before I tell you.</p>
+<p>Not twelve. Sixty-six.</p>
+<p>Input always gives you text. Always. She pressed the six key, and we received the character six, in quotes. And in Python, text times two means repeat it. So we got six, six, and no warning whatsoever.</p>
+<p>Why doesn't Python work out that it's a number? Because it can't know what you meant. It might be a quantity. It might be a house number, or part of a password. So you get exactly what was typed, and you decide.</p>
+</div><div class="words" hidden><p>And you already know how to decide. That's why we did conversions first. Keys go in, input hands you text, and int or float turns that text into a number. Only then do you calculate.</p>
+</div><div class="words" hidden><p>You can write that as two steps, with a name for the text and a name for the number. While you're learning, that's a good way to do it, because you can look at each one.</p>
+<p>But you'll see the one-line version everywhere, so let's read it. Start in the middle and work outward. First, input asks the question and gets the text. That text goes straight into int. And the number that comes out gets the name plants.</p>
+</div><div class="words" hidden><p>Here's the finished garden program, with Leila's answers already typed. Follow the names.</p>
+<p>Her name arrives, and it's text. Good, we want text. Next, the plants. No quote marks this time, so int has done its work. Then the liters. Those are measured, not counted, so we used float, and one and a half survives.</p>
+<p>Eleven plants, one and a half liters each. Sixteen and a half liters a week. And if her neighbor has forty plants, nobody has to touch the code.</p>
+</div><div class="words" hidden><p>Let's forget the conversion on purpose. This time we add one, and Python does complain. Can only concatenate str. Concatenate is a long word for join end to end. So Python's saying: &quot;you've given me text on the left, so I can only join more text to it.&quot;</p>
+<p>Which line is the error on? Line two. And which line needs fixing? Line one. That's where int is missing. Keep hold of that idea, because the next lesson depends on it.</p>
+</div><div class="words" hidden><p>You might be wondering what happens if Leila types the word six. The conversion fails, and the program stops. That's not very polite, but it's honest, and we don't have the tools to do better yet. Checking an answer and asking again comes later in the course. Until then, a clear prompt is your best defense.</p>
+</div><div class="words" hidden><p>In the practice, you'll build a paint calculator that asks for the size of a wall and tells you how much to buy.</p>
+<p>Then we'll look at something you've already met a few times today: error messages. They're far more helpful than they look.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S03-L08 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

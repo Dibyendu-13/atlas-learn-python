@@ -1,0 +1,5 @@
+Bill total: Tip in percent: Number of people: 
+Tip:         12.69
+Total:       97.29
+Each person: 24.32
+Collected:   97.28

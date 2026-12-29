@@ -1,0 +1,2 @@
+Extra weight: 8
+Fee: 96

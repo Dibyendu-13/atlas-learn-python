@@ -1,0 +1,22 @@
+- id: V1
+  kind: flow
+  title: "The plan for the tip splitter"
+  alt: "Three boxes joined by arrows. In: bill, tip percent, people. Steps: work out the tip, the total and the share. Out: tip, total, amount per person and amount collected."
+  nodes:
+    - {label: "In", sub: "bill, tip in percent, number of people"}
+    - {label: "Steps", sub: "tip, then total, then share, rounded to cents", color: yellow}
+    - {label: "Out", sub: "tip, total, each person, collected", color: green}
+- id: V2
+  kind: trace
+  title: "Where did the cent go?"
+  alt: "Eight lines run one at a time. The bill is 84.6, the tip 12.69, the total 97.29 and the share 24.32. Four shares make 97.28, one cent less than the total."
+  inputs: ["84.60", "15", "4"]
+  code: |
+    bill = float(input("Bill: "))
+    tip_percent = float(input("Tip: "))
+    people = int(input("People: "))
+    tip = round(bill * tip_percent / 100, 2)
+    total = bill + tip
+    share = round(total / people, 2)
+    collected = share * people
+    print(f"Collected: {collected:.2f}")

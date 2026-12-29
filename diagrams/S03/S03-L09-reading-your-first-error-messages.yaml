@@ -1,0 +1,18 @@
+- id: V1
+  kind: flow
+  direction: down
+  title: "Read a traceback from the bottom"
+  alt: "Three steps from top to bottom: first the last line, which gives the type and an explanation; then the line number, where Python stopped; then the cause, which may be on an earlier line."
+  nodes:
+    - {label: "1. The last line", sub: "WHAT happened: ValueError: could not convert string to float: '86 km'", color: yellow}
+    - {label: "2. The line number", sub: "WHERE Python stopped: line 3"}
+    - {label: "3. The cause", sub: "WHY the value was bad: the unit typed on line 1", color: green}
+- id: V2
+  kind: trace
+  title: "The mistake is on line 1, the error is on line 4"
+  alt: "Four lines run one at a time. nights is the text 3, so cost becomes a long row of 14 threes. The error appears only on line 4, when 5 is added."
+  code: |
+    nights = "3"
+    price = 14
+    cost = nights * price
+    print(cost + 5)

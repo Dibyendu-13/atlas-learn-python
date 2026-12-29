@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S03-L09 Reading your first error messages</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>Reading your first error messages</h1><div class="screen"><pre><code class="language-text">Traceback (most recent call last):
+  File "example.py", line 3, in &lt;module&gt;
+    distance = float(distance_text)
+ValueError: could not convert string to float: '86 km'
+</code></pre>
+</div></section><section class="slide"><h1>Start at the bottom</h1><div class="screen"><img src="../../diagrams/S03/S03-L09-V1.svg" alt="Three steps from top to bottom: first the last line, which gives the type and an explanation; then the line number, where Python stopped; then the cause, which may be on an earlier line."></div></section><section class="slide"><h1>Five common types</h1><div class="screen"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Python is saying</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SyntaxError</code></td>
+<td>I can't read this</td>
+</tr>
+<tr>
+<td><code>IndentationError</code></td>
+<td>These spaces don't fit</td>
+</tr>
+<tr>
+<td><code>NameError</code></td>
+<td>I don't know this name</td>
+</tr>
+<tr>
+<td><code>TypeError</code></td>
+<td>These types don't mix</td>
+</tr>
+<tr>
+<td><code>ValueError</code></td>
+<td>I can't use this value</td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="slide"><h1>Fix one, run again</h1><div class="screen"><pre><code class="language-python"><span class="n">distance</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"86"</span><span class="p">)</span>
+<span class="n">hours</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">speed</span> <span class="o">=</span> <span class="n">distance</span> <span class="o">/</span> <span class="n">hors</span>
+</code></pre>
+<pre><code class="language-output">Traceback (most recent call last):
+  File "example.py", line 3, in &lt;module&gt;
+    speed = distance / hors
+                       ^^^^
+NameError: name 'hors' is not defined. Did you mean: 'hours'?
+</code></pre>
+</div></section><section class="slide"><h1>And once more</h1><div class="screen"><pre><code class="language-python"><span class="n">speed</span> <span class="o">=</span> <span class="mf">21.5</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average speed: "</span> <span class="o">+</span> <span class="n">speed</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">Traceback (most recent call last):
+  File "example.py", line 2, in &lt;module&gt;
+    print("Average speed: " + speed)
+          ~~~~~~~~~~~~~~~~~~^~~~~~~
+TypeError: can only concatenate str (not "float") to str
+</code></pre>
+</div></section><section class="slide"><h1>When Python can&#x27;t read it</h1><div class="screen"><pre><code class="language-python"><span class="n">rider</span> <span class="o">=</span> <span class="s2">"Mateo</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rider</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">  File "example.py", line 1
+    rider = "Mateo
+            ^
+SyntaxError: unterminated string literal (detected at line 1)
+</code></pre>
+</div></section><section class="slide"><h1>The line isn&#x27;t always to blame</h1><div class="screen"><iframe src="../../diagrams/S03/S03-L09-V2.html" title="Four lines run one at a time. nights is the text 3, so cost becomes a long row of 14 threes. The error appears only on line 4, when 5 is added."></iframe></div></section><section class="slide"><h1>Your turn</h1><div class="screen"><ol>
+<li>Last line</li>
+<li>Line number</li>
+<li>Where did the value come from?</li>
+<li>Change <strong>one</strong> thing, run again</li>
+</ol>
+</div></section><div class="speech"><div class="words" hidden><p>Mateo has written a program about a bike ride, and this is what he gets. Most people's first reaction to a block like this is to look away, and then change something at random.</p>
+<p>But read it again, slowly. It tells him the file. The line. What was on the line. And the exact piece of text that caused the trouble. That's four useful facts in four lines. That isn't Python being angry. That's a report, and it's written for him.</p>
+</div><div class="words" hidden><p>It's called a traceback, and the trick is to read it from the bottom.</p>
+<p>The last line says what happened. First the type of error, and then, after the colon, a sentence explaining it. Next, look up for the line number. That's where Python stopped. And then comes the question that you have to answer yourself: why did that line get something it couldn't use?</p>
+<p>Think of a note from a delivery driver. &quot;Couldn't deliver. No name on the bell. Ten past two.&quot; What, where, why. Useful. But the real mistake might've happened days ago, when the label was printed. The note only knows about the door.</p>
+</div><div class="words" hidden><p>These five cover most of what you'll see for now. The first two are about grammar, so they stop the program before it starts. The other three happen while it's running.</p>
+<p>The last two get confused a lot. Type error: wrong kind of thing, like adding text to a number. Value error: right kind of thing, but not a value I can use. Float is happy to take text. It can't do anything with &quot;eighty-six k m&quot;.</p>
+</div><div class="words" hidden><p>So Mateo takes the &quot;k m&quot; out of his text, and runs it again. Another error! Has he made it worse?</p>
+<p>No. Look at where it is. It's further down. The conversion works now, and Python has got to a part it never reached before. A new message is progress.</p>
+<p>This one's a name error. He typed &quot;hors&quot;, and Python even offers a suggestion. It's usually a good one, but it is a guess, so check it's the name you meant.</p>
+</div><div class="words" hidden><p>Fix that, and we get the third and last one. Before I say anything, you try. What type is it? Where do the little marks point? What would you change?</p>
+<p>It's a type error, and the marks sit under the plus sign, with text on one side and a number on the other. An f-string solves it. Three errors, three small repairs, and nobody had to guess.</p>
+</div><div class="words" hidden><p>Grammar errors look slightly different. The word &quot;traceback&quot; is missing, because nothing ever ran. And you might remember why: Python checks the grammar of the whole file before it runs a single line. Unterminated string literal sounds alarming. It means: you opened a quote and never closed it. The little mark shows you which quote.</p>
+</div><div class="words" hidden><p>One last thing, and it's the part that separates reading from understanding. Step through this with me. Three nights, fourteen a night. Stop there and look at the cost. That's not forty-two. It's a long row of threes. And Python hasn't complained!</p>
+<p>It only complains on the next line, when we add five. So the report says line four. But line four is fine. The value was wrong when it arrived. So whenever the reported line looks fine to you, don't keep staring at it. Ask what it was given. Walk backward. Cost came from nights. Nights has quote marks. Line one. That's the cause.</p>
+</div><div class="words" hidden><p>In the practice, you'll get a five-line program with five errors, one of each type. Fix them one at a time, and write down what each message told you.</p>
+<p>And then we'll put everything from this section together, and build something you might really use at a restaurant table.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S03-L09 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

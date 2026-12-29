@@ -28,7 +28,7 @@ Statuses come from `curriculum/data/status.yaml`. `complete` means that automate
 |---|---|---:|---:|---:|---:|
 | S01 | Welcome: How Programming Works | 5 |  |  | 5 |
 | S02 | Setting Up Your Tools | 8 | 8 |  |  |
-| S03 | First Programs: Syntax, Variables and Input | 10 | 10 |  |  |
+| S03 | First Programs: Syntax, Variables and Input | 10 |  |  | 10 |
 | S04 | Strings and Text | 7 | 7 |  |  |
 | S05 | Operators and Decisions | 8 | 8 |  |  |
 | S06 | Loops | 8 | 8 |  |  |

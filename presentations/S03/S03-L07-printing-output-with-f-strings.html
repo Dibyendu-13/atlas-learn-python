@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S03-L07 Printing output with f-strings</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>Printing output with f-strings</h1><div class="screen"><pre><code class="language-text">Our 24 panels made 31.746 kWh ( 1.3227499999999999 each ).
+</code></pre>
+<p>What's wrong with this sentence?</p>
+</div></section><section class="slide"><h1>What we&#x27;ve been doing</h1><div class="screen"><pre><code class="language-python"><span class="n">panels</span> <span class="o">=</span> <span class="mi">24</span>
+<span class="n">energy</span> <span class="o">=</span> <span class="mf">31.746</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Our "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">panels</span><span class="p">)</span> <span class="o">+</span> <span class="s2">" panels made "</span>
+      <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">energy</span><span class="p">)</span> <span class="o">+</span> <span class="s2">" kWh."</span><span class="p">)</span>
+</code></pre>
+</div></section><section class="slide"><h1>Mark the gaps</h1><div class="screen"><pre><code class="language-python"><span class="n">panels</span> <span class="o">=</span> <span class="mi">24</span>
+<span class="n">energy</span> <span class="o">=</span> <span class="mf">31.746</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Our </span><span class="si">{</span><span class="n">panels</span><span class="si">}</span><span class="s2"> panels made </span><span class="si">{</span><span class="n">energy</span><span class="si">}</span><span class="s2"> kWh."</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">Our 24 panels made 31.746 kWh.
+</code></pre>
+</div></section><section class="slide"><h1>What, then how</h1><div class="screen"><img src="../../diagrams/S03/S03-L07-V1.svg" alt="Four boxes in order: the letter f before the quote turns on the gaps, the name energy says what to show, the colon separates, and .2f says to show two digits after the point."></div></section><section class="slide"><h1>The finished sentence</h1><div class="screen"><pre><code class="language-python"><span class="n">panels</span> <span class="o">=</span> <span class="mi">24</span>
+<span class="n">energy</span> <span class="o">=</span> <span class="mf">31.746</span>
+<span class="n">each</span> <span class="o">=</span> <span class="n">energy</span> <span class="o">/</span> <span class="n">panels</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Our </span><span class="si">{</span><span class="n">panels</span><span class="si">}</span><span class="s2"> panels made </span><span class="si">{</span><span class="n">energy</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> kWh"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">each</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> each)."</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">Our 24 panels made 31.7 kWh
+(1.32 each).
+</code></pre>
+</div></section><section class="slide"><h1>Large numbers</h1><div class="screen"><pre><code class="language-python"><span class="n">yearly_energy</span> <span class="o">=</span> <span class="mf">11587.3</span>
+<span class="n">price</span> <span class="o">=</span> <span class="mf">0.24</span>
+<span class="n">saved</span> <span class="o">=</span> <span class="n">yearly_energy</span> <span class="o">*</span> <span class="n">price</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Energy this year: </span><span class="si">{</span><span class="n">yearly_energy</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> kWh"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Money saved: </span><span class="si">{</span><span class="n">saved</span><span class="si">:</span><span class="s2">,.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">Energy this year: 11,587.3 kWh
+Money saved: 2,780.95
+</code></pre>
+</div></section><section class="slide"><h1>Showing is not changing</h1><div class="screen"><iframe src="../../diagrams/S03/S03-L07-V2.html" title="Five lines run one at a time. share is 3.3333333333333335. The output shows 3.33 but share keeps its long value, so three shares print as 10.00. A rounded share is a new number, 3.33, and three of those print as 9.99."></iframe></div></section><section class="slide"><h1>Two ways it goes wrong</h1><div class="screen"><pre><code class="language-python"><span class="n">energy</span> <span class="o">=</span> <span class="s2">"31.746"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Made </span><span class="si">{energy}</span><span class="s2"> kWh"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">Made {energy} kWh
+</code></pre>
+<p>With <code>f</code> and <code>:.2f</code> added:</p>
+<pre><code class="language-text">ValueError: Unknown format code 'f'
+for object of type 'str'
+</code></pre>
+</div></section><section class="slide"><h1>Your turn</h1><div class="screen"><p><strong>Before</strong> the colon: what</p>
+<p><strong>After</strong> the colon: how</p>
+<p>The value itself <strong>never changes</strong></p>
+</div></section><div class="speech"><div class="words" hidden><p>A school puts solar panels on its roof, and wants a sentence on the screen in the entrance hall. Here's a first attempt. Every number in it is correct. And it still looks careless.</p>
+<p>There are odd gaps inside the parentheses. And one point three two two seven four, then a whole row of nines? Nobody walking past with a coffee needs that. So the program is right, and the output is wrong. Let's fix the output.</p>
+</div><div class="words" hidden><p>We already have two ways to do this. Give print several things with commas between them, and it adds a space at every comma, whether you want one or not. That's where the gaps came from.</p>
+<p>Or join the pieces with plus. Now you control the spaces, but look what happens to the sentence. It's in there somewhere, hiding among the quotes and the plus signs. Miss one call to str, and it stops with an error.</p>
+</div><div class="words" hidden><p>Here's the better way. Write the sentence as you'd like to read it. Wherever a value belongs, leave a gap in curly braces, and put the name inside. Then put one letter, f, before the opening quote. F for formatted.</p>
+<p>It's like a printed certificate. &quot;Awarded to&quot;, blank. &quot;On&quot;, blank. The wording stays and the blanks change. And notice what we didn't need. No plus signs, and no converting to text. Python does that as it fills each gap.</p>
+<p>Where does the certificate comparison run out? A blank on paper holds whatever somebody writes there. A gap in an f-string can also do a calculation.</p>
+</div><div class="words" hidden><p>There's a second half to each gap, and it's optional. After the value, you can add a colon, and then say how it should look.</p>
+<p>So before the colon: what to show. After the colon: how to show it.</p>
+<p>The one you'll use most is point two f. It means two digits after the decimal point, always two, even if they're zeros. That's what you want for money. Four point five looks unfinished on a price tag. Four point five zero looks like a price.</p>
+<p>And yes, there's an f again. This one stands for fixed-point. It's unrelated to the f in front of the quote. Two jobs, one letter.</p>
+</div><div class="words" hidden><p>Let's use that on our school. One decimal is plenty for the energy, so we ask for point one f. For the average, two.</p>
+<p>Now the parentheses sit where they should, because we typed every space ourselves. And I've given the average its own name. We could have done that division inside the braces, and for something short, that's fine. But when a sentence fills up with arithmetic, it gets hard to read again, and readability was the whole reason we came here.</p>
+</div><div class="words" hidden><p>Over a whole year, the numbers get bigger, and long rows of digits are hard on the eyes. Put a comma after the colon, and Python separates the thousands.</p>
+<p>Can you have both? You can. Comma first, then point two f. So our savings come out as two thousand, seven hundred and eighty, point nine five. That's a line you could put in a report.</p>
+</div><div class="words" hidden><p>Now, the most important idea in this lesson. Pause here and predict something for me. We divide ten by three, and print the result with two decimals. It shows three point three three. Then we print three times the share. Do we get ten, or nine point nine nine?</p>
+<p>Watch the names on the right. We've printed three point three three, but look at share. It's still that long number, with all its digits. The format changed what we saw, and nothing else. So three shares make ten.</p>
+<p>If you ever want to calculate with the short number, that's a job for round, and it's a separate decision. Keep the two apart in your mind. You'll be making that choice at the end of this section, with real money on the table.</p>
+</div><div class="words" hidden><p>There are two mistakes you're likely to meet. The first is quiet. Forget the f before the quote, and Python prints your curly braces as ordinary text. No error at all. So if you ever see braces in your output, check for the missing f.</p>
+<p>The second is louder. We add the f, we ask for two decimals, and we get a value error. Read it slowly. Unknown format code f, for an object of type str. In other words, &quot;you asked for decimals, but this is text.&quot;</p>
+<p>Look up at line one. There are the quote marks. The format was never the problem. The type was. Convert to a float first, and then format.</p>
+</div><div class="words" hidden><p>In the practice, you'll turn two meter readings into an electricity bill that somebody might be happy to receive. And the stretch has a small puzzle: a bill where every line is right, and the total still looks wrong.</p>
+<p>So far, all our values have been typed into the program by us. Next time, we'll let the person using it answer instead.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S03-L07 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

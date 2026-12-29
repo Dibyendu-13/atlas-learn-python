@@ -1,0 +1,38 @@
+lecture: S03-L01
+questions:
+  - prompt: "What does this program print?\n\n```python\nstock = 8\nif stock < 5:\n    print(\"Order more\")\n    print(\"Call the supplier\")\nprint(\"Count again on Monday\")\n```"
+    options:
+      - text: "`Call the supplier`, then `Count again on Monday`"
+        why: "Both indented lines belong to the `if`. They run together or are skipped together."
+      - text: "`Count again on Monday`"
+        correct: true
+        why: "8 is not less than 5, so the block is skipped. The last line is back at the left edge, outside the block."
+      - text: "Nothing at all"
+        why: "The last line does not belong to the `if`, so it runs whatever the stock is."
+  - prompt: "What appears on the screen?\n\n```python\nprint(\"Room #12\")  # ground floor\n```"
+    options:
+      - text: "`Room`"
+        why: "That would be true if the first `#` started a comment, but it is inside quotation marks, so it is text."
+      - text: "`Room #12  # ground floor`"
+        why: "The second `#` is outside the quotation marks, so Python ignores it and everything after it."
+      - text: "`Room #12`"
+        correct: true
+        why: "The quoted text is printed in full, and the comment after the statement is ignored."
+  - prompt: "A program has two lines. Line 1 prints a title and starts at the left edge. Line 2 is another `print`, indented by four spaces. What happens when you run it?"
+    options:
+      - text: "An `IndentationError`, and no title"
+        correct: true
+        why: "Line 2 is indented without a header above it. Python finds this while reading the file, before any line runs."
+      - text: "The title, then an `IndentationError`"
+        why: "Layout is checked before the program starts, so the title never gets a chance to print."
+      - text: "Both lines, with line 2 set to the right"
+        why: "Indentation in the code does not move the output. Without a header, it is an error."
+  - prompt: "Which comment would help a colleague most, next to `limit = 23`?"
+    options:
+      - text: "`# set limit to 23`"
+        why: "This repeats the code, and it will be wrong as soon as someone changes the number."
+      - text: "`# this is a variable`"
+        why: "It describes Python, not the program. The colleague learns nothing about the limit."
+      - text: "`# kilograms, set by the airline`"
+        correct: true
+        why: "It gives the unit and the source, and neither is visible in the code."

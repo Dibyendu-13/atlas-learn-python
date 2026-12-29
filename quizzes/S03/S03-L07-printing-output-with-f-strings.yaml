@@ -1,0 +1,38 @@
+lecture: S03-L07
+questions:
+  - prompt: "What does this show?\n\n```python\nseats = 52\nprint(\"Seats: {seats}\")\n```"
+    options:
+      - text: "`Seats: {seats}`"
+        correct: true
+        why: "There is no `f` before the quote, so the braces are ordinary text."
+      - text: "`Seats: 52`"
+        why: "That needs an `f` before the opening quote."
+      - text: "A `NameError`"
+        why: "Python never looks up the name, because this is plain text."
+  - prompt: "`weight = 2.468`. What does this program show?\n\n```python\nprint(f\"{weight:.1f}\")\nprint(weight)\n```"
+    options:
+      - text: "`2.5`, then `2.5`"
+        why: "Formatting builds text for display. It does not change `weight`."
+      - text: "`2.4`, then `2.468`"
+        why: "`.1f` rounds to the nearest tenth. It does not cut digits off."
+      - text: "`2.5`, then `2.468`"
+        correct: true
+        why: "The format rounds what is shown, and the value stays as it was."
+  - prompt: "Which gap shows `15000.5` as `15,000.50`?"
+    options:
+      - text: "`{amount:.2f,}`"
+        why: "The order is wrong: the comma must come before `.2f`."
+      - text: "`{amount:,.2f}`"
+        correct: true
+        why: "The comma separates thousands, and `.2f` gives two digits."
+      - text: "`{amount:,2}`"
+        why: "Without the point and the `f`, this does not ask for two decimals."
+  - prompt: "This line stops with `ValueError: Unknown format code 'f' for object of type 'str'`. What should you fix?\n\n```python\nprint(f\"Cost: {cost:.2f}\")\n```"
+    options:
+      - text: "Remove the `f` in front of the opening quote"
+        why: "The error would vanish, and so would the value: the braces would be printed."
+      - text: "Write `.2` instead of `.2f` in the format"
+        why: "For text, `.2` keeps the first two characters, which hides the real problem."
+      - text: "Convert `cost` to a float before this line"
+        correct: true
+        why: "The message says `cost` is a `str`. The type is wrong, not the format."

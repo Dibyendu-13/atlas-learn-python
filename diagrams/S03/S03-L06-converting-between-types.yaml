@@ -1,0 +1,18 @@
+- id: V1
+  kind: compare
+  title: "Can Python read this text as a number?"
+  alt: "Three columns. int accepts 128, 42 with spaces around it, and -7. float accepts 4.5, 7 and 0.25. Neither accepts 12,50, 42 kg or empty text; those raise ValueError."
+  columns:
+    - {title: "int() reads", color: green, items: ['"128"', '"  42  "', '"-7"']}
+    - {title: "float() also reads", color: blue, items: ['"4.5"', '"0.25"', '"7" becomes 7.0']}
+    - {title: "Neither: ValueError", color: red, items: ['"12,50"', '"42 kg"', '"" (empty text)']}
+- id: V2
+  kind: trace
+  title: "Convert, and keep the result"
+  alt: "Five lines run one at a time. price stays the text 4.50 after an unnamed conversion, then becomes the number 4.5 when the result is assigned, and doubling it gives 9.0."
+  code: |
+    price = "4.50"
+    float(price)
+    price = float(price)
+    pair = price * 2
+    print(pair)
