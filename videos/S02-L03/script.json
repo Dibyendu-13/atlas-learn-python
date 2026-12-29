@@ -1,0 +1,92 @@
+[
+ {
+  "id": "a",
+  "who": "N",
+  "text": "Leo needs a screwdriver. And look! There is a toolbox in the hall.",
+  "after": 0.3
+ },
+ {
+  "id": "b",
+  "who": "L",
+  "text": "I will take it home!",
+  "after": 0.4
+ },
+ {
+  "id": "c",
+  "who": "N",
+  "text": "Stop, Leo! That toolbox belongs to the building. Other people need it.",
+  "after": 0.4
+ },
+ {
+  "id": "d",
+  "who": "N",
+  "text": "Your Mac is the same. It may already have a Python. But that one belongs to Apple, and it is often old.",
+  "after": 0.3
+ },
+ {
+  "id": "e",
+  "who": "N",
+  "text": "So leave it alone, and get your own.",
+  "after": 0.5
+ },
+ {
+  "id": "f",
+  "who": "N",
+  "text": "Step one. Go to python dot org, and open the downloads page. Get the Mac installer, and click through it.",
+  "after": 0.5
+ },
+ {
+  "id": "g",
+  "who": "N",
+  "text": "Step two. Many people forget this one! Open the Python folder, in Applications, and double click, install certificates.",
+  "after": 0.4
+ },
+ {
+  "id": "h",
+  "who": "N",
+  "text": "Certificates are like identity cards. They help Python check that a website is real.",
+  "after": 0.5
+ },
+ {
+  "id": "i",
+  "who": "N",
+  "text": "Step three. Open a new terminal, and ask for the version. On a Mac, you type python, with a three.",
+  "after": 0.5
+ },
+ {
+  "id": "j",
+  "who": "N",
+  "text": "But wait. Both toolboxes have the same name! So which one answered?",
+  "after": 0.4
+ },
+ {
+  "id": "k",
+  "who": "N",
+  "text": "Just ask. Type which, and then the name. It shows you the place.",
+  "after": 0.4
+ },
+ {
+  "id": "l",
+  "who": "N",
+  "text": "This place is yours. And this place is Apple's.",
+  "after": 0.6
+ },
+ {
+  "id": "m",
+  "who": "N",
+  "text": "So, two Pythons, on one Mac. And nobody loses their tools.",
+  "after": 0.5
+ },
+ {
+  "id": "n",
+  "who": "L",
+  "text": "Nice screwdriver!",
+  "after": 0.3
+ },
+ {
+  "id": "o",
+  "who": "B",
+  "text": "Get your own!",
+  "after": 1.6
+ }
+]

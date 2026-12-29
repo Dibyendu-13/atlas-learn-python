@@ -1,0 +1,5 @@
+(function () { const P = { title: 'Python on a Mac', bpm: 92, make(L, at) {
+  const ev = { grab: L.b.t, stop: L.c.t, apple: at('d', 'apple'), own: L.e.t, get: at('f', 'installer'), dbl: at('g', 'double'), id: at('h', 'identity'), real: at('h', 'real'), cmd: at('i', 'ask'), ver: L.i.end, wh: at('k', 'type'), path: at('k', 'shows'), mine: L.l.t, theirs: at('l', 'place', 1), fix: L.n.t };
+  return { ev, cuts: [['hall', 0], ['mac', L.d.t - 0.3], ['get', L.f.t - 0.3], ['cert', L.g.t - 0.3], ['check', L.i.t - 0.3], ['who', L.j.t - 0.3], ['end', L.m.t - 0.3]],
+    sfx: [[at('a', 'look'), 'pop'], [ev.grab, 'boing'], [ev.stop, 'horn'], [ev.apple, 'pop'], [ev.own, 'win'], [L.f.t, 'pop'], [ev.get, 'click', 3], [L.f.end - 0.3, 'ding'], [L.g.t, 'pop'], [ev.dbl, 'click', 3], [ev.dbl + 0.2, 'click', 3], [ev.dbl + 1, 'ding'], [ev.id, 'paper'], [ev.real, 'win'], [L.i.t, 'pop'], [ev.cmd, 'type'], [ev.ver, 'ding'], [L.j.t + 1.2, 'sad'], [ev.wh, 'type'], [ev.path, 'ding'], [ev.mine, 'ding'], [ev.theirs, 'pop'], [L.m.t + 0.6, 'win'], [L.o.t, 'boing']] }; } };
+  if (typeof module === 'object') module.exports = P; else globalThis.PLAN = P; })();

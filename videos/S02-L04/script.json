@@ -1,0 +1,86 @@
+[
+ {
+  "id": "a",
+  "who": "N",
+  "text": "This bakery makes bread for the whole town. And Leo has a new recipe.",
+  "after": 0.3
+ },
+ {
+  "id": "b",
+  "who": "L",
+  "text": "I will rebuild the oven!",
+  "after": 0.4
+ },
+ {
+  "id": "c",
+  "who": "N",
+  "text": "Stop, Leo! That oven is baking bread for everyone. If you break it, nobody eats.",
+  "after": 0.5
+ },
+ {
+  "id": "d",
+  "who": "N",
+  "text": "Linux is the same. The system has its own Python, and other programs may need it. So never change it, and never remove it.",
+  "after": 0.5
+ },
+ {
+  "id": "e",
+  "who": "N",
+  "text": "First, look at what you have. Open a terminal, and ask for the version.",
+  "after": 0.5
+ },
+ {
+  "id": "f",
+  "who": "N",
+  "text": "Is it three point fourteen, or newer? Then you are done! You can use it as it is.",
+  "after": 0.4
+ },
+ {
+  "id": "g",
+  "who": "N",
+  "text": "Is it older? Then put a second oven next to the first.",
+  "after": 0.5
+ },
+ {
+  "id": "h",
+  "who": "N",
+  "text": "There are two good ways. You can ask your system for the package. Or you can use a tool called U V. Choose just one.",
+  "after": 0.5
+ },
+ {
+  "id": "i",
+  "who": "N",
+  "text": "Your new Python has its own name. Python, three point fifteen.",
+  "after": 0.5
+ },
+ {
+  "id": "j",
+  "who": "N",
+  "text": "Now check them both. The new one says three point fifteen. And the old one still gives its old answer.",
+  "after": 0.3
+ },
+ {
+  "id": "k",
+  "who": "N",
+  "text": "That is perfect! It means you did not touch it.",
+  "after": 0.5
+ },
+ {
+  "id": "l",
+  "who": "N",
+  "text": "Two ovens, side by side. The town gets its bread, and you get your Python.",
+  "after": 0.5
+ },
+ {
+  "id": "m",
+  "who": "L",
+  "text": "And I get cake!",
+  "after": 0.4
+ },
+ {
+  "id": "n",
+  "who": "B",
+  "text": "One cake. Very hot.",
+  "after": 1.6
+ }
+]

@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:03.662
+This bakery makes bread for the whole town.
+
+00:00:03.662 --> 00:00:05.367
+And Leo has a new recipe.
+
+00:00:05.417 --> 00:00:06.680
+I will rebuild the oven!
+
+00:00:06.830 --> 00:00:09.471
+Stop, Leo! That oven is baking bread for
+
+00:00:09.471 --> 00:00:11.291
+everyone. If you break it,
+
+00:00:11.291 --> 00:00:12.227
+nobody eats.
+
+00:00:12.477 --> 00:00:13.773
+Linux is the same.
+
+00:00:13.773 --> 00:00:15.653
+The system has its own Python,
+
+00:00:15.653 --> 00:00:17.688
+and other programs may need it.
+
+00:00:17.688 --> 00:00:18.933
+So never change it,
+
+00:00:18.933 --> 00:00:20.349
+and never remove it.
+
+00:00:20.599 --> 00:00:22.361
+First, look at what you have.
+
+00:00:22.361 --> 00:00:24.770
+Open a terminal, and ask for the version.
+
+00:00:25.020 --> 00:00:26.489
+Is it three point fourteen,
+
+00:00:26.489 --> 00:00:28.279
+or newer? Then you are done!
+
+00:00:28.279 --> 00:00:29.804
+You can use it as it is.
+
+00:00:29.954 --> 00:00:32.044
+Is it older? Then put a second oven
+
+00:00:32.044 --> 00:00:33.256
+next to the first.
+
+00:00:33.506 --> 00:00:34.987
+There are two good ways.
+
+00:00:34.987 --> 00:00:37.305
+You can ask your system for the package.
+
+00:00:37.305 --> 00:00:39.322
+Or you can use a tool called uv.
+
+00:00:39.322 --> 00:00:40.409
+Choose just one.
+
+00:00:40.659 --> 00:00:42.746
+Your new Python has its own name.
+
+00:00:42.746 --> 00:00:44.592
+Python, three point fifteen.
+
+00:00:44.842 --> 00:00:46.113
+Now check them both.
+
+00:00:46.113 --> 00:00:48.272
+The new one says three point fifteen.
+
+00:00:48.272 --> 00:00:50.809
+And the old one still gives its old answer.
+
+00:00:50.859 --> 00:00:53.575
+That is perfect! It means you did not touch it.
+
+00:00:53.825 --> 00:00:55.500
+Two ovens, side by side.
+
+00:00:55.500 --> 00:00:56.997
+The town gets its bread,
+
+00:00:56.997 --> 00:00:58.617
+and you get your Python.
+
+00:00:58.867 --> 00:00:59.899
+And I get cake!
+
+00:01:00.049 --> 00:01:01.584
+One cake. Very hot.

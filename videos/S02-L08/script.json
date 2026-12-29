@@ -1,0 +1,86 @@
+[
+ {
+  "id": "a",
+  "who": "N",
+  "text": "Leo has ten kilos of coffee. He sells three. So how many are left?",
+  "after": 0.3
+ },
+ {
+  "id": "b",
+  "who": "L",
+  "text": "Seven!",
+  "after": 0.4
+ },
+ {
+  "id": "c",
+  "who": "N",
+  "text": "But the page says four. And there is no error. How can that be?",
+  "after": 0.5
+ },
+ {
+  "id": "d",
+  "who": "N",
+  "text": "This page is a notebook. You write your code in small boxes, called cells. You run a cell, and the answer appears below it.",
+  "after": 0.5
+ },
+ {
+  "id": "e",
+  "who": "N",
+  "text": "But there is a secret. Behind the page, Python has a memory. You can see the page. You cannot see the memory.",
+  "after": 0.5
+ },
+ {
+  "id": "f",
+  "who": "N",
+  "text": "Imagine Bolt, with a board. You give him a card. It says, take away three.",
+  "after": 0.4
+ },
+ {
+  "id": "g",
+  "who": "N",
+  "text": "Ten becomes seven. Good! But Leo is not sure that it worked. So he gives him the same card again.",
+  "after": 0.4
+ },
+ {
+  "id": "h",
+  "who": "N",
+  "text": "And seven becomes four! The card is still the same. But the memory is not.",
+  "after": 0.5
+ },
+ {
+  "id": "i",
+  "who": "N",
+  "text": "There is a clue on the page. Look at the small numbers. One, three, four. Where is number two? That cell ran twice!",
+  "after": 0.5
+ },
+ {
+  "id": "j",
+  "who": "N",
+  "text": "The cure is easy. Restart, and run all. The memory is wiped clean, and every cell runs once, from top to bottom.",
+  "after": 0.5
+ },
+ {
+  "id": "k",
+  "who": "N",
+  "text": "Now it says seven. The page is telling the truth.",
+  "after": 0.4
+ },
+ {
+  "id": "l",
+  "who": "N",
+  "text": "So before you trust a notebook, or share it, restart, and run all.",
+  "after": 0.5
+ },
+ {
+  "id": "m",
+  "who": "L",
+  "text": "One more coffee!",
+  "after": 0.3
+ },
+ {
+  "id": "n",
+  "who": "B",
+  "text": "Take away three?",
+  "after": 1.6
+ }
+]

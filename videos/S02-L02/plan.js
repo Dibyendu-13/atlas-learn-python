@@ -1,0 +1,5 @@
+(function () { const P = { title: 'Python on Windows', bpm: 94, make(L, at) {
+  const ev = { py: at('c', 'p'), ask: at('d', 'version'), brings: at('d', 'brings'), one: L.f.t, get: at('f', 'install'), two: L.g.t, cmd: L.h.t + 0.6, got: L.i.t, chk: at('j', 'ask'), ver: at('j', 'says'), a1: at('k', 'windows'), a3: at('k', 'python'), pc: at('l', 'type'), wait: at('l', 'wait'), many: L.n.t };
+  return { ev, cuts: [['lib', 0], ['desk', L.c.t - 0.3], ['get', L.f.t - 0.3], ['term', L.g.t - 0.3], ['arrows', L.k.t - 0.3], ['end', L.m.t - 0.3]],
+    sfx: [[1.6, 'pop'], [2.1, 'pop'], [2.6, 'pop'], [L.b.t, 'boing'], [L.c.t, 'whoosh'], [ev.py, 'bell', 2], [ev.brings, 'paper'], [L.e.t + 1, 'pop'], [L.f.t, 'pop'], [ev.get, 'click', 2], [at('f', 'install', 1), 'win'], [L.g.t, 'pop'], [ev.cmd, 'type'], [ev.cmd + 0.6, 'type'], [ev.got, 'win'], [L.j.t, 'pop'], [ev.chk, 'type'], [ev.ver, 'ding'], [ev.a1, 'pop'], [ev.a3, 'ding'], [ev.pc, 'type'], [ev.wait, 'ding'], [L.m.t + 1.5, 'paper'], [L.o.t, 'bell', 2]] }; } };
+  if (typeof module === 'object') module.exports = P; else globalThis.PLAN = P; })();

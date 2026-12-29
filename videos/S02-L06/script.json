@@ -1,0 +1,98 @@
+[
+ {
+  "id": "a",
+  "who": "N",
+  "text": "Leo has a beautiful new dashboard. It has lights, and buttons, and a big wheel. But when he turns the key, nothing happens.",
+  "after": 0.3
+ },
+ {
+  "id": "b",
+  "who": "L",
+  "text": "Go! Go!",
+  "after": 0.4
+ },
+ {
+  "id": "c",
+  "who": "N",
+  "text": "There is no engine! A dashboard cannot drive by itself.",
+  "after": 0.5
+ },
+ {
+  "id": "d",
+  "who": "N",
+  "text": "VS Code is your dashboard. It is the window where you write your code.",
+  "after": 0.3
+ },
+ {
+  "id": "e",
+  "who": "N",
+  "text": "Python is the engine. It does the work.",
+  "after": 0.3
+ },
+ {
+  "id": "f",
+  "who": "N",
+  "text": "And between them is the wiring. That is the Python extension. Check that it comes from Microsoft.",
+  "after": 0.5
+ },
+ {
+  "id": "g",
+  "who": "N",
+  "text": "Now, learn four habits. One. Open the whole folder, not just one file.",
+  "after": 0.4
+ },
+ {
+  "id": "h",
+  "who": "N",
+  "text": "Two. Choose your engine. Open the command palette, and type, select interpreter. Then pick the version you installed.",
+  "after": 0.4
+ },
+ {
+  "id": "i",
+  "who": "N",
+  "text": "Three. Save your file. A dot on the tab means that it is not saved yet.",
+  "after": 0.4
+ },
+ {
+  "id": "j",
+  "who": "N",
+  "text": "And four. Press the triangle, and run it.",
+  "after": 0.4
+ },
+ {
+  "id": "k",
+  "who": "N",
+  "text": "Three nights in a guest house, and one cleaning fee. Two hundred and ninety five!",
+  "after": 1.3
+ },
+ {
+  "id": "l",
+  "who": "N",
+  "text": "One day, you will see something strange. The same file works in one place, and fails in another. What is different?",
+  "after": 0.6
+ },
+ {
+  "id": "m",
+  "who": "N",
+  "text": "The engine! So always ask, which Python is running this?",
+  "after": 0.5
+ },
+ {
+  "id": "q",
+  "who": "N",
+  "text": "Folder, engine, save, run. And off you go!",
+  "after": 0.4
+ },
+ {
+  "id": "n",
+  "who": "L",
+  "text": "Where is the horn?",
+  "after": 0.3
+ },
+ {
+  "id": "o",
+  "who": "B",
+  "text": "Beep, beep!",
+  "after": 1.6
+ }
+]

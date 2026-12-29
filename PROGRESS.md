@@ -7,7 +7,7 @@ Read this first when resuming work. Update it at the end of every session.
 - **Direction:** a standalone self-study product for our own platform. No marketplace rules, no approval stops, and no instructor details needed.
 - **Finished:** Batch 0 (planning and tools) and Batch A, the quality benchmark: S01, S02 and S03. That is 23 of 538 lectures, with section quizzes and three practical assessments.
 - **Next action:** Batch B, starting with S04, then S05 to S10, the six Phase 1 projects and the Phase 1 examination.
-- **Explainer videos come first.** The owner approved the style and English narration on 2026-12-29. Every topic gets a short animated story with Leo and Bolt. Section 1 is done (5 videos). Next: S02, then S03, then new sections with a video for each lesson. Read `videos/README.md` first.
+- **Explainer videos come first.** The owner approved the style and English narration on 2026-12-29. Every topic gets a short animated story with Leo and Bolt. Sections 1 and 2 are done (13 videos). Next: S03, then new sections with a video for each lesson. Read `videos/README.md` first.
 - **Videos will be hosted on YouTube.** The owner created the channel @PythonDeveloperBootcamp on 2026-12-29. Titles, descriptions and the artwork source are in `videos/youtube`. The site is ready to embed them: add each address to `web/content/youtube.json`. Until then it plays its own copies.
 - **Website:** `web/` is a separate site for Netlify (Next.js static export with Pyodide). It reads lessons marked `complete` straight from this repository, so new sections appear at the next build. It has not been deployed. Only the owner decides when to publish.
 - **Each coded exercise needs `checks.yaml`** beside `starter.py` when its output can be graded. The format is described in `check_grading` in `tools/bootcamp.py`, which proves that the solution passes and the starter does not.
@@ -130,3 +130,5 @@ Statuses come from `curriculum/data/status.yaml`. `complete` means that automate
 | 2026-12-29 | Website | Interactive site built and tested in Chrome: live examples, step-through with name tags, graded exercises, quizzes, review of missed questions, slides, search and saved progress. |
 | 2026-12-29 | Pilot video | S01-L02 rendered and placed on the site. Rendering took 12 minutes on 2 cores, and speech recognition was used to check the voice. |
 | 2026-12-29 | Section 1 videos | S01-L01, L03, L04 and L05 made with the shared kit in `videos/kit`. Rendering takes 2 to 3 minutes each. |
+| 2026-12-30 | YouTube support | Lessons can play YouTube videos (`web/content/youtube.json`). `input()` now waits with a service worker instead of shared memory, so the site no longer needs the cross-origin headers. Checked in Chrome only. |
+| 2026-12-30 | Section 2 videos | S02-L01 to L08 made, with windows, terminals and furniture in `videos/kit/tools.js`. Upload files are in `youtube-uploads` beside the project. |

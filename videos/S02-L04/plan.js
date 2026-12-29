@@ -1,0 +1,5 @@
+(function () { const P = { title: 'Python on Linux', bpm: 94, make(L, at) {
+  const ev = { idea: L.b.t, stop: L.c.t, sys: at('d', 'system'), other: at('d', 'other'), never: at('d', 'never'), ask: at('e', 'ask'), yes: L.f.t, no: L.g.t, put: at('g', 'put'), w1: at('h', 'ask'), w2: at('h', 'tool'), one: at('h', 'choose'), name: at('i', 'python', 1), c1: L.j.t + 0.3, n1: at('j', 'new'), n2: at('j', 'old'), perfect: L.k.t, two: L.l.t, cake: L.n.t };
+  return { ev, cuts: [['bake', 0], ['sys', L.d.t - 0.3], ['look', L.e.t - 0.3], ['oven', L.g.t - 0.3], ['ways', L.h.t - 0.3], ['check', L.i.t - 0.3], ['end', L.l.t - 0.3]],
+    sfx: [[1.4, 'bell'], [ev.idea, 'boing'], [ev.stop, 'horn'], [ev.sys, 'pop'], [ev.other, 'pop'], [ev.never, 'thud'], [ev.ask, 'type'], [ev.yes, 'ding'], [at('f', 'done'), 'win'], [ev.no, 'pop'], [ev.put, 'thud'], [ev.w1, 'pop'], [ev.w2, 'pop'], [ev.one, 'ding'], [ev.name, 'type'], [ev.n1, 'type'], [ev.n2, 'type'], [ev.perfect, 'win'], [ev.two + 0.5, 'bell'], [L.m.t, 'boing'], [ev.cake, 'whoosh']] }; } };
+  if (typeof module === 'object') module.exports = P; else globalThis.PLAN = P; })();

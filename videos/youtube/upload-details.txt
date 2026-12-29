@@ -1,7 +1,7 @@
 PYTHON DEVELOPER BOOTCAMP - YOUTUBE UPLOAD DETAILS
 
 SETTINGS FOR EVERY VIDEO
-Playlist: Python for Beginners: How Programming Works
+Playlist: videos 01 to 05 go in "Python for Beginners: How Programming Works". Videos 06 to 13 go in "Python for Beginners: Setting Up Your Tools"
 Category: Education
 Video language: English
 Subtitles: upload the .srt file with the same number ("With timing")
@@ -90,3 +90,153 @@ Every programmer gets stuck. This short cartoon gives you five steps that work, 
 
 TAGS
 debugging for beginners, how to debug python, stuck on code, learn to code, python for beginners
+
+
+----------------------------------------
+06  your-first-python
+PLAYLIST: Python for Beginners: Setting Up Your Tools
+TITLE
+Your First Line of Python (Nothing to Install)
+
+DESCRIPTION
+A train station, a broken board, and one line of Python.
+
+Leo opens Python in his web browser and tells Bolt the robot what to show. You will see what print does, the four steps Python always takes, and why quotes change everything.
+
+Next: Installing Python on Windows, Mac or Linux
+
+TAGS
+python print, first python program, python in browser, python for beginners, learn python
+
+
+----------------------------------------
+07  python-on-windows
+PLAYLIST: Python for Beginners: Setting Up Your Tools
+TITLE
+How to Install Python on Windows (Explained Simply)
+
+DESCRIPTION
+Leo wants every version of Python. The librarian has a better idea.
+
+Three steps: get the Python install manager, ask it for Python, and check that it worked. Also: what one arrow and three arrows mean in the terminal.
+
+Commands in this video:
+py install 3.15
+py --version
+
+Next: The Terminal, Explained With a Dark House
+
+TAGS
+install python windows, python install manager, py command, powershell python, python for beginners
+
+
+----------------------------------------
+08  python-on-a-mac
+PLAYLIST: Python for Beginners: Setting Up Your Tools
+TITLE
+How to Install Python on a Mac (Explained Simply)
+
+DESCRIPTION
+There is a toolbox in the hall, but it is not Leo's.
+
+Your Mac may already have a Python, and it belongs to Apple. Leave it alone and get your own in three steps, including the one many people forget: Install Certificates.
+
+Commands in this video:
+python3 --version
+which python3
+
+Next: The Terminal, Explained With a Dark House
+
+TAGS
+install python mac, python macos, python3 mac, install certificates python, python for beginners
+
+
+----------------------------------------
+09  python-on-linux
+PLAYLIST: Python for Beginners: Setting Up Your Tools
+TITLE
+How to Install Python on Linux (Without Breaking It)
+
+DESCRIPTION
+The bakery's oven feeds the whole town, and Leo wants to rebuild it. Stop, Leo!
+
+Linux has its own Python and other programs need it. See how to check your version, and how to add a second Python safely beside the first.
+
+Commands in this video:
+python3 --version
+sudo dnf install python3.15 (Fedora)
+uv python install 3.15
+
+Next: The Terminal, Explained With a Dark House
+
+TAGS
+install python linux, python ubuntu, python fedora, uv python install, python for beginners
+
+
+----------------------------------------
+10  the-terminal
+PLAYLIST: Python for Beginners: Setting Up Your Tools
+TITLE
+"No Such File or Directory"? The Terminal Explained
+
+DESCRIPTION
+The file is right there. So why can't the computer find it?
+
+A terminal is like a robot in a dark house: it only sees the room it is standing in. Learn five commands that get you unstuck.
+
+Commands in this video:
+pwd, ls, cd, mkdir, python3 (py on Windows)
+
+Next: Meet VS Code
+
+TAGS
+terminal for beginners, no such file or directory, cd ls pwd, command line basics, run python file
+
+
+----------------------------------------
+11  meet-vs-code
+PLAYLIST: Python for Beginners: Setting Up Your Tools
+TITLE
+VS Code for Python: Four Habits for Beginners
+
+DESCRIPTION
+Leo has a beautiful dashboard. But there is no engine!
+
+See how VS Code, the Python extension and Python itself work together. Then learn four habits: open the folder, choose the interpreter, save, and run.
+
+Next: PyCharm or VS Code?
+
+TAGS
+vs code python, python select interpreter, vs code for beginners, python extension, learn python
+
+
+----------------------------------------
+12  pycharm-or-vs-code
+PLAYLIST: Python for Beginners: Setting Up Your Tools
+TITLE
+PyCharm or VS Code? Two Kitchens, Same Soup
+
+DESCRIPTION
+One kitchen is almost empty. The other has every tool. The soup is the same.
+
+Take a quick tour of PyCharm: make a project, write a program and run it. And see why the green button sometimes runs the wrong file.
+
+Next: The Jupyter Notebook Trap
+
+TAGS
+pycharm vs vs code, pycharm tutorial, best python editor, exit code 0, python for beginners
+
+
+----------------------------------------
+13  the-notebook-trap
+PLAYLIST: Python for Beginners: Setting Up Your Tools
+TITLE
+10 - 3 = 4?! The Jupyter Notebook Trap
+
+DESCRIPTION
+Leo has ten kilos of coffee and sells three. The notebook says four are left, and there is no error.
+
+Notebooks remember things you cannot see. Learn the clue to look for, and the one habit that keeps your notebook honest: restart and run all.
+
+TAGS
+jupyter notebook tutorial, restart kernel run all, jupyter out of order, python notebook, python for beginners

@@ -1,0 +1,92 @@
+[
+ {
+  "id": "a",
+  "who": "N",
+  "text": "Leo works at a train station. But nobody knows where the next train will stop.",
+  "after": 0.5
+ },
+ {
+  "id": "b",
+  "who": "N",
+  "text": "Bolt can run the big board. Leo just has to tell him what to show.",
+  "after": 0.4
+ },
+ {
+  "id": "c",
+  "who": "N",
+  "text": "So Leo opens Python, right inside his web browser. There is nothing to install.",
+  "after": 0.4
+ },
+ {
+  "id": "d",
+  "who": "N",
+  "text": "See these three arrows? They mean, I am ready. It is your turn.",
+  "after": 0.4
+ },
+ {
+  "id": "e",
+  "who": "N",
+  "text": "Leo types print, and then his words, inside quotes. And he presses enter.",
+  "after": 0.6
+ },
+ {
+  "id": "f",
+  "who": "B",
+  "text": "Platform four!",
+  "after": 0.6
+ },
+ {
+  "id": "g",
+  "who": "N",
+  "text": "It worked! Print does not use any paper. It means, show this on the screen.",
+  "after": 0.5
+ },
+ {
+  "id": "h",
+  "who": "N",
+  "text": "And Python always takes the same four steps. It reads your line. It runs it. It shows the answer. And then it waits for you again.",
+  "after": 0.5
+ },
+ {
+  "id": "i",
+  "who": "N",
+  "text": "Now, a little puzzle. Here are two lines. Only the quotes are different. What will each one show?",
+  "after": 1.5
+ },
+ {
+  "id": "k",
+  "who": "N",
+  "text": "The first line has no quotes. So Python does the math, and shows seven.",
+  "after": 0.5
+ },
+ {
+  "id": "l",
+  "who": "N",
+  "text": "The second line has quotes. So Python shows the words, exactly as you wrote them.",
+  "after": 0.4
+ },
+ {
+  "id": "m",
+  "who": "N",
+  "text": "Quotes mean, do not work this out. Just show it.",
+  "after": 0.5
+ },
+ {
+  "id": "p",
+  "who": "N",
+  "text": "So that is your first line of Python. And you did not install a thing!",
+  "after": 0.5
+ },
+ {
+  "id": "n",
+  "who": "L",
+  "text": "Print! Lunch!",
+  "after": 0.4
+ },
+ {
+  "id": "o",
+  "who": "B",
+  "text": "Lunch.",
+  "after": 1.6
+ }
+]

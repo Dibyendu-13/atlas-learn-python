@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:02.763
+Leo wants to run a program.
+
+00:00:02.763 --> 00:00:04.144
+He can see the file.
+
+00:00:04.144 --> 00:00:05.496
+But the computer says,
+
+00:00:05.496 --> 00:00:06.489
+no such file!
+
+00:00:06.539 --> 00:00:07.689
+But it is right there!
+
+00:00:07.839 --> 00:00:08.948
+They are both right.
+
+00:00:08.948 --> 00:00:09.956
+And here is why.
+
+00:00:10.106 --> 00:00:11.603
+A terminal is like Bolt,
+
+00:00:11.603 --> 00:00:12.765
+in a dark house.
+
+00:00:12.765 --> 00:00:14.932
+He is always standing in one room.
+
+00:00:14.932 --> 00:00:16.918
+And he can only see that room.
+
+00:00:17.068 --> 00:00:18.873
+Every folder is a room.
+
+00:00:18.873 --> 00:00:21.253
+So first, ask him where he is.
+
+00:00:21.253 --> 00:00:22.296
+Type pwd.
+
+00:00:22.446 --> 00:00:23.651
+I am at home.
+
+00:00:23.801 --> 00:00:25.083
+What is in this room?
+
+00:00:25.083 --> 00:00:26.891
+Type ls. There is some music,
+
+00:00:26.891 --> 00:00:28.057
+there are some notes,
+
+00:00:28.057 --> 00:00:29.980
+and there is a door called trips.
+
+00:00:30.130 --> 00:00:31.350
+Go through the door.
+
+00:00:31.350 --> 00:00:33.129
+Type cd, and then the name.
+
+00:00:33.679 --> 00:00:36.143
+He says nothing. But that is good news!
+
+00:00:36.143 --> 00:00:38.519
+In a terminal, silence means it worked.
+
+00:00:38.669 --> 00:00:41.203
+Look around again. And there is the program!
+
+00:00:41.353 --> 00:00:42.586
+So now, run it.
+
+00:00:42.586 --> 00:00:44.972
+Type python three, and the name of the
+
+00:00:44.972 --> 00:00:47.551
+file. On Windows, type py instead.
+
+00:00:48.101 --> 00:00:49.708
+To go back, type cd,
+
+00:00:49.708 --> 00:00:52.028
+and two dots. And to build a new
+
+00:00:52.028 --> 00:00:54.638
+room, type mkdir, and a name.
+
+00:00:55.788 --> 00:00:56.754
+So when you see,
+
+00:00:56.754 --> 00:00:58.676
+no such file, ask two questions.
+
+00:00:58.676 --> 00:01:00.788
+Where am I? And what is in here?
+
+00:01:01.038 --> 00:01:02.081
+Where are my keys?
+
+00:01:02.131 --> 00:01:03.119
+Wrong room!

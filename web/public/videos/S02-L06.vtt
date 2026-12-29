@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:03.077
+Leo has a beautiful new dashboard.
+
+00:00:03.077 --> 00:00:04.754
+It has lights, and buttons,
+
+00:00:04.754 --> 00:00:05.884
+and a big wheel.
+
+00:00:05.884 --> 00:00:07.467
+But when he turns the key,
+
+00:00:07.467 --> 00:00:08.566
+nothing happens.
+
+00:00:08.616 --> 00:00:09.508
+Go! Go!
+
+00:00:09.658 --> 00:00:10.994
+There is no engine!
+
+00:00:10.994 --> 00:00:13.234
+A dashboard cannot drive by itself.
+
+00:00:13.484 --> 00:00:15.022
+VS Code is your dashboard.
+
+00:00:15.022 --> 00:00:17.495
+It is the window where you write your code.
+
+00:00:17.545 --> 00:00:18.885
+Python is the engine.
+
+00:00:18.885 --> 00:00:20.067
+It does the work.
+
+00:00:20.117 --> 00:00:22.139
+And between them is the wiring.
+
+00:00:22.139 --> 00:00:24.027
+That is the Python extension.
+
+00:00:24.027 --> 00:00:26.274
+Check that it comes from Microsoft.
+
+00:00:26.524 --> 00:00:28.209
+Now, learn four habits.
+
+00:00:28.209 --> 00:00:30.141
+One. Open the whole folder,
+
+00:00:30.141 --> 00:00:31.486
+not just one file.
+
+00:00:31.636 --> 00:00:33.363
+Two. Choose your engine.
+
+00:00:33.363 --> 00:00:34.863
+Open the command palette,
+
+00:00:34.863 --> 00:00:36.740
+and type, select interpreter.
+
+00:00:36.740 --> 00:00:38.978
+Then pick the version you installed.
+
+00:00:39.128 --> 00:00:40.739
+Three. Save your file.
+
+00:00:40.739 --> 00:00:42.519
+A dot on the tab means that it
+
+00:00:42.519 --> 00:00:43.734
+is not saved yet.
+
+00:00:43.884 --> 00:00:45.544
+And four. Press the triangle,
+
+00:00:45.544 --> 00:00:46.353
+and run it.
+
+00:00:46.503 --> 00:00:48.098
+Three nights in a guest house,
+
+00:00:48.098 --> 00:00:49.331
+and one cleaning fee.
+
+00:00:49.331 --> 00:00:50.951
+Two hundred and ninety five!
+
+00:00:52.001 --> 00:00:54.476
+One day, you will see something strange.
+
+00:00:54.476 --> 00:00:56.433
+The same file works in one place,
+
+00:00:56.433 --> 00:00:57.808
+and fails in another.
+
+00:00:57.808 --> 00:00:59.034
+What is different?
+
+00:00:59.384 --> 00:01:01.010
+The engine! So always ask,
+
+00:01:01.010 --> 00:01:02.747
+which Python is running this?
+
+00:01:02.997 --> 00:01:04.810
+Folder, engine, save, run.
+
+00:01:04.810 --> 00:01:05.904
+And off you go!
+
+00:01:06.054 --> 00:01:07.131
+Where is the horn?
+
+00:01:07.181 --> 00:01:08.197
+Beep, beep!

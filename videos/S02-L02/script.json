@@ -1,0 +1,92 @@
+[
+ {
+  "id": "a",
+  "who": "N",
+  "text": "Leo wants Python on his Windows computer. But there are many versions. Which one should he take?",
+  "after": 0.3
+ },
+ {
+  "id": "b",
+  "who": "L",
+  "text": "I will take all of them!",
+  "after": 0.4
+ },
+ {
+  "id": "c",
+  "who": "N",
+  "text": "Wait, Leo. First, meet the librarian. His name is P Y.",
+  "after": 0.3
+ },
+ {
+  "id": "d",
+  "who": "N",
+  "text": "You ask him for a version, and he brings you the right one.",
+  "after": 0.4
+ },
+ {
+  "id": "e",
+  "who": "N",
+  "text": "On Windows, this librarian is a small program. It is called the Python install manager.",
+  "after": 0.5
+ },
+ {
+  "id": "f",
+  "who": "N",
+  "text": "So, step one. Go to python dot org, and open the downloads page. Get the install manager, and install it.",
+  "after": 0.5
+ },
+ {
+  "id": "g",
+  "who": "N",
+  "text": "Step two. Open a new terminal. That is a window where you type commands.",
+  "after": 0.3
+ },
+ {
+  "id": "h",
+  "who": "N",
+  "text": "And ask the librarian. P Y, install, three point fifteen.",
+  "after": 0.7
+ },
+ {
+  "id": "i",
+  "who": "B",
+  "text": "Here you are!",
+  "after": 0.5
+ },
+ {
+  "id": "j",
+  "who": "N",
+  "text": "Step three. Check it. Ask for the version. It says three point fifteen, so it worked!",
+  "after": 0.5
+ },
+ {
+  "id": "k",
+  "who": "N",
+  "text": "One more thing. Look at the arrows. One arrow means that Windows is listening. Three arrows mean that Python is listening.",
+  "after": 0.4
+ },
+ {
+  "id": "l",
+  "who": "N",
+  "text": "So to talk to Python, type P Y first, and wait for the three arrows.",
+  "after": 0.5
+ },
+ {
+  "id": "m",
+  "who": "N",
+  "text": "And one day, you may need another version. Just ask the librarian. He keeps them all apart.",
+  "after": 0.4
+ },
+ {
+  "id": "n",
+  "who": "L",
+  "text": "So, all of them?",
+  "after": 0.3
+ },
+ {
+  "id": "o",
+  "who": "B",
+  "text": "Quiet, please!",
+  "after": 1.6
+ }
+]

@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:02.424
+Leo needs a screwdriver.
+
+00:00:02.424 --> 00:00:04.973
+And look! There is a toolbox in the hall.
+
+00:00:05.023 --> 00:00:06.238
+I will take it home!
+
+00:00:06.388 --> 00:00:09.497
+Stop, Leo! That toolbox belongs to the building.
+
+00:00:09.497 --> 00:00:10.915
+Other people need it.
+
+00:00:11.065 --> 00:00:12.471
+Your Mac is the same.
+
+00:00:12.471 --> 00:00:14.302
+It may already have a Python.
+
+00:00:14.302 --> 00:00:16.084
+But that one belongs to Apple,
+
+00:00:16.084 --> 00:00:17.469
+and it is often old.
+
+00:00:17.519 --> 00:00:18.541
+So leave it alone,
+
+00:00:18.541 --> 00:00:19.656
+and get your own.
+
+00:00:19.906 --> 00:00:21.999
+Step one. Go to python.org,
+
+00:00:21.999 --> 00:00:23.803
+and open the downloads page.
+
+00:00:23.803 --> 00:00:25.170
+Get the Mac installer,
+
+00:00:25.170 --> 00:00:26.609
+and click through it.
+
+00:00:26.859 --> 00:00:29.530
+Step two. Many people forget this one!
+
+00:00:29.530 --> 00:00:31.014
+Open the Python folder,
+
+00:00:31.014 --> 00:00:33.195
+in Applications, and double click,
+
+00:00:33.195 --> 00:00:34.626
+install certificates.
+
+00:00:34.776 --> 00:00:37.104
+Certificates are like identity cards.
+
+00:00:37.104 --> 00:00:40.044
+They help Python check that a website is real.
+
+00:00:40.294 --> 00:00:42.286
+Step three. Open a new terminal,
+
+00:00:42.286 --> 00:00:43.794
+and ask for the version.
+
+00:00:43.794 --> 00:00:45.402
+On a Mac, you type python,
+
+00:00:45.402 --> 00:00:46.361
+with a three.
+
+00:00:46.611 --> 00:00:49.285
+But wait. Both toolboxes have the same name!
+
+00:00:49.285 --> 00:00:50.684
+So which one answered?
+
+00:00:50.834 --> 00:00:52.135
+Just ask. Type which,
+
+00:00:52.135 --> 00:00:53.237
+and then the name.
+
+00:00:53.237 --> 00:00:54.637
+It shows you the place.
+
+00:00:54.787 --> 00:00:56.129
+This place is yours.
+
+00:00:56.129 --> 00:00:57.776
+And this place is Apple's.
+
+00:00:58.126 --> 00:01:00.207
+So, two Pythons, on one Mac.
+
+00:01:00.207 --> 00:01:02.160
+And nobody loses their tools.
+
+00:01:02.410 --> 00:01:03.577
+Nice screwdriver!
+
+00:01:03.627 --> 00:01:04.780
+Get your own!

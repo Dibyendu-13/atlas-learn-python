@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:03.309
+Leo wants Python on his Windows computer.
+
+00:00:03.309 --> 00:00:04.959
+But there are many versions.
+
+00:00:04.959 --> 00:00:06.510
+Which one should he take?
+
+00:00:06.560 --> 00:00:07.857
+I will take all of them!
+
+00:00:08.007 --> 00:00:10.765
+Wait, Leo. First, meet the librarian.
+
+00:00:10.765 --> 00:00:12.031
+His name is py.
+
+00:00:12.081 --> 00:00:13.452
+You ask him for a version,
+
+00:00:13.452 --> 00:00:15.248
+and he brings you the right one.
+
+00:00:15.398 --> 00:00:18.541
+On Windows, this librarian is a small program.
+
+00:00:18.541 --> 00:00:21.236
+It is called the Python install manager.
+
+00:00:21.486 --> 00:00:24.089
+So, step one. Go to python.org,
+
+00:00:24.089 --> 00:00:26.043
+and open the downloads page.
+
+00:00:26.043 --> 00:00:27.633
+Get the install manager,
+
+00:00:27.633 --> 00:00:28.808
+and install it.
+
+00:00:29.058 --> 00:00:31.066
+Step two. Open a new terminal.
+
+00:00:31.066 --> 00:00:33.526
+That is a window where you type commands.
+
+00:00:33.576 --> 00:00:35.200
+And ask the librarian.
+
+00:00:35.200 --> 00:00:37.732
+py, install, three point fifteen.
+
+00:00:38.182 --> 00:00:39.163
+Here you are!
+
+00:00:39.413 --> 00:00:40.870
+Step three. Check it.
+
+00:00:40.870 --> 00:00:42.118
+Ask for the version.
+
+00:00:42.118 --> 00:00:43.672
+It says three point fifteen,
+
+00:00:43.672 --> 00:00:44.609
+so it worked!
+
+00:00:44.859 --> 00:00:47.268
+One more thing. Look at the arrows.
+
+00:00:47.268 --> 00:00:49.857
+One arrow means that Windows is listening.
+
+00:00:49.857 --> 00:00:52.516
+Three arrows mean that Python is listening.
+
+00:00:52.666 --> 00:00:54.101
+So to talk to Python,
+
+00:00:54.101 --> 00:00:57.248
+type py first, and wait for the three arrows.
+
+00:00:57.498 --> 00:01:00.117
+And one day, you may need another version.
+
+00:01:00.117 --> 00:01:01.600
+Just ask the librarian.
+
+00:01:01.600 --> 00:01:03.189
+He keeps them all apart.
+
+00:01:03.339 --> 00:01:04.372
+So, all of them?
+
+00:01:04.422 --> 00:01:05.586
+Quiet, please!

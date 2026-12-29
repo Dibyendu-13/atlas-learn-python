@@ -1,0 +1,5 @@
+(function () { const P = { title: 'The terminal', bpm: 90, make(L, at) {
+  const ev = { no: at('a', 'no'), dark: L.d.t, pwd: at('e', 'type'), home: L.f.t, ls: at('g', 'type'), l1: at('g', 'music'), l2: at('g', 'notes'), l3: at('g', 'trips'), cd: at('h', 'type'), go: L.h.end + 0.1, sil: at('i', 'silence'), ls2: L.j.t, prog: at('j', 'program'), run: at('k', 'type'), out: L.k.end + 0.1, up: at('l', 'type'), mk: at('l', 'type', 1), q1: at('n', 'where'), q2: at('n', 'what'), joke: L.p.t };
+  return { ev, cuts: [['lost', 0], ['rooms', L.d.t - 0.3], ['end', L.n.t - 0.3]],
+    sfx: [[2, 'type'], [ev.no, 'sad'], [L.b.t, 'boing'], [L.d.t + 1, 'whoosh'], [ev.pwd, 'type'], [ev.home, 'pop'], [ev.ls, 'type'], [ev.l1, 'pop'], [ev.l2, 'pop'], [ev.l3, 'pop'], [ev.cd, 'type'], [ev.go, 'whoosh'], [ev.sil, 'ding'], [ev.ls2, 'type'], [ev.prog, 'win'], [ev.run, 'type'], [ev.out, 'win'], [ev.up, 'type'], [ev.up + 1, 'whoosh'], [ev.mk, 'type'], [ev.mk + 1, 'thud'], [ev.q1, 'pop'], [ev.q2, 'pop'], [L.o.t, 'boing'], [ev.joke, 'sad']] }; } };
+  if (typeof module === 'object') module.exports = P; else globalThis.PLAN = P; })();

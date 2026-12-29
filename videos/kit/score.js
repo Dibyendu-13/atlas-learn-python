@@ -16,8 +16,10 @@
   const { ev, sfx = [], cuts, markers } = plan.make(L, at);
   const rows = [], prog = ['C', 'Am', 'F', 'G']; for (let b = 0; T(b) < DURATION; b++) rows.push([b, 0, 4, prog[b % 4]]);
   const { chords, chordAt } = MU.makeChords(clock, { C: { notes: ['G3', 'C4', 'E4', 'B4'], bass: 'C2' }, Am: { notes: ['G3', 'C4', 'E4'], bass: 'A1' }, F: { notes: ['A3', 'C4', 'E4'], bass: 'F1' }, G: { notes: ['G3', 'B3', 'D4'], bass: 'G1' } }, rows);
+  // Commands are spoken letter by letter but written as they are typed: "P Y" becomes "py".
+  const typed = (ws) => { const out = []; for (let i = 0; i < ws.length; i++) { let j = i; while (j < ws.length && /^[A-Z][.,!?]?$/.test(ws[j].w) && (j === i || !/\W$/.test(ws[j - 1].w))) j++; const run = ws.slice(i, j); if (run.length > 1) { out.push({ w: run.map((x) => x.w).join('').toLowerCase(), t: run[0].t, end: run.at(-1).end }); i = j - 1; } else if (ws[i].w === 'dot' && /^org/.test(ws[i + 1]?.w)) { const p = out.pop(); out.push({ w: `${p.w}.${ws[i + 1].w}`, t: p.t, end: ws[i + 1].end }); i++; } else out.push(ws[i]); } return out; };
   const subtitles = [];
-  for (const l of LN.lines) { let c = []; l.words.forEach((w, i) => { c.push(w); const last = i === l.words.length - 1; if (last || (/[.!?,]$/.test(w.w) && c.length >= 4) || (c.length >= 8 && l.words.length - i > 3)) { subtitles.push({ t: c[0].t, end: last ? w.end + 0.25 : w.end, text: c.map((x) => x.w).join(' '), words: c }); c = []; } }); }
+  for (const l of LN.lines) { let c = []; const ws = typed(l.words); ws.forEach((w, i) => { c.push(w); const last = i === ws.length - 1; if (last || (/[.!?,]$/.test(w.w) && c.length >= 4) || (c.length >= 8 && ws.length - i > 3)) { subtitles.push({ t: c[0].t, end: last ? w.end + 0.25 : w.end, text: c.map((x) => x.w).join(' '), words: c }); c = []; } }); }
   const S = {}; cuts.forEach(([name, t], i) => { S[name] = [t, cuts[i + 1] ? cuts[i + 1][1] : DURATION]; });
   const SCORE = { FPS, FORMAT, W, H, SAFE, DURATION, clock, T, BEAT, S, cuts, chords, chordAt, ev, sfx, markers: markers || ev, subtitles, L, lines: LN.lines, at, title: plan.title };
   if (node) module.exports = SCORE; else globalThis.SCORE = SCORE;

@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:02.420
+Here are two kitchens.
+
+00:00:02.420 --> 00:00:04.293
+The first one is almost empty.
+
+00:00:04.293 --> 00:00:06.420
+You bring only the tools you want.
+
+00:00:06.570 --> 00:00:08.025
+The second one is full.
+
+00:00:08.025 --> 00:00:09.647
+Every pan, and every spoon,
+
+00:00:09.647 --> 00:00:10.823
+is ready for you.
+
+00:00:10.973 --> 00:00:13.097
+VS Code is the first kitchen.
+
+00:00:13.097 --> 00:00:15.008
+And PyCharm is the second.
+
+00:00:15.158 --> 00:00:16.824
+PyCharm is made for Python,
+
+00:00:16.824 --> 00:00:18.571
+and the main part is free.
+
+00:00:18.571 --> 00:00:19.642
+But it is heavy,
+
+00:00:19.642 --> 00:00:21.614
+so it wants a strong computer.
+
+00:00:21.764 --> 00:00:23.635
+And the soup? It is the same in
+
+00:00:23.635 --> 00:00:26.016
+both! Your Python file does not know which
+
+00:00:26.016 --> 00:00:27.167
+kitchen it is in.
+
+00:00:27.417 --> 00:00:28.816
+Let's try it. First,
+
+00:00:28.816 --> 00:00:30.139
+make a new project.
+
+00:00:30.139 --> 00:00:31.544
+A project is a folder,
+
+00:00:31.544 --> 00:00:32.938
+with its own Python.
+
+00:00:33.088 --> 00:00:34.464
+Then add a Python file,
+
+00:00:34.464 --> 00:00:35.907
+and write your program.
+
+00:00:35.907 --> 00:00:38.585
+Six trays, with eight little plants in each.
+
+00:00:38.735 --> 00:00:40.029
+Right click, and run.
+
+00:00:40.029 --> 00:00:41.195
+Forty eight plants!
+
+00:00:41.345 --> 00:00:42.702
+Below that, it says,
+
+00:00:42.702 --> 00:00:44.789
+exit code zero. Zero is good!
+
+00:00:44.789 --> 00:00:46.921
+It means that nothing went wrong.
+
+00:00:47.171 --> 00:00:48.351
+But here is a trap.
+
+00:00:48.351 --> 00:00:49.799
+You press the green button,
+
+00:00:49.799 --> 00:00:51.452
+and you get the wrong answer.
+
+00:00:51.452 --> 00:00:52.379
+What happened?
+
+00:00:52.729 --> 00:00:54.693
+The button ran a different file!
+
+00:00:54.693 --> 00:00:56.236
+It repeats the last one.
+
+00:00:56.236 --> 00:00:58.552
+So right click inside the file you want,
+
+00:00:58.552 --> 00:00:59.527
+and run that.
+
+00:00:59.777 --> 00:01:01.448
+So, which kitchen is better?
+
+00:01:01.448 --> 00:01:02.776
+Choose one, and stay.
+
+00:01:02.776 --> 00:01:05.050
+Good cooks do not move house every week.
+
+00:01:05.300 --> 00:01:06.489
+Can I have some soup?
+
+00:01:06.539 --> 00:01:07.819
+Forty eight soups.

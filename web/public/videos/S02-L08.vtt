@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:02.848
+Leo has ten kilos of coffee.
+
+00:00:02.848 --> 00:00:05.417
+He sells three. So how many are left?
+
+00:00:05.467 --> 00:00:06.194
+Seven!
+
+00:00:06.344 --> 00:00:07.697
+But the page says four.
+
+00:00:07.697 --> 00:00:09.007
+And there is no error.
+
+00:00:09.007 --> 00:00:10.073
+How can that be?
+
+00:00:10.323 --> 00:00:11.887
+This page is a notebook.
+
+00:00:11.887 --> 00:00:13.957
+You write your code in small boxes,
+
+00:00:13.957 --> 00:00:15.874
+called cells. You run a cell,
+
+00:00:15.874 --> 00:00:17.891
+and the answer appears below it.
+
+00:00:18.141 --> 00:00:19.590
+But there is a secret.
+
+00:00:19.590 --> 00:00:21.907
+Behind the page, Python has a memory.
+
+00:00:21.907 --> 00:00:23.307
+You can see the page.
+
+00:00:23.307 --> 00:00:24.981
+You cannot see the memory.
+
+00:00:25.231 --> 00:00:26.913
+Imagine Bolt, with a board.
+
+00:00:26.913 --> 00:00:28.198
+You give him a card.
+
+00:00:28.198 --> 00:00:29.826
+It says, take away three.
+
+00:00:29.976 --> 00:00:31.702
+Ten becomes seven. Good!
+
+00:00:31.702 --> 00:00:33.924
+But Leo is not sure that it worked.
+
+00:00:33.924 --> 00:00:36.221
+So he gives him the same card again.
+
+00:00:36.371 --> 00:00:37.803
+And seven becomes four!
+
+00:00:37.803 --> 00:00:39.485
+The card is still the same.
+
+00:00:39.485 --> 00:00:40.932
+But the memory is not.
+
+00:00:41.182 --> 00:00:42.878
+There is a clue on the page.
+
+00:00:42.878 --> 00:00:44.426
+Look at the small numbers.
+
+00:00:44.426 --> 00:00:46.885
+One, three, four. Where is number two?
+
+00:00:46.885 --> 00:00:48.170
+That cell ran twice!
+
+00:00:48.420 --> 00:00:49.663
+The cure is easy.
+
+00:00:49.663 --> 00:00:51.193
+Restart, and run all.
+
+00:00:51.193 --> 00:00:52.832
+The memory is wiped clean,
+
+00:00:52.832 --> 00:00:54.419
+and every cell runs once,
+
+00:00:54.419 --> 00:00:55.782
+from top to bottom.
+
+00:00:56.032 --> 00:00:57.166
+Now it says seven.
+
+00:00:57.166 --> 00:00:58.947
+The page is telling the truth.
+
+00:00:59.097 --> 00:01:00.773
+So before you trust a notebook,
+
+00:01:00.773 --> 00:01:02.011
+or share it, restart,
+
+00:01:02.011 --> 00:01:02.885
+and run all.
+
+00:01:03.135 --> 00:01:04.179
+One more coffee!
+
+00:01:04.229 --> 00:01:05.567
+Take away three?

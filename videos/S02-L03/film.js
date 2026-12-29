@@ -1,0 +1,37 @@
+(function () {
+  const { U, G, Kit: K, SCORE: S } = globalThis, { lerp, ease } = U, { ev, L, at } = S, GREY = '#8B8FA3', MINE = '#23804D';
+  const door = (ctx, x) => { G.rrect(ctx, x, 330, 300, 530, 10, { fill: '#8FB6C9', lw: 9, seed: 1 }); G.rrect(ctx, x + 40, 380, 220, 180, 8, { fill: '#A9CBDB', lw: 6, seed: 2 }); G.ellipse(ctx, x + 255, 620, 16, 16, { fill: '#FFD343', lw: 5, seed: 3 }); };
+  const hall = (ctx) => { K.room(ctx, '#E6E3F2', null); door(ctx, 1560); };
+  const frame = (ctx, x, y) => { G.rrect(ctx, x - 150, y - 110, 300, 220, 8, { fill: '#C98452', lw: 8, seed: 5 }); G.rrect(ctx, x - 118, y - 78, 236, 156, 4, { fill: '#BFE6F5', lw: 5, seed: 6 }); };
+  function h1(ctx, t) {
+    hall(ctx); const g = K.u(t, ev.grab, 0.4), st = t > ev.stop, up = st ? 0 : g, bx = 1010 - up * 220, by = 900 - up * 190; const loose = t < ev.stop ? 0.35 * Math.sin(t * 3) + 0.4 : 0.6; ctx.save(); ctx.translate(960, 330); ctx.rotate(loose * 0.5); ctx.translate(-960, -330); if (!st) frame(ctx, 960, 330); ctx.restore();
+    K.leo(ctx, { x: 500, y: 1000, s: 1.4, look: 1, eyes: st ? 'wide' : g ? 'happy' : 'normal', brows: st ? 'up' : 'neutral', mouth: K.mouth(t, 'L', st ? 'o' : 'smile'), gesture: !g && t > at('a', 'look') ? 'point' : undefined, ...(up > 0.1 ? { handL: [120, -270], handR: [250, -285] } : {}) }); K.toolbox(ctx, bx, by, 'Building', GREY, { s: 0.95 });
+    if (st) { const x = lerp(2200, 1430, ease.outCubic(K.u(t, ev.stop - 0.1, 0.5))); K.robot(ctx, { x, y: 850, s: 1, t, eyes: 'wide', handL: [x - 170, 520], handR: [x + 180, 760] }); } K.sign(ctx, t, ev.stop, 960, 190, 'Not yours!', { size: 116, color: '#B3263F' });
+  }
+  function mac(ctx, t) {
+    K.paper(ctx, '#CDE9E2'); K.head(ctx, t, L.d.t, 'One Mac, two Pythons'); K.at(ctx, 960, 560, K.pop(t, L.d.t + 0.1), () => { G.rrect(ctx, -780, -330, 1560, 620, 40, { fill: '#DCE4EA', lw: 10, seed: 8 }); G.rrect(ctx, -740, -290, 1480, 500, 20, { fill: '#FFFCF3', lw: 7, seed: 9 }); G.rrect(ctx, -130, 290, 260, 70, 8, { fill: '#9FB2C6', lw: 8, seed: 10 }); });
+    K.at(ctx, 560, 690, K.pop(t, at('d', 'already')), () => K.toolbox(ctx, 0, 0, t > ev.apple ? "Apple's" : 'Python', GREY)); K.sign(ctx, t, at('d', 'old'), 560, 360, 'often old', { size: 70, color: '#6B6877' }); K.at(ctx, 1360, 690, K.pop(t, at('e', 'get')), () => K.toolbox(ctx, 0, 0, 'Yours', MINE)); K.sign(ctx, t, at('e', 'alone'), 560, 800, 'leave it alone', { size: 70, color: '#B3263F' });
+  }
+  function get(ctx, t) {
+    K.paper(ctx, '#FCE9B8'); K.step(ctx, t, L.f.t, 1, 'Run the installer'); const d = t > ev.get, done = L.f.end - 0.3; K.win(ctx, K.pop(t, L.f.t + 0.3), 330, 220, 1260, 640, 'python.org/downloads', () => { G.text(ctx, 'Download for macOS', 630, 230, { size: 92, align: 'center' }); K.button(ctx, 630, 360, 800, 'Python 3.15', d && t < ev.get + 0.2, '#1E6FB0', 76); if (d) { const u = K.u(t, ev.get + 0.3, 1); G.rrect(ctx, 230, 490, 800, 60, 26, { fill: '#E6E0D0', lw: 6, seed: 12 }); if (u > 0.05) G.rrect(ctx, 230, 490, 800 * u, 60, 26, { fill: '#5FD38D', lw: 6, seed: 13 }); if (t > done) G.text(ctx, 'Installed!', 630, 612, { size: 62, align: 'center', color: MINE }); } }); K.tick(ctx, 1480, 740, K.u(t, done, 0.3), 2);
+  }
+  function cert(ctx, t) {
+    K.paper(ctx, '#F3D9E4'); K.step(ctx, t, L.g.t, 2, "Don't forget this one!", '#B3263F'); const c = t > L.h.t - 0.2;
+    if (!c) K.win(ctx, K.pop(t, L.g.t + 0.4), 260, 230, 1400, 600, 'Applications > Python 3.15', () => { [['IDLE', '#FFD343'], ['Read Me', '#DCE4EA']].forEach(([n, f], i) => { G.rrect(ctx, 90, 130 + i * 110, 74, 80, 10, { fill: f, lw: 6, seed: 14 + i }); G.text(ctx, n, 200, 190 + i * 110, { size: 70 }); }); if (t > at('g', 'install')) { ctx.fillStyle = 'rgba(90,169,230,0.35)'; ctx.fillRect(50, 345, 1300, 120); } G.rrect(ctx, 90, 362, 74, 80, 10, { fill: '#5FD38D', lw: 6, seed: 16 }); G.text(ctx, 'Install Certificates.command', 200, 422, { size: 82 }); if (t > ev.dbl) G.rays(ctx, 127, 402, { n: 10, r0: 65, r1: 95, color: '#1E6FB0', lw: 7 }); if (t > ev.dbl + 1) G.text(ctx, 'update complete', 700, 555, { size: 72, align: 'center', color: MINE }); });
+    else { K.at(ctx, 960, 510, K.pop(t, L.h.t), () => { G.rrect(ctx, -330, -200, 660, 400, 30, { fill: '#FFFCF3', lw: 9, seed: 18 }); G.rrect(ctx, -330, -200, 660, 90, 30, { fill: '#1E6FB0', lw: 8, seed: 19 }); G.text(ctx, 'Identity card', 0, -134, { size: 66, align: 'center', color: '#fff' }); G.ellipse(ctx, -200, 40, 80, 80, { fill: '#BFE6F5', lw: 7, seed: 20 }); G.ellipse(ctx, -200, 40, 34, 80, { fill: 'rgba(0,0,0,0)', lw: 6, seed: 21 }); G.line(ctx, [[-280, 40], [-120, 40]], { color: K.INK, lw: 6, seed: 22 }); G.text(ctx, 'a real', -70, 30, { size: 80 }); G.text(ctx, 'website', -70, 116, { size: 80 }); }); K.tick(ctx, 1330, 660, K.u(t, ev.real, 0.3), 3); K.robot(ctx, { x: 370, y: 830, s: 0.95, t, eyes: t > ev.real ? 'happy' : 'normal', look: 0.8, handR: [600, 560] }); }
+  }
+  function check(ctx, t) {
+    K.paper(ctx, '#CDE9E2'); K.step(ctx, t, L.i.t, 3, 'Check it'); K.term(ctx, t, L.i.t + 0.4, 130, 230, 1200, 560, [['% python3 --version', ev.cmd], ['Python 3.15.2', ev.ver, 'out']], { size: 78, gap: 1.9 }); K.sign(ctx, t, at('i', 'three'), 660, 690, 'python3, with a 3', { size: 84 }); K.leo(ctx, { x: 1610, y: 1040, s: 1.35, look: -1, eyes: t > ev.ver ? 'happy' : 'normal', mouth: 'smile', gesture: t > ev.ver ? 'cheer' : undefined }); K.tick(ctx, 960, 445, K.u(t, ev.ver + 0.2, 0.3), 1.6);
+  }
+  function who(ctx, t) {
+    K.paper(ctx, '#FCE9B8'); K.head(ctx, t, L.j.t, t < L.k.t ? 'Which one answered?' : 'Ask for the place'); const w = t > L.k.t;
+    if (!w) { [[560, GREY], [1360, MINE]].forEach(([x, c], i) => { K.at(ctx, x, 760, K.pop(t, L.j.t + 0.3 + i * 0.2), () => K.toolbox(ctx, 0, 0, 'python3', c, { s: 1.3 })); K.sign(ctx, t, at('j', 'which') + i * 0.2, x, 340, 'Me?', { size: 100, color: c }); }); }
+    else { K.term(ctx, t, L.k.t, 110, 200, 1700, 290, [['% which python3', ev.wh], ['/Library/Frameworks/Python.framework/...', ev.path, 'out']], { size: 62, gap: 1.6 });
+      [[ev.mine, 600, 'Python.framework', 'Yours', MINE], [ev.theirs, 1320, '/usr/bin/python3', "Apple's", GREY]].forEach(([q, x, p, n, c], i) => { K.at(ctx, x, 575, K.pop(t, q), () => { G.rrect(ctx, -330, -58, 660, 116, 18, { fill: '#17263C', lw: 7, seed: 30 + i }); ctx.font = '600 58px Mono'; K.mono(ctx, p, -ctx.measureText(p).width / 2, 20, 58, i ? '#C9CED6' : '#5FD38D'); }); K.at(ctx, x, 900, K.pop(t, q + 0.15), () => K.toolbox(ctx, 0, 0, n, c, { s: 0.95 })); }); }
+  }
+  function end(ctx, t) {
+    hall(ctx); const o = t > L.o.t - 0.1; frame(ctx, 960, 330); K.toolbox(ctx, 960, 910, 'Building', GREY, { s: 0.85 }); const fx = t > ev.fix; K.leo(ctx, { x: 420, y: 1000, s: 1.4, look: 1, eyes: 'happy', mouth: K.mouth(t, 'L', o ? 'wavy' : 'grin'), gesture: fx && !o ? 'point' : undefined, ...(fx ? {} : { handR: [120, -330] }) }); K.toolbox(ctx, 1560, 940, "Bolt's", '#1E6FB0', { s: 0.6 }); K.robot(ctx, { x: 1370, y: 850, s: 1, t, eyes: o ? 'normal' : 'happy', talk: K.say(t, 'B'), look: -0.7, handL: o ? [1330, 700] : [1190, 560], handR: [1550, 760] }); K.driver(ctx, o ? 1330 : 1190, o ? 690 : 560, 0.2, 1.1);
+    if (!fx) K.driver(ctx, 588, 538, 0.2, 1.1); if (!fx) K.toolbox(ctx, 700, 960, 'Leo', MINE, { s: 0.5 }); else K.toolbox(ctx, 700, 960, 'Leo', MINE, { s: 0.5 }); K.sign(ctx, t, L.m.t + 0.6, 1000, 120, 'Leave Apple\'s alone. Use your own.', { size: 80, color: MINE });
+  }
+  K.film([h1, mac, get, cert, check, who, end]);
+})();

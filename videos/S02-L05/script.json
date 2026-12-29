@@ -1,0 +1,92 @@
+[
+ {
+  "id": "a",
+  "who": "N",
+  "text": "Leo wants to run a program. He can see the file. But the computer says, no such file!",
+  "after": 0.3
+ },
+ {
+  "id": "b",
+  "who": "L",
+  "text": "But it is right there!",
+  "after": 0.4
+ },
+ {
+  "id": "c",
+  "who": "N",
+  "text": "They are both right. And here is why.",
+  "after": 0.4
+ },
+ {
+  "id": "d",
+  "who": "N",
+  "text": "A terminal is like Bolt, in a dark house. He is always standing in one room. And he can only see that room.",
+  "after": 0.4
+ },
+ {
+  "id": "e",
+  "who": "N",
+  "text": "Every folder is a room. So first, ask him where he is. Type P W D.",
+  "after": 0.4
+ },
+ {
+  "id": "f",
+  "who": "B",
+  "text": "I am at home.",
+  "after": 0.4
+ },
+ {
+  "id": "g",
+  "who": "N",
+  "text": "What is in this room? Type L S. There is some music, there are some notes, and there is a door called trips.",
+  "after": 0.4
+ },
+ {
+  "id": "h",
+  "who": "N",
+  "text": "Go through the door. Type C D, and then the name.",
+  "after": 0.8
+ },
+ {
+  "id": "i",
+  "who": "N",
+  "text": "He says nothing. But that is good news! In a terminal, silence means it worked.",
+  "after": 0.4
+ },
+ {
+  "id": "j",
+  "who": "N",
+  "text": "Look around again. And there is the program!",
+  "after": 0.4
+ },
+ {
+  "id": "k",
+  "who": "N",
+  "text": "So now, run it. Type python three, and the name of the file. On Windows, type P Y instead.",
+  "after": 0.8
+ },
+ {
+  "id": "l",
+  "who": "N",
+  "text": "To go back, type C D, and two dots. And to build a new room, type M K D I R, and a name.",
+  "after": 1.4
+ },
+ {
+  "id": "n",
+  "who": "N",
+  "text": "So when you see, no such file, ask two questions. Where am I? And what is in here?",
+  "after": 0.5
+ },
+ {
+  "id": "o",
+  "who": "L",
+  "text": "Where are my keys?",
+  "after": 0.3
+ },
+ {
+  "id": "p",
+  "who": "B",
+  "text": "Wrong room!",
+  "after": 1.6
+ }
+]

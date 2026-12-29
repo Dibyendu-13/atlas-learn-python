@@ -1,0 +1,86 @@
+[
+ {
+  "id": "a",
+  "who": "N",
+  "text": "Here are two kitchens. The first one is almost empty. You bring only the tools you want.",
+  "after": 0.4
+ },
+ {
+  "id": "b",
+  "who": "N",
+  "text": "The second one is full. Every pan, and every spoon, is ready for you.",
+  "after": 0.4
+ },
+ {
+  "id": "c",
+  "who": "N",
+  "text": "VS Code is the first kitchen. And PyCharm is the second.",
+  "after": 0.4
+ },
+ {
+  "id": "d",
+  "who": "N",
+  "text": "PyCharm is made for Python, and the main part is free. But it is heavy, so it wants a strong computer.",
+  "after": 0.4
+ },
+ {
+  "id": "e",
+  "who": "N",
+  "text": "And the soup? It is the same in both! Your Python file does not know which kitchen it is in.",
+  "after": 0.5
+ },
+ {
+  "id": "f",
+  "who": "N",
+  "text": "Let's try it. First, make a new project. A project is a folder, with its own Python.",
+  "after": 0.4
+ },
+ {
+  "id": "g",
+  "who": "N",
+  "text": "Then add a Python file, and write your program. Six trays, with eight little plants in each.",
+  "after": 0.4
+ },
+ {
+  "id": "h",
+  "who": "N",
+  "text": "Right click, and run. Forty eight plants!",
+  "after": 0.4
+ },
+ {
+  "id": "i",
+  "who": "N",
+  "text": "Below that, it says, exit code zero. Zero is good! It means that nothing went wrong.",
+  "after": 0.5
+ },
+ {
+  "id": "j",
+  "who": "N",
+  "text": "But here is a trap. You press the green button, and you get the wrong answer. What happened?",
+  "after": 0.6
+ },
+ {
+  "id": "k",
+  "who": "N",
+  "text": "The button ran a different file! It repeats the last one. So right click inside the file you want, and run that.",
+  "after": 0.5
+ },
+ {
+  "id": "l",
+  "who": "N",
+  "text": "So, which kitchen is better? Choose one, and stay. Good cooks do not move house every week.",
+  "after": 0.5
+ },
+ {
+  "id": "m",
+  "who": "L",
+  "text": "Can I have some soup?",
+  "after": 0.3
+ },
+ {
+  "id": "n",
+  "who": "B",
+  "text": "Forty eight soups.",
+  "after": 1.6
+ }
+]
