@@ -7,6 +7,7 @@ Read this first when resuming work. Update it at the end of every session.
 - **Direction:** a standalone self-study product for our own platform. No marketplace rules, no approval stops, and no instructor details needed.
 - **Finished:** Batch 0 (planning and tools) and Batch A, the quality benchmark: S01, S02 and S03. That is 23 of 538 lectures, with section quizzes and three practical assessments.
 - **Next action:** Batch B, starting with S04, then S05 to S10, the six Phase 1 projects and the Phase 1 examination.
+- **Explainer videos come first.** The owner wants a short animated video with a voiceover for every topic, easy enough for anyone. S01-L02 is the pilot and sets the style: a story with Leo and Bolt the robot, one idea, about 90 seconds. See `videos/README.md`. Do not begin new sections until the owner has reacted to the pilot.
 - **Website:** `web/` is a separate site for Netlify (Next.js static export with Pyodide). It reads lessons marked `complete` straight from this repository, so new sections appear at the next build. It has not been deployed. Only the owner decides when to publish.
 - **Each coded exercise needs `checks.yaml`** beside `starter.py` when its output can be graded. The format is described in `check_grading` in `tools/bootcamp.py`, which proves that the solution passes and the starter does not.
 
@@ -126,3 +127,4 @@ Statuses come from `curriculum/data/status.yaml`. `complete` means that automate
 | 2026-12-29 | S01 | First finished section and example of expected quality. |
 | 2026-12-29 | S02, S03 | Written in parallel and reviewed. Fixed during review: quiz answers were visible before answering, long code was cut off in demos, and links between lessons broke on the site. Each now has a check or test, except the demo width. Checked on 3.14 and on the final 3.15 release. |
 | 2026-12-29 | Website | Interactive site built and tested in Chrome: live examples, step-through with name tags, graded exercises, quizzes, review of missed questions, slides, search and saved progress. |
+| 2026-12-29 | Pilot video | S01-L02 rendered and placed on the site. Rendering took 12 minutes on 2 cores, and speech recognition was used to check the voice. |

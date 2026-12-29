@@ -19,6 +19,7 @@ Thumbs.db
 # Raw recordings are too large for Git
 *.mov
 *.mp4
+!web/public/videos/*.mp4
 *.wav
 # Rebuild with: uv run tools\/bootcamp.py render all
 site/

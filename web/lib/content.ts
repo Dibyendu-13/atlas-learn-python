@@ -121,6 +121,19 @@ function slidesIn(id: string): Slide[] {
   );
 }
 
+/** The explainer video for a lesson, when one exists in public/videos. */
+function videoFor(id: string) {
+  const file = path.join(process.cwd(), "public/videos", `${id}.mp4`);
+  if (!existsSync(file)) return null;
+  const captions = read(file.replace(".mp4", ".vtt"));
+  const transcript = captions
+    .split(/\n\n+/)
+    .slice(1)
+    .map((cue) => cue.split("\n").filter((line) => line && !/^\d+$|-->/.test(line)).join(" "))
+    .join(" ");
+  return { src: `/videos/${id}.mp4`, captions: `/videos/${id}.vtt`, poster: `/videos/${id}.jpg`, transcript };
+}
+
 export function lessonFor(page: string) {
   const id = page.toUpperCase();
   const section = sectionOf(id);
@@ -140,6 +153,7 @@ export function lessonFor(page: string) {
       inputs: sample && existsSync(sample) ? read(sample).trimEnd().split("\n") : null,
       output: read(path.join(demo, "expected_output.txt")).replace(/\n$/, ""),
     },
+    video: videoFor(id),
     slides: slidesIn(id),
     task: taskIn(fileFor("exercises", id), fileFor("solutions", id), id),
     questions: questionsIn(fileFor("quizzes", id)),

@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:02.942
+Meet Bolt. Bolt is a robot,
+
+00:00:02.942 --> 00:00:05.464
+and he does exactly what you tell him.
+
+00:00:05.564 --> 00:00:07.095
+Bolt! Put the jam on the bread!
+
+00:00:07.195 --> 00:00:08.569
+So Bolt picks up the jam,
+
+00:00:08.569 --> 00:00:10.241
+and he puts it on the bread.
+
+00:00:10.741 --> 00:00:11.503
+Done!
+
+00:00:11.953 --> 00:00:14.195
+Hmm. That is not what Leo wanted.
+
+00:00:14.195 --> 00:00:16.568
+But Bolt did exactly what he was told.
+
+00:00:16.718 --> 00:00:18.624
+Nobody said, open the jar.
+
+00:00:18.624 --> 00:00:20.476
+Nobody said, use a knife.
+
+00:00:20.476 --> 00:00:21.995
+A person would guess.
+
+00:00:21.995 --> 00:00:23.378
+Bolt never guesses.
+
+00:00:23.478 --> 00:00:25.800
+And every computer is just like Bolt.
+
+00:00:26.250 --> 00:00:27.600
+So, let's be clearer.
+
+00:00:27.650 --> 00:00:29.509
+Step one. Open the jar.
+
+00:00:30.009 --> 00:00:32.347
+Step two. Take some jam with the knife.
+
+00:00:32.697 --> 00:00:34.829
+Step three. Spread it on the bread,
+
+00:00:34.829 --> 00:00:36.739
+and put the other slice on top.
+
+00:00:37.239 --> 00:00:38.627
+Perfect! Thank you, Bolt!
+
+00:00:38.977 --> 00:00:40.284
+A list of exact steps,
+
+00:00:40.284 --> 00:00:41.976
+like this one, has a name.
+
+00:00:41.976 --> 00:00:43.462
+It is called a program.
+
+00:00:43.912 --> 00:00:45.941
+Every program has the same shape.
+
+00:00:45.941 --> 00:00:48.291
+Something goes in. The steps happen.
+
+00:00:48.291 --> 00:00:49.844
+And something comes out.
+
+00:00:50.094 --> 00:00:51.504
+Think of a weather app.
+
+00:00:51.504 --> 00:00:52.562
+Your city goes in,
+
+00:00:52.562 --> 00:00:54.199
+and the forecast comes out.
+
+00:00:54.549 --> 00:00:57.264
+And inside, there are only three kinds of step.
+
+00:00:57.314 --> 00:00:58.509
+Order. Do this first,
+
+00:00:58.509 --> 00:00:59.547
+and then do that.
+
+00:00:59.647 --> 00:01:01.154
+Choice. If it is raining,
+
+00:01:01.154 --> 00:01:02.237
+take an umbrella.
+
+00:01:02.337 --> 00:01:04.007
+And repeat. Keep stirring,
+
+00:01:04.007 --> 00:01:05.567
+until the sugar is gone.
+
+00:01:06.017 --> 00:01:07.769
+Now, here is a real program,
+
+00:01:07.769 --> 00:01:08.994
+written in Python.
+
+00:01:09.094 --> 00:01:10.954
+We want three cinema tickets.
+
+00:01:11.054 --> 00:01:12.495
+Each one costs twelve.
+
+00:01:12.595 --> 00:01:14.094
+The star means multiply,
+
+00:01:14.094 --> 00:01:16.377
+so the total is three times twelve.
+
+00:01:16.477 --> 00:01:18.876
+And print shows the answer on the screen.
+
+00:01:18.876 --> 00:01:19.708
+Thirty six!
+
+00:01:20.258 --> 00:01:22.556
+So, when your program does something silly,
+
+00:01:22.556 --> 00:01:25.018
+don't ask, what is wrong with this computer?
+
+00:01:25.068 --> 00:01:27.461
+Ask, what did I actually tell it to do?
+
+00:01:27.711 --> 00:01:28.514
+Jam?
+
+00:01:28.864 --> 00:01:31.879
+That is programming. Saying exactly what you mean.

@@ -190,6 +190,9 @@ details[open] > summary { margin-bottom: 0.9rem; }
 .printed .hint { font-family: var(--sans); }
 .stepper > .controls { padding: 0.8rem 1rem; border-top: 1px solid var(--line); }
 
+.watch { max-width: 68rem; }
+.watch video { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 10px; background: #000; margin-bottom: 1.25rem; }
+
 /* Slides */
 .deck { background: var(--ground); max-width: 68rem; }
 .slide { background: var(--panel); border-radius: 10px; min-height: min(34rem, 68vh); padding: clamp(1.5rem, 4vw, 3.5rem); display: flex; flex-direction: column; }

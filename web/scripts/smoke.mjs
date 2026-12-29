@@ -177,6 +177,20 @@ await test("search finds a lesson", async () => {
   await page.waitForURL(/\/learn\//);
 });
 
+await test("a lesson opens with its video, which plays with captions", async () => {
+  await page.goto(`${site}/learn/s01-l02/`);
+  const video = page.locator("video");
+  await video.evaluate((v) => ((v.muted = true), v.play()));
+  await page.waitForFunction(() => document.querySelector("video").currentTime > 0.5);
+  await video.evaluate((v) => void (v.currentTime = 60));
+  await page.waitForFunction(() => document.querySelector("video").currentTime > 60.2);
+  const cues = await video.evaluate((v) => {
+    v.textTracks[0].mode = "showing";
+    return new Promise((done) => setTimeout(() => done(v.textTracks[0].cues?.length ?? 0), 800));
+  });
+  expect(cues > 10, "the captions did not load");
+});
+
 await test("slides move with the buttons", async () => {
   await page.goto(`${site}/learn/s03-l02/#slides`);
   await button(page, "Next slide").click();

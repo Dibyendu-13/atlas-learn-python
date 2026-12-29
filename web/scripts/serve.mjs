@@ -16,6 +16,9 @@ const types = {
   ".txt": "text/plain; charset=utf-8",
   ".py": "text/plain; charset=utf-8",
   ".xml": "application/xml",
+  ".mp4": "video/mp4",
+  ".vtt": "text/vtt",
+  ".jpg": "image/jpeg",
 };
 
 createServer((request, response) => {
@@ -24,10 +27,18 @@ createServer((request, response) => {
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
   const found = existsSync(file);
   if (!found) file = "out/404.html";
-  response.writeHead(found ? 200 : 404, {
+  // Browsers ask for part of a video when somebody skips ahead.
+  const size = statSync(file).size;
+  const range = /^bytes=(\d+)-(\d*)$/.exec(request.headers.range ?? "");
+  const start = range ? Number(range[1]) : 0;
+  const end = range?.[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+  response.writeHead(!found ? 404 : range ? 206 : 200, {
+    "Accept-Ranges": "bytes",
+    "Content-Length": end - start + 1,
+    ...(range ? { "Content-Range": `bytes ${start}-${end}/${size}` } : {}),
     "Content-Type": types[extname(file)] ?? "application/octet-stream",
     "Cross-Origin-Opener-Policy": "same-origin",
     "Cross-Origin-Embedder-Policy": "require-corp",
   });
-  createReadStream(file).pipe(response);
+  createReadStream(file, { start, end }).pipe(response);
 }).listen(port, "127.0.0.1", () => console.log(`Open http://localhost:${port}`));

@@ -36,11 +36,31 @@ function Onward({ page }: { page: string }) {
 export default async function Page({ params }: Props) {
   const { id: page } = await params;
   if (page.endsWith("-quiz")) return <Assessment page={page} />;
-  const { lecture, section, lesson, demo, slides, task, questions } = lessonFor(page);
+  const { lecture, section, lesson, video, demo, slides, task, questions } = lessonFor(page);
+  const watch = video && {
+    key: "watch",
+    label: "Watch",
+    content: (
+      <div className="watch">
+        <video controls preload="metadata" playsInline poster={video.poster} src={video.src}>
+          <track kind="captions" src={video.captions} srcLang="en" label="English" />
+        </video>
+        <p className="actions">
+          <a className="button primary" href="#learn">Read the lesson</a>
+          <a className="button" href="#practice">Practice this</a>
+        </p>
+        <details>
+          <summary>Transcript</summary>
+          <p>{video.transcript}</p>
+        </details>
+      </div>
+    ),
+  };
   const tabs = [
+    ...(watch ? [watch] : []),
     {
       key: "learn",
-      label: "Learn",
+      label: watch ? "Read" : "Learn",
       content: (
         <article className="lesson">
           <Segments items={lesson} />
