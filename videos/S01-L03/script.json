@@ -1,0 +1,128 @@
+[
+ {
+  "id": "move",
+  "who": "N",
+  "text": "Leo is moving to a new house. And he needs something to drive.",
+  "after": 0.4
+ },
+ {
+  "id": "race",
+  "who": "N",
+  "text": "Here is a racing car. It is very, very fast. But the sofa does not fit.",
+  "after": 0.6
+ },
+ {
+  "id": "bicy",
+  "who": "N",
+  "text": "Here is a bicycle. It is small and light. But, a sofa? No.",
+  "after": 0.6
+ },
+ {
+  "id": "van",
+  "who": "N",
+  "text": "And here is a van. It is not the fastest. But it is easy to drive, and it carries almost anything.",
+  "after": 0.4
+ },
+ {
+  "id": "take",
+  "who": "L",
+  "text": "I will take the van!",
+  "after": 0.6
+ },
+ {
+  "id": "lang",
+  "who": "N",
+  "text": "Programming languages are like that. No language is the best at everything. And Python is the van.",
+  "after": 0.6
+ },
+ {
+  "id": "read",
+  "who": "N",
+  "text": "First, Python is easy to read. Look at this.",
+  "after": 0.5
+ },
+ {
+  "id": "guess",
+  "who": "N",
+  "text": "For each name in the list, print hello. You can almost guess what it does!",
+  "after": 1.2
+ },
+ {
+  "id": "jobs",
+  "who": "N",
+  "text": "Second, it can do many jobs.",
+  "after": 0.2
+ },
+ {
+  "id": "j1",
+  "who": "N",
+  "text": "It can tidy up your files.",
+  "after": 0.2
+ },
+ {
+  "id": "j2",
+  "who": "N",
+  "text": "It can run the hidden part of a website.",
+  "after": 0.2
+ },
+ {
+  "id": "j3",
+  "who": "N",
+  "text": "It can find patterns in numbers.",
+  "after": 0.2
+ },
+ {
+  "id": "j4",
+  "who": "N",
+  "text": "And it can power artificial intelligence.",
+  "after": 0.7
+ },
+ {
+  "id": "butnot",
+  "who": "N",
+  "text": "But Python is not right for everything.",
+  "after": 0.3
+ },
+ {
+  "id": "js",
+  "who": "N",
+  "text": "To make a button move inside a web page, people use JavaScript.",
+  "after": 0.35
+ },
+ {
+  "id": "c",
+  "who": "N",
+  "text": "And for a tiny chip with a tiny battery, they often choose C.",
+  "after": 0.7
+ },
+ {
+  "id": "slow",
+  "who": "N",
+  "text": "Is Python slow? Sometimes. But most programs spend their time waiting, like a car at a red light.",
+  "after": 0.4
+ },
+ {
+  "id": "light",
+  "who": "N",
+  "text": "And a faster car does not help you at a red light.",
+  "after": 0.7
+ },
+ {
+  "id": "ask",
+  "who": "N",
+  "text": "So do not ask, which language is the best? Ask, what do I want to build?",
+  "after": 0.6
+ },
+ {
+  "id": "sofa",
+  "who": "B",
+  "text": "Sofa!",
+  "after": 0.6
+ },
+ {
+  "id": "end",
+  "who": "N",
+  "text": "And for your first language, the van is a wonderful choice.",
+  "after": 2.4
+ }
+]

@@ -1,0 +1,116 @@
+[
+ {
+  "id": "press",
+  "who": "N",
+  "text": "You write some Python, and you press run. What happens next?",
+  "after": 0.5
+ },
+ {
+  "id": "chip",
+  "who": "N",
+  "text": "Here is a surprise. The chip in your computer cannot read Python. It only understands tiny instructions, made of numbers.",
+  "after": 0.5
+ },
+ {
+  "id": "helper",
+  "who": "N",
+  "text": "So it needs a helper. The helper is called the interpreter.",
+  "after": 0.5
+ },
+ {
+  "id": "music",
+  "who": "N",
+  "text": "Imagine that Bolt is the interpreter, and your program is a sheet of music.",
+  "after": 0.5
+ },
+ {
+  "id": "first",
+  "who": "N",
+  "text": "First, Bolt looks over the whole page. Is everything written properly? If one mark is missing, he will not play a single note.",
+  "after": 0.3
+ },
+ {
+  "id": "cannot",
+  "who": "B",
+  "text": "Cannot read this!",
+  "after": 0.6
+ },
+ {
+  "id": "syntax",
+  "who": "N",
+  "text": "That is a syntax error. Look, the closing bracket is missing. So nothing runs at all.",
+  "after": 0.7
+ },
+ {
+  "id": "fine",
+  "who": "N",
+  "text": "If the page is fine, Bolt turns it into his own short notes. That is called bytecode. And then, he starts to play.",
+  "after": 2.0
+ },
+ {
+  "id": "middle",
+  "who": "N",
+  "text": "But sometimes, in the middle of the song, he reaches something impossible.",
+  "after": 0.5
+ },
+ {
+  "id": "run1",
+  "who": "N",
+  "text": "The first line works. But the second line says, divide ten by zero. Nobody can do that! So the program stops, right there.",
+  "after": 0.3
+ },
+ {
+  "id": "run2",
+  "who": "N",
+  "text": "That is a runtime error.",
+  "after": 0.7
+ },
+ {
+  "id": "sneaky",
+  "who": "N",
+  "text": "And the last kind is the sneakiest. The song plays to the end. But it is the wrong song!",
+  "after": 0.5
+ },
+ {
+  "id": "apple",
+  "who": "N",
+  "text": "You had six apples, and you ate one. But this program adds one, and says seven.",
+  "after": 0.3
+ },
+ {
+  "id": "logic",
+  "who": "N",
+  "text": "There is no error message. Only a wrong answer. That is a logic error.",
+  "after": 0.7
+ },
+ {
+  "id": "ask",
+  "who": "N",
+  "text": "So when something goes wrong, ask three questions.",
+  "after": 0.25
+ },
+ {
+  "id": "q1",
+  "who": "N",
+  "text": "Did it start?",
+  "after": 0.3
+ },
+ {
+  "id": "q2",
+  "who": "N",
+  "text": "Did it stop in the middle?",
+  "after": 0.3
+ },
+ {
+  "id": "q3",
+  "who": "N",
+  "text": "Or did it finish, with the wrong answer?",
+  "after": 0.5
+ },
+ {
+  "id": "end",
+  "who": "N",
+  "text": "And now, you know where to look.",
+  "after": 2.4
+ }
+]

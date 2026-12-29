@@ -1,0 +1,128 @@
+[
+ {
+  "id": "bike",
+  "who": "N",
+  "text": "Leo wants to ride a bicycle. So he watches videos about it, for three whole hours.",
+  "after": 0.3
+ },
+ {
+  "id": "know",
+  "who": "L",
+  "text": "I understand everything!",
+  "after": 0.3
+ },
+ {
+  "id": "then",
+  "who": "N",
+  "text": "Then he gets on the bicycle.",
+  "after": 1.3
+ },
+ {
+  "id": "ouch",
+  "who": "L",
+  "text": "Ouch!",
+  "after": 0.6
+ },
+ {
+  "id": "feel",
+  "who": "N",
+  "text": "Watching feels like learning. But you learn by doing. And programming is exactly the same.",
+  "after": 0.6
+ },
+ {
+  "id": "five",
+  "who": "N",
+  "text": "So every lesson here has five small steps.",
+  "after": 0.25
+ },
+ {
+  "id": "s1",
+  "who": "N",
+  "text": "Watch the idea.",
+  "after": 0.2
+ },
+ {
+  "id": "s2",
+  "who": "N",
+  "text": "Predict what the code will do.",
+  "after": 0.2
+ },
+ {
+  "id": "s3",
+  "who": "N",
+  "text": "Run it.",
+  "after": 0.25
+ },
+ {
+  "id": "s4",
+  "who": "N",
+  "text": "Practice on your own.",
+  "after": 0.2
+ },
+ {
+  "id": "s5",
+  "who": "N",
+  "text": "And check yourself.",
+  "after": 0.6
+ },
+ {
+  "id": "pred",
+  "who": "N",
+  "text": "The most important one is predict. Make a guess, before you press run.",
+  "after": 0.35
+ },
+ {
+  "id": "right",
+  "who": "N",
+  "text": "If you are right, great!",
+  "after": 0.3
+ },
+ {
+  "id": "wrong",
+  "who": "N",
+  "text": "And if you are wrong, even better. You have found the exact thing you need to learn.",
+  "after": 0.7
+ },
+ {
+  "id": "secret",
+  "who": "N",
+  "text": "There is one more secret. Little, and often.",
+  "after": 0.35
+ },
+ {
+  "id": "plant",
+  "who": "N",
+  "text": "A plant does not want a whole bucket of water, once a month.",
+  "after": 0.6
+ },
+ {
+  "id": "drop",
+  "who": "N",
+  "text": "It wants a little, every few days. And your brain is the same.",
+  "after": 0.6
+ },
+ {
+  "id": "plan",
+  "who": "N",
+  "text": "So plan for a bad week, not a perfect one. One hour, four days a week, will take you all the way.",
+  "after": 0.35
+ },
+ {
+  "id": "miss",
+  "who": "N",
+  "text": "And if you miss a day? That is fine. Come back tomorrow.",
+  "after": 0.6
+ },
+ {
+  "id": "look",
+  "who": "L",
+  "text": "Look! I am doing it!",
+  "after": 0.4
+ },
+ {
+  "id": "end",
+  "who": "N",
+  "text": "Small steps, again and again. That is how you learn to code.",
+  "after": 2.4
+ }
+]

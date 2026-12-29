@@ -699,7 +699,7 @@ async function main() {
     const name = `clip_${(f0 / FPS).toFixed(2)}-${(f1 / FPS).toFixed(2)}${SUFFIX}.mp4`;
     const silent = path.join(OUT, `.clip-${process.pid}.mp4`);
     process.on('exit', () => fs.rmSync(silent, { force: true }));
-    const { frames, secs } = await renderRange(f0, f1, workers, silent, { fmt: 'jpeg', crf: 20, preset: 'veryfast' });
+    const { frames, secs } = await renderRange(f0, f1, workers, silent, { fmt: 'jpeg', crf: 24, preset: 'veryfast' });
     const wav = path.join(OUT, 'music.wav');
     const dest = path.join(OUT, name);
     if (fs.existsSync(wav)) {

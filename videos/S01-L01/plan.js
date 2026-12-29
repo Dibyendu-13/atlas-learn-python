@@ -1,0 +1,6 @@
+(function () { const P = { title: 'How to learn Python', bpm: 96, make(L, at) {
+  const ev = { crash: L.then.end + 0.45, watch: at('feel', 'watching'), doing: at('feel', 'doing'), pred: L.pred.t, right: L.right.t, wrong: L.wrong.t, bucket: at('plant', 'bucket'), little: at('drop', 'little'), four: at('plan', 'four'), miss: at('miss', 'miss'), back: at('miss', 'come'), ride: L.look.t };
+  const s = ['s1', 's2', 's3', 's4', 's5'].map((k) => L[k].t);
+  return { ev, cuts: [['tv', 0], ['fall', L.then.t - 0.3], ['steps', L.five.t - 0.3], ['plant', L.secret.t - 0.3], ['week', L.plan.t - 0.3], ['ride', L.look.t - 0.4]],
+    sfx: [[ev.crash, 'crash'], [ev.crash + 0.15, 'boing'], [ev.crash + 0.5, 'bell'], [ev.watch, 'paper'], [ev.doing, 'paper'], ...s.map((t) => [t, 'pop']), [ev.pred, 'whoosh'], [at('pred', 'guess'), 'scribble'], [ev.right + 0.1, 'ding'], [ev.wrong + 0.1, 'sad', 0.6], [at('wrong', 'found'), 'win'], [ev.bucket, 'whoosh', 2], [ev.bucket + 0.8, 'sad', 0.7], [ev.little, 'pop'], [ev.little + 0.7, 'pop'], [ev.little + 1.4, 'pop'], [L.drop.t + 2.4, 'ding'], ...[0, 1, 2, 3].map((i) => [ev.four + i * 0.22, 'tick', 2]), [ev.back + 0.2, 'ding'], [ev.ride, 'bell'], [ev.ride + 0.25, 'bell'], [L.end.t + 1.2, 'win']] }; } };
+  if (typeof module === 'object') module.exports = P; else globalThis.PLAN = P; })();

@@ -1,0 +1,110 @@
+[
+ {
+  "id": "lamp",
+  "who": "N",
+  "text": "Leo's lamp does not turn on.",
+  "after": 0.4
+ },
+ {
+  "id": "house",
+  "who": "L",
+  "text": "I will rebuild the whole house!",
+  "after": 0.5
+ },
+ {
+  "id": "wait",
+  "who": "N",
+  "text": "Wait, Leo! Check the small things first. Is it plugged in?",
+  "after": 1.2
+ },
+ {
+  "id": "oh",
+  "who": "L",
+  "text": "Oh!",
+  "after": 0.6
+ },
+ {
+  "id": "every",
+  "who": "N",
+  "text": "Every programmer gets stuck. Beginners do, and experts do too. But experts have a plan. And here it is.",
+  "after": 0.5
+ },
+ {
+  "id": "p1",
+  "who": "N",
+  "text": "One. Read the message. It is trying to help you.",
+  "after": 0.3
+ },
+ {
+  "id": "p2",
+  "who": "N",
+  "text": "Two. Say what you expected, and what you got.",
+  "after": 0.3
+ },
+ {
+  "id": "p3",
+  "who": "N",
+  "text": "Three. Make the problem smaller.",
+  "after": 0.3
+ },
+ {
+  "id": "p4",
+  "who": "N",
+  "text": "Four. Change one thing at a time.",
+  "after": 0.3
+ },
+ {
+  "id": "p5",
+  "who": "N",
+  "text": "Five. Ask a clear question.",
+  "after": 0.7
+ },
+ {
+  "id": "try",
+  "who": "N",
+  "text": "Let's try it. We want the average of seventy, eighty, and ninety.",
+  "after": 0.35
+ },
+ {
+  "id": "expect",
+  "who": "N",
+  "text": "We expected eighty. But we got one hundred and twenty!",
+  "after": 0.6
+ },
+ {
+  "id": "small",
+  "who": "N",
+  "text": "There is no error message. So, make it smaller. Is the total right? Two hundred and forty. Yes!",
+  "after": 0.5
+ },
+ {
+  "id": "next",
+  "who": "N",
+  "text": "Then the problem is in the next line. We have three numbers, but we divided by two.",
+  "after": 0.5
+ },
+ {
+  "id": "fix",
+  "who": "N",
+  "text": "Change one thing. And there it is. Eighty!",
+  "after": 0.9
+ },
+ {
+  "id": "timer",
+  "who": "N",
+  "text": "And here is a last tip. Set a timer. Try for fifteen minutes, and then take a hint.",
+  "after": 0.5
+ },
+ {
+  "id": "end",
+  "who": "N",
+  "text": "Being stuck does not mean you are failing. It is where the learning happens.",
+  "after": 0.5
+ },
+ {
+  "id": "plug",
+  "who": "B",
+  "text": "Plug?",
+  "after": 2.2
+ }
+]

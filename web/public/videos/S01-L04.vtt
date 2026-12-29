@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:02.188
+You write some Python,
+
+00:00:02.188 --> 00:00:03.287
+and you press run.
+
+00:00:03.287 --> 00:00:04.411
+What happens next?
+
+00:00:04.661 --> 00:00:06.050
+Here is a surprise.
+
+00:00:06.050 --> 00:00:08.962
+The chip in your computer cannot read Python.
+
+00:00:08.962 --> 00:00:11.295
+It only understands tiny instructions,
+
+00:00:11.295 --> 00:00:12.500
+made of numbers.
+
+00:00:12.750 --> 00:00:14.021
+So it needs a helper.
+
+00:00:14.021 --> 00:00:16.081
+The helper is called the interpreter.
+
+00:00:16.331 --> 00:00:18.511
+Imagine that Bolt is the interpreter,
+
+00:00:18.511 --> 00:00:20.875
+and your program is a sheet of music.
+
+00:00:21.125 --> 00:00:23.557
+First, Bolt looks over the whole page.
+
+00:00:23.557 --> 00:00:25.469
+Is everything written properly?
+
+00:00:25.469 --> 00:00:26.907
+If one mark is missing,
+
+00:00:26.907 --> 00:00:28.933
+he will not play a single note.
+
+00:00:28.983 --> 00:00:30.283
+Cannot read this!
+
+00:00:30.633 --> 00:00:32.143
+That is a syntax error.
+
+00:00:32.143 --> 00:00:34.450
+Look, the closing bracket is missing.
+
+00:00:34.450 --> 00:00:35.987
+So nothing runs at all.
+
+00:00:36.437 --> 00:00:37.737
+If the page is fine,
+
+00:00:37.737 --> 00:00:40.199
+Bolt turns it into his own short notes.
+
+00:00:40.199 --> 00:00:41.775
+That is called bytecode.
+
+00:00:41.775 --> 00:00:43.712
+And then, he starts to play.
+
+00:00:45.462 --> 00:00:47.730
+But sometimes, in the middle of the song,
+
+00:00:47.730 --> 00:00:49.546
+he reaches something impossible.
+
+00:00:49.796 --> 00:00:51.276
+The first line works.
+
+00:00:51.276 --> 00:00:52.894
+But the second line says,
+
+00:00:52.894 --> 00:00:54.268
+divide ten by zero.
+
+00:00:54.268 --> 00:00:55.643
+Nobody can do that!
+
+00:00:55.643 --> 00:00:57.017
+So the program stops,
+
+00:00:57.017 --> 00:00:57.967
+right there.
+
+00:00:58.017 --> 00:00:59.513
+That is a runtime error.
+
+00:00:59.963 --> 00:01:02.043
+And the last kind is the sneakiest.
+
+00:01:02.043 --> 00:01:03.667
+The song plays to the end.
+
+00:01:03.667 --> 00:01:05.278
+But it is the wrong song!
+
+00:01:05.528 --> 00:01:06.656
+You had six apples,
+
+00:01:06.656 --> 00:01:07.738
+and you ate one.
+
+00:01:07.738 --> 00:01:09.225
+But this program adds one,
+
+00:01:09.225 --> 00:01:10.268
+and says seven.
+
+00:01:10.318 --> 00:01:12.039
+There is no error message.
+
+00:01:12.039 --> 00:01:13.420
+Only a wrong answer.
+
+00:01:13.420 --> 00:01:14.954
+That is a logic error.
+
+00:01:15.404 --> 00:01:16.968
+So when something goes wrong,
+
+00:01:16.968 --> 00:01:18.207
+ask three questions.
+
+00:01:18.207 --> 00:01:19.201
+Did it start?
+
+00:01:19.251 --> 00:01:20.586
+Did it stop in the middle?
+
+00:01:20.636 --> 00:01:21.519
+Or did it finish,
+
+00:01:21.519 --> 00:01:22.753
+with the wrong answer?
+
+00:01:23.003 --> 00:01:24.649
+And now, you know where to look.

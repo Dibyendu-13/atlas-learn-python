@@ -1,0 +1,6 @@
+(function () { const P = { title: 'Why Python?', bpm: 100, make(L, at) {
+  const ev = { race: L.race.t, no1: at('race', 'fit') - 0.6, bike: L.bicy.t, no2: at('bicy', 'sofa'), van: L.van.t, load: at('van', 'carries'), py: at('lang', 'python'), out: L.guess.end + 0.1, light: L.slow.t, ask: L.ask.t, sofa: L.sofa.t };
+  const J = ['j1', 'j2', 'j3', 'j4'].map((k) => L[k].t);
+  return { ev, cuts: [['street', 0], ['lang', L.lang.t - 0.3], ['read', L.read.t - 0.3], ['jobs', L.jobs.t - 0.3], ['other', L.butnot.t - 0.3], ['slow', L.slow.t - 0.3], ['ask', L.ask.t - 0.3]],
+    sfx: [[ev.race, 'whoosh', 2], [ev.no1, 'whoosh'], [ev.no1 + 0.45, 'boing'], [ev.bike, 'bell'], [ev.no2, 'whoosh'], [ev.no2 + 0.45, 'crash', 0.7], [ev.van + 0.4, 'horn', 0.5], [ev.load, 'whoosh'], [ev.load + 0.8, 'win'], [ev.py, 'win'], [L.read.t + 0.9, 'type'], [L.read.t + 1.5, 'type'], [L.read.t + 2.1, 'type'], [ev.out, 'ding'], [ev.out + 0.3, 'ding'], [ev.out + 0.6, 'ding'], ...J.map((t) => [t, 'pop']), [L.js.t, 'pop'], [L.c.t, 'pop'], [ev.light + 0.2, 'horn', 0.5], [L.light.end + 0.2, 'ding'], [ev.ask + 0.2, 'paper'], [at('ask', 'ask', 1), 'paper'], [ev.sofa, 'thud', 0.8], [L.end.t + 1.8, 'win']] }; } };
+  if (typeof module === 'object') module.exports = P; else globalThis.PLAN = P; })();
