@@ -77,7 +77,17 @@ def test_quiz_must_have_one_correct_option_and_varied_positions(tmp_path):
 
 
 def test_finished_section_passes(course):
-    assert bootcamp.check_section(bootcamp.find_section(course, "S01")) == []
+    section = bootcamp.find_section(course, "S01")
+    bootcamp.render_section(course, section)
+    assert bootcamp.check_section(section) == []
+
+
+def test_links_between_lessons_lead_to_site_pages():
+    source, site = ROOT / "modules" / "S02" / "S02-L02-x.md", ROOT / "site" / "S02"
+    link = '<a href="S02-L03-y.md">'
+    assert render.rebase_links(link, source, site) == '<a href="S02-L03.html">'
+    outside = '<a href="https://python.org/">'
+    assert render.rebase_links(outside, source, site) == outside
 
 
 def test_wrong_program_output_is_reported(course):

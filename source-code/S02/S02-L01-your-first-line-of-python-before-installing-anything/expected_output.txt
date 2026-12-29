@@ -1,0 +1,4 @@
+Platform 4
+7
+45 - 38
+Minutes to wait: 7

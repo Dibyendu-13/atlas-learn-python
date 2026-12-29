@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S02-L06 VS Code: your main editor for this course</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>VS Code: your main editor</h1><div class="screen"><p>Write, run and look inside, all in one window</p>
+</div></section><section class="slide"><h1>Three parts</h1><div class="screen"><img src="../../diagrams/S02/S02-L06-V1.svg" alt="Three boxes joined by arrows. The editor is where you type. The Python extension understands Python and starts it. The interpreter runs your code."></div></section><section class="slide"><h1>Install it, then add Python</h1><div class="screen"><ol>
+<li><strong>code.visualstudio.com/download</strong></li>
+<li>Open the <em>Extensions</em> view</li>
+<li>Search for <code>Python</code></li>
+<li>Publisher: <strong>Microsoft</strong></li>
+</ol>
+</div></section><section class="slide"><h1>Open the folder</h1><div class="screen"><p><strong>File &gt; Open Folder</strong></p>
+<p>Choose <code>python-course</code></p>
+<p>Not a single file: the <strong>whole folder</strong></p>
+</div></section><section class="slide"><h1>The setting that matters most</h1><div class="screen"><p><strong>Ctrl + Shift + P</strong> (Mac: <strong>Cmd + Shift + P</strong>)</p>
+<pre><code class="language-text">Python: Select Interpreter
+</code></pre>
+<p>Choose <strong>3.15</strong> or <strong>3.14</strong></p>
+</div></section><section class="slide"><h1>Write something</h1><div class="screen"><pre><code class="language-python"><span class="n">nights</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">rate</span> <span class="o">=</span> <span class="mi">85</span>
+<span class="n">cleaning_fee</span> <span class="o">=</span> <span class="mi">40</span>
+<span class="n">total</span> <span class="o">=</span> <span class="n">nights</span> <span class="o">*</span> <span class="n">rate</span> <span class="o">+</span> <span class="n">cleaning_fee</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total to pay:"</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
+</code></pre>
+</div></section><section class="slide"><h1>Save, then run</h1><div class="screen"><p><strong>Ctrl + S</strong>, then the triangle at the top right</p>
+<pre><code class="language-text">Total to pay: 295
+</code></pre>
+<p>A <strong>dot</strong> on the tab means &quot;not saved yet&quot;</p>
+</div></section><section class="slide"><h1>Which Python was that?</h1><div class="screen"><img src="../../diagrams/S02/S02-L06-V3.svg" alt="Two columns. Started by Python 3.15, the file prints True. Started by Python 3.12, the same file prints False. The file is the same, so the interpreter is different."></div></section><section class="slide"><h1>Look inside</h1><div class="screen"><iframe src="../../diagrams/S02/S02-L06-V2.html" title="Five lines run one at a time. nights becomes 3, rate becomes 85, cleaning_fee becomes 40, total becomes 295, and the total is printed."></iframe></div></section><section class="slide"><h1>Your turn</h1><div class="screen"><p>Open the <strong>folder</strong></p>
+<p>Select the <strong>interpreter</strong></p>
+<p><strong>Save</strong>, then <strong>run</strong></p>
+</div></section><div class="speech"><div class="words" hidden><p>You know how to run a program from the terminal. But so far, somebody else wrote the program. Where are you going to write yours?</p>
+<p>A word processor's the wrong tool. It quietly swaps your straight quotes for curly ones, and Python can't read those. What you want is an editor that's made for code. We'll use VS Code, because it's free and it runs on Windows, macOS and Linux.</p>
+<p>And there's one setting that causes more confusion than all the others put together. We'll get that right today too.</p>
+</div><div class="words" hidden><p>It helps to see that there are three separate things here. First, the editor. That's the window where you type. On its own, it doesn't know anything special about Python.</p>
+<p>Second, the Python extension. That's an add-on, and it's what teaches the editor to understand Python, and gives you a run button.</p>
+<p>And third, the interpreter. That's the Python you installed earlier in this section, and it's the one that does the work.</p>
+<p>If this were a car, the editor would be the dashboard, the extension would be the wiring, and the interpreter would be the engine. A beautiful dashboard won't get you anywhere without an engine. The difference is that here you can swap the engine in a couple of clicks. That's useful, and it's also how people end up driving with the wrong one.</p>
+</div><div class="words" hidden><p>Download VS Code from its official site, and install it like any other program. You don't need an account, so you can skip anything that asks you to sign in.</p>
+<p>Then find Extensions, in the bar at the side. Search for Python. You'll get a long list, so check who published it. You want the one from Microsoft. Anyone can publish an extension, and an extension can run code on your computer, so looking at the publisher is a good habit. Install it, and give it a moment.</p>
+</div><div class="words" hidden><p>Now open your work. And here's a small thing that prevents a big annoyance. Don't open a file. Open the folder. Choose the python course folder you made in the last lesson.</p>
+<p>Why the folder? Because VS Code has a terminal built in, and it starts in whichever folder you've opened. So you're already standing in the right room, and that &quot;no such file&quot; message mostly goes away.</p>
+<p>VS Code might ask if you trust this folder. It's yours, so yes. If a stranger sends you a project one day, slow down at that question.</p>
+</div><div class="words" hidden><p>Here it is. The setting that matters most. Your computer might have more than one Python, and VS Code has to pick one. It'll make a guess. We're going to make sure.</p>
+<p>Press Control, Shift and P together, or Command, Shift and P on a Mac. That opens the Command Palette. It's a search box for everything this program can do, so if you forget where a button is, you can always look here.</p>
+<p>Type &quot;select interpreter&quot;, and press Enter. You'll see a list of the Pythons it's found. Choose the version you installed. From now on, the bar at the bottom of the window shows which one you're using.</p>
+</div><div class="words" hidden><p>Make a new file, and call it guesthouse dot py. The dot py matters. It tells the editor what kind of file this is, and as soon as you've typed it, you'll see your code in color.</p>
+<p>This works out a guest's bill. Three nights, eighty-five a night, and a cleaning fee that's charged once. You've seen this kind of code before, and you'll learn to write it yourself in the next section. For now, type it exactly.</p>
+<p>Before we run it, what's the total? Three times eighty-five, and then forty more.</p>
+</div><div class="words" hidden><p>Save it. Then find the small triangle at the top right, and press it.</p>
+<p>A terminal opens underneath, and there's your answer. Two hundred and ninety-five. Now look at the line just above it. That's a command, with Python and the name of your file. You typed one like it in the last lesson! The button isn't magic. It types the command for you.</p>
+<p>And about saving. If you run your file from a terminal, Python reads what's on the disk, and not what's on your screen. So if you change something and nothing changes, look at the tab at the top. A dot there means it isn't saved yet.</p>
+</div><div class="words" hidden><p>Here's the mistake I want you to recognize. The same file, run twice. In the terminal it says true: version three point fourteen or newer. In the editor it says false.</p>
+<p>How can the same file give two answers? The file hasn't changed. So something else must be different, and the only other thing involved is the Python that's running it. The editor's using an old one.</p>
+<p>You already know the fix. Command Palette, select interpreter, choose the right one. When two places disagree about the same code, ask which interpreter each of them is using. That question will save you hours, and not only as a beginner.</p>
+</div><div class="words" hidden><p>One more tool, and it's a wonderful one. Suppose the bill comes out wrong. You could stare at the code. Or you could pause the program halfway, and look at what it's holding.</p>
+<p>That's a debugger. Click to the left of a line number, and you'll get a red dot. That's a breakpoint. It means &quot;stop here&quot;. Then press F5, and choose Python File.</p>
+<p>It stops, and it shows you every name and its value at that moment. Press F10, and it runs one line. This demo works in the same way, so step through it with me. Nights is three. The rate's eighty-five. The fee is forty. And the highlighted line hasn't run yet, so there's no total. Press next, and there it is.</p>
+<p>Now compare each value with what you expected. The first one that surprises you is very close to your bug.</p>
+</div><div class="words" hidden><p>So, four habits. Open the folder. Select the interpreter. Save. Run.</p>
+<p>In the practice, there's a bicycle rental shop with a bill that's wrong. There's no error message. It runs perfectly and gives the wrong answer, so reading the red text won't help you. Use a breakpoint, find the first value that surprises you, and fix that one line.</p>
+<p>Next, we'll take a quick look at the other popular choice.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S02-L06 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

@@ -573,6 +573,19 @@ def check_section(section: dict, root: Path = ROOT) -> list[str]:
         if list(answer.glob("test_*.py")):
             problems += run_tests(answer)
         problems += check_links(path)
+    return problems + check_site(section, root)
+
+
+def check_site(section: dict, root: Path = ROOT) -> list[str]:
+    """Follow every local link and image on the section's site pages."""
+    folder = root / "site" / section["id"]
+    pages = sorted(folder.glob("*.html"))
+    problems = [] if pages else ["site pages are missing; run render"]
+    for path in pages:
+        markup = re.sub(r"<script>.*?</script>", "", path.read_text(encoding="utf-8"), flags=re.S)
+        for link in re.findall(r'(?:href|src)="([^"#]+)', markup):
+            if not re.match(r"[a-z]+:", link) and not (folder / link).exists():
+                problems.append(f"site page {path.name} has a broken link: {link}")
     return problems
 
 
@@ -603,11 +616,11 @@ def render_section(course: Course, section: dict, root: Path = ROOT) -> int:
         script = files["script.md"].read_text(encoding="utf-8")
         specs = visuals.load_visuals(files["visuals.yaml"])
         slides.write_text(render.deck(lecture, script, specs), encoding="utf-8")
-        content = render.lecture_page(section, lecture, files | {"slides": slides}, ready)
+        content = render.lecture_page(section, lecture, files | {"slides": slides}, ready, site)
         (site / f"{lecture['id']}.html").write_text(content, encoding="utf-8")
         lessons.append((lecture, files["notes.md"].read_text(encoding="utf-8")))
     if quiz.exists():
-        content = render.assessment_page(section, load_yaml(quiz), extras, ready)
+        content = render.assessment_page(section, load_yaml(quiz), extras, ready, site)
         (site / f"{section['id']}-quiz.html").write_text(content, encoding="utf-8")
     if lessons:
         sheet = root / "cheat-sheets" / f"{section['id']}-{slugify(section['title'])}.md"

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S02-L04 Installing Python on Linux</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>Installing Python on Linux</h1><div class="screen"><p><strong>Windows?</strong> Go to S02-L02</p>
+<p><strong>Mac?</strong> Go to S02-L03</p>
+<p>You need only one of the three</p>
+</div></section><section class="slide"><h1>Check first</h1><div class="screen"><pre><code class="language-text">python3 --version
+</code></pre>
+<p><strong>3.14 or newer?</strong> You're done</p>
+<p><strong>Older?</strong> Add a second one</p>
+</div></section><section class="slide"><h1>Two ovens</h1><div class="screen"><img src="../../diagrams/S02/S02-L04-V1.svg" alt="Two columns. If the answer is 3.14 or newer, install nothing and use python3. If it is older or not found, add a second Python beside it and use python3.15. In both cases the system&#x27;s Python stays unchanged."></div></section><section class="slide"><h1>Two good ways</h1><div class="screen"><p><strong>A. Your distribution's package</strong></p>
+<pre><code class="language-text">sudo dnf install python3.15
+</code></pre>
+<p><strong>B. The uv tool</strong></p>
+<pre><code class="language-text">uv python install 3.15
+</code></pre>
+</div></section><section class="slide"><h1>Check again</h1><div class="screen"><img src="../../diagrams/S02/S02-L04-V2.svg" alt="A Linux terminal. python3 --version prints 3.12.3. After uv python install 3.15, python3.15 --version prints 3.15.3, and python3 --version still prints 3.12.3."></div></section><section class="slide"><h1>Let Python answer</h1><div class="screen"><pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Python 3 is working:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="o">.</span><span class="n">major</span> <span class="o">==</span> <span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Version is 3.14 or newer:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span> <span class="o">&gt;=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">14</span><span class="p">))</span>
+</code></pre>
+</div></section><section class="slide"><h1>Two traps</h1><div class="screen"><pre><code class="language-text">bash: python: command not found
+</code></pre>
+<p>Add the <strong>3</strong></p>
+<p>Never run <code>sudo apt remove python3</code></p>
+</div></section><section class="slide"><h1>Your turn</h1><div class="screen"><ul>
+<li>Which command is <strong>yours</strong>?</li>
+<li>Two answers of <code>True</code></li>
+<li>The system copy, unchanged</li>
+</ul>
+</div></section><div class="speech"><div class="words" hidden><p>This lesson's for Linux. If you're on Windows or a Mac, you want one of the two before this.</p>
+<p>I've got good news, and a warning. The good news is that you probably have Python already, so this might take you thirty seconds. The warning is that your system is using that Python too. People have broken their whole desktop by trying to upgrade it. We won't be doing that.</p>
+</div><div class="words" hidden><p>Open a terminal. It's in your applications menu. Then type: python three, dash dash version.</p>
+<p>If the answer's three point fourteen or higher, you've finished installing. You really have! Ubuntu twenty-six oh four, for example, already comes with that. You can skip to the check at the end.</p>
+<p>If it's older, you need a newer one. But notice what I said. You need another one. You don't need to replace this one.</p>
+</div><div class="words" hidden><p>Imagine a bakery that supplies half the town, and you'd like to try out a new recipe. You wouldn't take apart the oven that's baking tomorrow's bread. You'd put a second oven next to it.</p>
+<p>On Linux, parts of your desktop and your software updater can be written in Python, and they expect the version that came with the system. That's the first oven. So the new Python gets its own place and its own name: python three point fifteen. The two never meet.</p>
+</div><div class="words" hidden><p>How do you add it? Try your distribution first. On Fedora, it's one command with dnf. Newer Ubuntu releases offer a package as well, with apt. If it's there, use it, because the system will keep it updated for you.</p>
+<p>If it isn't, there's a tool called uv. It puts Python inside your own home folder, so you don't need administrator rights, and it can't disturb the system. You install uv with a script from its official site. The exact commands are in the lesson.</p>
+<p>One habit to start now. That script is something you're downloading and running, so look at it first. You won't understand all of it. But checking where it came from, and pausing before you run it, is worth practicing.</p>
+</div><div class="words" hidden><p>Now open a new terminal, so that it notices the change, and ask both of them. Python three point fifteen says three point fifteen. And plain python three? It gives the same old answer as before.</p>
+<p>Does that mean it failed? No, that's exactly what we wanted. The system's copy hasn't changed, and yours is sitting next to it.</p>
+</div><div class="words" hidden><p>Start your Python by typing its name and pressing Enter. You'll see the three arrows from the browser lesson. Then type these lines. Don't worry about how they work. They ask Python two questions about itself.</p>
+<p>We're hoping for true, and true. Got them? Then you're ready. Type quit, with round brackets, to get back to your terminal.</p>
+</div><div class="words" hidden><p>Two things to watch for. If you type python without a number, you may be told it's not found. That's normal on many systems. Add the three.</p>
+<p>And here's the one that really hurts. If any guide tells you to remove python three, close it. Your package manager will show you a list of everything that'll go with it, and that list can include your desktop. Whenever a command offers to delete a long list of things, say no, and read it again.</p>
+</div><div class="words" hidden><p>In the practice you'll fill in a setup card with your own command, and then help three people who are stuck. Write that command down, because every later lesson says python three, and you'll know what to type.</p>
+<p>Next, we'll take this terminal and learn to move around in it.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S02-L04 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

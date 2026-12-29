@@ -1,0 +1,18 @@
+- id: V1
+  kind: flow
+  title: "What the console does, again and again"
+  alt: "Four boxes joined by arrows: Python waits at the prompt, reads your line, runs it and shows the result. A return arrow leads back to waiting."
+  loop: "back to waiting"
+  nodes:
+    - {label: "Wait", sub: "the prompt >>> appears", color: yellow}
+    - {label: "Read", sub: "takes the line you typed"}
+    - {label: "Run", sub: "does what it says"}
+    - {label: "Show", sub: "the result or an error", color: green}
+- id: V2
+  kind: trace
+  title: "Step through the station board"
+  alt: "Three print lines run from top to bottom. The output gains one line at a time: Platform 4, then Minutes to wait: 7, then Please stand clear."
+  code: |
+    print("Platform 4")
+    print("Minutes to wait:", 45 - 38)
+    print("Please stand clear")

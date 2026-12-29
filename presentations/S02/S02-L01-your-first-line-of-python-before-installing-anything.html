@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S02-L01 Your first line of Python, before installing anything</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>Your first line of Python</h1><div class="screen"><p>Before installing anything</p>
+</div></section><section class="slide"><h1>Open a Python console</h1><div class="screen"><p><strong>pyodide.org/en/stable/console.html</strong></p>
+<pre><code class="language-text">&gt;&gt;&gt;
+</code></pre>
+<p>Three arrows: &quot;I'm waiting&quot;</p>
+</div></section><section class="slide"><h1>Say something</h1><div class="screen"><pre><code class="language-pycon"><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s2">"Platform 4"</span><span class="p">)</span>
+<span class="go">Platform 4</span>
+</code></pre>
+</div></section><section class="slide"><h1>The loop</h1><div class="screen"><img src="../../diagrams/S02/S02-L01-V1.svg" alt="Four boxes joined by arrows: Python waits at the prompt, reads your line, runs it and shows the result. A return arrow leads back to waiting."></div></section><section class="slide"><h1>Quotes change everything</h1><div class="screen"><pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="mi">45</span> <span class="o">-</span> <span class="mi">38</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"45 - 38"</span><span class="p">)</span>
+</code></pre>
+<p>What will each one show?</p>
+</div></section><section class="slide"><h1>Label your answers</h1><div class="screen"><pre><code class="language-pycon"><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s2">"Minutes to wait:"</span><span class="p">,</span> <span class="mi">45</span> <span class="o">-</span> <span class="mi">38</span><span class="p">)</span>
+<span class="go">Minutes to wait: 7</span>
+</code></pre>
+</div></section><section class="slide"><h1>Watch the board fill up</h1><div class="screen"><iframe src="../../diagrams/S02/S02-L01-V2.html" title="Three print lines run from top to bottom. The output gains one line at a time: Platform 4, then Minutes to wait: 7, then Please stand clear."></iframe></div></section><section class="slide"><h1>Now break it</h1><div class="screen"><pre><code class="language-python"><span class="n">Print</span><span class="p">(</span><span class="s2">"Platform 4"</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-text">NameError: name 'Print' is not defined.
+Did you mean: 'print'?
+</code></pre>
+</div></section><section class="slide"><h1>Your turn</h1><div class="screen"><ul>
+<li>Build a three-line departure board</li>
+<li>Predict each line <strong>before</strong> you press Enter</li>
+<li>Refreshing the page erases everything</li>
+</ul>
+</div></section><div class="speech"><div class="words" hidden><p>In about a minute, you'll have run some Python. You don't need to install a thing. You only need a web browser.</p>
+<p>Why start here? Because installing software can go wrong, and if it goes wrong first, you don't know what you're aiming for. So let's see Python working. Then we'll put it on your computer.</p>
+</div><div class="words" hidden><p>Open the Pyodide console. The address is on the screen, and there's a link in the lesson. Pyodide is Python, built to run inside a browser. Give it a moment the first time, because it's downloading Python for you.</p>
+<p>When it's ready, you'll see some welcome text, and then three arrows. That's called the prompt. It means Python has finished whatever it was doing, and it's your turn.</p>
+</div><div class="words" hidden><p>Imagine you're in charge of the display board at a railway station. Click next to the arrows and type this line. All lowercase, round brackets, straight double quotes. Then press Enter.</p>
+<p>And there it is. Platform four. You've given a computer an exact instruction, and it followed it.</p>
+<p>Print doesn't mean paper, by the way. It means &quot;show this on the screen&quot;. The brackets hold the thing you want shown. And the quotes? They mark where your text begins and where it ends. That's why they don't appear on the board. They're the frame, not the picture.</p>
+</div><div class="words" hidden><p>That was one turn of a loop. Python reads your line, runs it, shows the result, and waits for the next one.</p>
+<p>It's a bit like a ticket desk with a single clerk. You ask, you get an answer, and the clerk looks up again. But a clerk would help if you mumbled. Python won't guess.</p>
+</div><div class="words" hidden><p>Now, a prediction. It's thirty-eight minutes past, and the train leaves at forty-five past. Here are two lines, and the only difference between them is a pair of quotes. What will each one show? Decide before you run them.</p>
+<p>The first shows seven. Python saw two numbers and did the subtraction. The second shows the sum itself, exactly as it was typed. Because of the quotes, Python treats it as text, and it doesn't look inside text. It copies it.</p>
+<p>So here's the question to ask every time. Do I want this worked out, or do I want it copied? If you want it copied, it needs quotes.</p>
+</div><div class="words" hidden><p>A seven on its own isn't much use to a passenger. Seven what? So give print two things, with a comma between them. First a label, in quotes. Then the calculation, without quotes.</p>
+<p>Print puts them on one line and adds the space for you. That's a line of code that would make sense on a real board.</p>
+</div><div class="words" hidden><p>And here are three of those lines in a row. Step through them. The highlighted line is about to run, and each time you press Next, one more line lands in the output. They go from top to bottom, one at a time, always in order.</p>
+</div><div class="words" hidden><p>Let's make a mistake on purpose, so the first red message you meet isn't a shock. Type print with a capital P.</p>
+<p>Python isn't happy. But look at the last line. It says the name Print, with a capital, isn't defined. In other words, &quot;I don't know that word.&quot; And then it suggests the right one!</p>
+<p>Capital letters matter in Python. And notice what happened next: you got a fresh prompt. Nothing's broken. You can't hurt your computer with a typing mistake here, so make plenty of them.</p>
+</div><div class="words" hidden><p>In the practice you'll build a small departure board, and Python will work out the waiting time. Predict every line before you press Enter.</p>
+<p>One warning. This console's a scratchpad. Refresh the page, and your work is gone. To keep your programs, you need Python on your own machine. The next three lessons cover Windows, macOS and Linux, and you only need the one that matches your computer.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S02-L01 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

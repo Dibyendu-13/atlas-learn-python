@@ -1,0 +1,31 @@
+- id: V1
+  kind: compare
+  title: "First ask: python3 --version"
+  alt: "Two columns. If the answer is 3.14 or newer, install nothing and use python3. If it is older or not found, add a second Python beside it and use python3.15. In both cases the system's Python stays unchanged."
+  columns:
+    - title: "3.14 or newer"
+      color: green
+      items:
+        - "Install nothing"
+        - "Your command is python3"
+        - "The system's Python stays as it was"
+    - title: "Older, or not found"
+      color: blue
+      items:
+        - "Add a second Python beside it"
+        - "Your command is python3.15"
+        - "The system's Python stays as it was"
+- id: V2
+  kind: terminal
+  title: "A second Python beside the first"
+  alt: "A Linux terminal. python3 --version prints 3.12.3. After uv python install 3.15, python3.15 --version prints 3.15.3, and python3 --version still prints 3.12.3."
+  lines:
+    - "$ python3 --version"
+    - "Python 3.12.3"
+    - "$ uv python install 3.15"
+    - "# downloads Python 3.15 into your home folder"
+    - "$ python3.15 --version"
+    - "Python 3.15.3"
+    - "$ python3 --version"
+    - "Python 3.12.3"
+    - "# the system's copy has not changed"

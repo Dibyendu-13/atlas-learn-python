@@ -1,0 +1,34 @@
+- id: V1
+  kind: flow
+  title: "Three parts that work together"
+  alt: "Three boxes joined by arrows. The editor is where you type. The Python extension understands Python and starts it. The interpreter runs your code."
+  nodes:
+    - {label: "Editor", sub: "VS Code: where you type and save"}
+    - {label: "Python extension", sub: "adds the run button and the debugger"}
+    - {label: "Interpreter", sub: "the Python you chose; it runs the file", color: yellow}
+- id: V2
+  kind: trace
+  title: "Step through the guesthouse bill"
+  alt: "Five lines run one at a time. nights becomes 3, rate becomes 85, cleaning_fee becomes 40, total becomes 295, and the total is printed."
+  code: |
+    nights = 3
+    rate = 85
+    cleaning_fee = 40
+    total = nights * rate + cleaning_fee
+    print("Total to pay:", total)
+- id: V3
+  kind: compare
+  title: "The same check.py, two answers"
+  alt: "Two columns. Started by Python 3.15, the file prints True. Started by Python 3.12, the same file prints False. The file is the same, so the interpreter is different."
+  columns:
+    - title: "In your terminal"
+      color: green
+      items:
+        - "Runs with Python 3.15"
+        - "Version is 3.14 or newer: True"
+    - title: "In the editor"
+      color: red
+      items:
+        - "Runs with Python 3.12"
+        - "Version is 3.14 or newer: False"
+        - "Fix: Python: Select Interpreter"

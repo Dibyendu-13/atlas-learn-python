@@ -1,0 +1,21 @@
+- id: V1
+  kind: flow
+  title: "Two layers: a manager and Python itself"
+  alt: "Three boxes joined by arrows. You type py. The Python install manager finds or downloads the right version. A runtime such as Python 3.15 runs your code."
+  nodes:
+    - {label: "You", sub: "type a command that starts with py"}
+    - {label: "Install manager", sub: "finds, downloads and lists versions of Python", color: yellow}
+    - {label: "Runtime: 3.15", sub: "the interpreter that runs your code", color: green}
+- id: V2
+  kind: terminal
+  title: "Install, then check"
+  alt: "A Windows terminal. The commands py install 3.15, py list, py --version and py are typed in turn. The version line reads Python 3.15.3, and the last command starts the Python prompt."
+  lines:
+    - "$ py install 3.15"
+    - "# downloads Python 3.15 and sets it up"
+    - "$ py list"
+    - "# shows a table of installed versions"
+    - "$ py --version"
+    - "Python 3.15.3"
+    - "$ py"
+    - ">>> quit()"

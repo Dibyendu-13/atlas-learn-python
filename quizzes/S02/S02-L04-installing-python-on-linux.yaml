@@ -1,0 +1,29 @@
+lecture: S02-L04
+questions:
+  - prompt: "`python3 --version` prints `Python 3.14.4`. What do you need to install for this course?"
+    options:
+      - text: "Python 3.15, to replace the older version"
+        why: "Never replace the system's Python, and 3.14 already meets the requirement."
+      - text: "Python 3.15, beside the one you have"
+        why: "It would do no harm, but there is no need. The course supports 3.14 and newer."
+      - text: "Nothing, because this version is new enough"
+        correct: true
+        why: "Checking first saved you an installation."
+  - prompt: "Why should you not remove an old system Python?"
+    options:
+      - text: "Parts of the operating system may be running on it"
+        correct: true
+        why: "Desktop tools and updaters can depend on it, so removing it may remove them too."
+      - text: "A newer Python needs the older one in order to start"
+        why: "Each installation is complete and independent."
+      - text: "Your programs are stored inside its folder"
+        why: "Your files live wherever you save them. The danger is to the system's own tools."
+  - prompt: "You added Python 3.15 with uv. `python3 --version` still shows 3.12. What does that mean?"
+    options:
+      - text: "The installation failed and should be repeated"
+        why: "Check with `python3.15 --version`. The system's command was never supposed to change."
+      - text: "The system's copy is unchanged, as intended"
+        correct: true
+        why: "Your new Python has its own name, `python3.15`."
+      - text: "The computer must be restarted to finish the change"
+        why: "No restart is needed. A new terminal window is enough for new commands to appear."

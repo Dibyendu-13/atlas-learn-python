@@ -1,0 +1,2 @@
+Total to pay: 295
+Version is 3.14 or newer: True

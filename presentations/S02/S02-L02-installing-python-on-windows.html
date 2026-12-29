@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S02-L02 Installing Python on Windows</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>Installing Python on Windows</h1><div class="screen"><p><strong>Mac?</strong> Go to S02-L03</p>
+<p><strong>Linux?</strong> Go to S02-L04</p>
+<p>You need only one of the three</p>
+</div></section><section class="slide"><h1>Two layers</h1><div class="screen"><img src="../../diagrams/S02/S02-L02-V1.svg" alt="Three boxes joined by arrows. You type py. The Python install manager finds or downloads the right version. A runtime such as Python 3.15 runs your code."></div></section><section class="slide"><h1>Step one: the manager</h1><div class="screen"><p><strong>python.org/downloads</strong></p>
+<p>Choose <em>Download Python install manager</em></p>
+<p>Open the file, then <em>Install</em></p>
+</div></section><section class="slide"><h1>Open a terminal</h1><div class="screen"><p>Press the Windows key, type <strong>PowerShell</strong>, press Enter</p>
+<pre><code class="language-text">PS C:\Users\Lina&gt;
+</code></pre>
+</div></section><section class="slide"><h1>Step two: install Python</h1><div class="screen"><img src="../../diagrams/S02/S02-L02-V2.svg" alt="A Windows terminal. The commands py install 3.15, py list, py --version and py are typed in turn. The version line reads Python 3.15.3, and the last command starts the Python prompt."></div></section><section class="slide"><h1>Step three: talk to Python</h1><div class="screen"><pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Python 3 is working:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="o">.</span><span class="n">major</span> <span class="o">==</span> <span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Version is 3.14 or newer:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span> <span class="o">&gt;=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">14</span><span class="p">))</span>
+</code></pre>
+</div></section><section class="slide"><h1>Count the arrows</h1><div class="screen"><table>
+<thead>
+<tr>
+<th>Prompt</th>
+<th>Who is listening</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PS C:\Users\Lina&gt;</code></td>
+<td>Windows</td>
+</tr>
+<tr>
+<td><code>&gt;&gt;&gt;</code></td>
+<td>Python</td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="slide"><h1>When it goes wrong</h1><div class="screen"><pre><code class="language-text">can't open file 'C:\\Users\\Lina\\install':
+[Errno 2] No such file or directory
+</code></pre>
+<p>An <strong>old launcher</strong> is answering first</p>
+</div></section><section class="slide"><h1>Your turn</h1><div class="screen"><ul>
+<li><code>py list</code></li>
+<li><code>py --version</code></li>
+<li>two answers of <code>True</code></li>
+</ul>
+</div></section><div class="speech"><div class="words" hidden><p>This one's for Windows. If you're on a Mac, skip to the next lesson, and on Linux, skip two. You'll only need one of them.</p>
+<p>Maybe you've tried this before. You typed &quot;python&quot; into a terminal, and the Microsoft Store opened. Or you followed an old tutorial and ended up with two Pythons that disagree with each other. There are several ways to install Python on Windows, and a lot of advice online describes old ones. We'll use the current official method, and we'll prove that it worked.</p>
+</div><div class="words" hidden><p>It helps to know there are two layers. You install a small helper called the Python install manager. Then the helper installs Python itself, in whichever version you ask for.</p>
+<p>Think of a librarian. You don't walk into the storeroom and dig through the shelves. You ask the person at the desk, and they fetch the right edition. Our librarian answers to a very short name. It's &quot;py&quot;. P, Y.</p>
+<p>Why bother with a helper? Because one day you'll have a project that needs an older Python, and another that needs the newest. You'll ask the librarian for each, and they won't get in each other's way.</p>
+</div><div class="words" hidden><p>Open your browser and go to python dot org, slash downloads. Always check that address, by the way, because plenty of other sites offer something called a Python download.</p>
+<p>Choose the Python install manager, open the file when it arrives, and select Install. If you prefer the Microsoft Store, you'll find the same thing there, from the Python Software Foundation. Same program, different door.</p>
+</div><div class="words" hidden><p>Now we need a terminal. That's a window where you type commands instead of clicking. Press the Windows key, type PowerShell, and press Enter.</p>
+<p>If you already had one open, close it and open a fresh one. A terminal that was open before the install may not know about the new command yet.</p>
+<p>You'll see a line ending in one arrow. That's Windows, waiting for you.</p>
+</div><div class="words" hidden><p>Type: py install three point one five. Press Enter, and give it a minute. It's downloading Python and setting it up. It might ask about adding a folder to something called PATH. That's the list of places Windows looks for commands. For this course it's optional, because we'll be using py.</p>
+<p>When it's done, we check. Never assume an installation worked. Ask it! &quot;py list&quot; shows every version you've got. And &quot;py dash dash version&quot; tells you which one starts by default. You want three point one five, and then another number. That last number is the bug-fix release, and it doesn't matter if yours is higher than mine.</p>
+</div><div class="words" hidden><p>One more check, and it's the best one, because Python itself answers. Type &quot;py&quot; and press Enter. There are the three arrows you know from the browser. Only this time, it's running on your own computer.</p>
+<p>Type these lines in. You don't have to understand them yet. We're asking Python to look at its own version and answer two questions. Before you press Enter on the last one, what are you hoping to see?</p>
+<p>True, and True. If that's what you've got, you're finished. Type quit, with a pair of round brackets after it, to go back to Windows.</p>
+</div><div class="words" hidden><p>Here's the habit that'll save you the most confusion. Before you type, count the arrows. One arrow means Windows is listening, so it wants Windows commands, like py list. Three arrows mean Python's listening, so it wants Python, like print.</p>
+<p>Mix them up and you'll get an error that sounds alarming, and it only means you were talking to the wrong one.</p>
+</div><div class="words" hidden><p>Now a real problem you might meet. You type &quot;py install&quot;, and you're told it can't open a file called install. Strange! You never mentioned a file.</p>
+<p>What's happened is that an older program, also called py, is still on this computer. It's never heard of installing. It thinks &quot;install&quot; is the name of a program you want to run. So go to Installed apps in Windows settings, remove the one called Python launcher, open a new terminal, and try again.</p>
+<p>Can you see what we did there? We didn't reinstall everything and hope. We read the message, and asked why it said that.</p>
+</div><div class="words" hidden><p>In the practice, you'll fill in a small setup card and play detective with a few terminals that went wrong. After that, skip ahead to lesson five, where the terminal starts to feel like home.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S02-L02 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

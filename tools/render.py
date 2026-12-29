@@ -1,5 +1,6 @@
 """Render slide decks, cheat sheets and the offline learning site from the written sources."""
 
+import os
 import re
 from html import escape
 from pathlib import Path
@@ -34,6 +35,25 @@ def to_html(markdown: str) -> str:
         r'<figcaption><a href="\1" target="_blank">\2 (full screen)</a></figcaption></figure>',
         html,
     )
+
+
+def rebase_links(html: str, source: Path, page_folder: Path) -> str:
+    """Make links written for a source file work from a site page.
+
+    Links to lessons lead to their site pages; other local links are made relative to the page.
+    """
+
+    def replace(match: re.Match) -> str:
+        attribute, link, anchor = match[1], match[2], match[3] or ""
+        if re.match(r"[a-z]+:", link):
+            return match[0]
+        target = Path(os.path.normpath(source.parent / link))
+        if target.parent.parent.name == "modules":
+            target = page_folder.parent / target.parent.name / f"{target.name[:7]}.html"
+        relative = Path(os.path.relpath(target, page_folder)).as_posix()
+        return f'{attribute}="{relative}{anchor}"'
+
+    return re.sub(r'(href|src)="([^"#]+)(#[^"]*)?"', replace, html)
 
 
 def section_of(markdown: str, heading: str) -> str:
@@ -272,14 +292,20 @@ def shell(title: str, section: dict, here: str, ready: set[str], content: str) -
     return page(title, body, SITE_CSS, SITE_JS)
 
 
-def lecture_page(section: dict, lecture: dict, files: dict[str, Path], ready: set[str]) -> str:
+def lecture_page(
+    section: dict, lecture: dict, files: dict[str, Path], ready: set[str], site: Path
+) -> str:
     read = {name: path.read_text(encoding="utf-8") for name, path in files.items()}
+
+    def body(name: str) -> str:
+        return rebase_links(to_html(without_title(read[name])), files[name], site)
+
     deck_link = f"../../presentations/{section['id']}/{files['slides'].name}"
     parts = [
         f"<h1>{escape(lecture['title'])}</h1>",
         f'<p class="meta">{lecture["id"]} · about {lecture["minutes"]} minutes of slides · '
         f'<a href="{deck_link}">Open the slides and narration</a></p>',
-        to_html(without_title(read["notes.md"])),
+        body("notes.md"),
     ]
     if "main.py" in files:
         parts.append("<h2>Demonstration code</h2>")
@@ -288,10 +314,10 @@ def lecture_page(section: dict, lecture: dict, files: dict[str, Path], ready: se
                 files["main.py"].parent, ["main.py", "sample_input.txt", "expected_output.txt"]
             )
         )
-    parts.append("<h2>Practice</h2>" + to_html(without_title(read["exercise.md"])))
+    parts.append("<h2>Practice</h2>" + body("exercise.md"))
     if "starter.py" in files:
         parts.append(code_files(files["starter.py"].parent, ["starter.py"]))
-    solution = to_html(without_title(read["solution.md"]))
+    solution = body("solution.md")
     if "solution.py" in files:
         solution += code_files(files["solution.py"].parent, ["solution.py"])
     parts.append(f"<details><summary>Show the solutions</summary>{solution}</details>")
@@ -309,12 +335,25 @@ def lecture_page(section: dict, lecture: dict, files: dict[str, Path], ready: se
     )
 
 
-def assessment_page(section: dict, quiz: dict, extras: list[Path], ready: set[str]) -> str:
+def assessment_page(
+    section: dict, quiz: dict, extras: list[Path], ready: set[str], site: Path
+) -> str:
     quiz_id = f"{section['id']}-quiz"
     parts = [f"<h1>{escape(section['title'])}: assessment</h1>"]
     parts.append('<p class="meta">Pass mark: 70%. Take it without looking at the lessons.</p>')
     parts.append(quiz_html(quiz, quiz_id))
-    parts += [to_html(re.sub(r"\A# ", "## ", p.read_text(encoding="utf-8"))) for p in extras]
+    for path in extras:
+        task = re.sub(r"\A# ", "## ", path.read_text(encoding="utf-8"))
+        parts.append(rebase_links(to_html(task), path, site))
+        starters = sorted(x.name for x in path.parent.glob("*.py"))
+        parts.append(code_files(path.parent, starters))
+        answer = Path(*("solutions" if x == "exercises" else x for x in path.parts))
+        text = without_title(answer.read_text(encoding="utf-8"))
+        solution = rebase_links(to_html(text), answer, site)
+        solution += code_files(answer.parent, ["solution.py"])
+        parts.append(
+            f"<details><summary>Show the solution and rubric</summary>{solution}</details>"
+        )
     return shell(f"{section['id']} assessment", section, quiz_id, ready, "".join(parts))
 
 

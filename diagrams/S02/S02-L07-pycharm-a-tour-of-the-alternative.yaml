@@ -1,0 +1,28 @@
+- id: V1
+  kind: compare
+  title: "Two good places to write Python"
+  alt: "Two columns. VS Code is a light general editor, extended for Python, and shown in this course. PyCharm is a full Python IDE with the tools built in, needs a stronger computer and is organized in projects."
+  columns:
+    - title: "VS Code"
+      color: blue
+      items:
+        - "A general editor that you extend"
+        - "Lighter to run"
+        - "Good for many kinds of file"
+        - "Used on screen in this course"
+    - title: "PyCharm"
+      color: green
+      items:
+        - "An IDE built for Python"
+        - "Asks for 8 GB of memory"
+        - "Python tools already inside"
+        - "Works in projects"
+- id: V2
+  kind: trace
+  title: "One missing letter in the greenhouse"
+  alt: "Four lines of code. trays becomes 6 and per_tray becomes 8. Line 3 uses the name tray, which does not exist, so the program stops with a NameError and prints nothing."
+  code: |
+    trays = 6
+    per_tray = 8
+    seedlings = tray * per_tray
+    print("Seedlings to water:", seedlings)

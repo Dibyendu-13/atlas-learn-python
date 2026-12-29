@@ -1,0 +1,38 @@
+lecture: S02-L06
+questions:
+  - prompt: "The same file prints `True` in your terminal and `False` in VS Code. The file checks the Python version. What do you do?"
+    options:
+      - text: "Reinstall the Python extension"
+        why: "The extension ran the file, so it works. It used a different Python from your terminal."
+      - text: "Edit the file until both places print `True`"
+        why: "That hides the evidence. The file is reporting correctly that the wrong Python is running it."
+      - text: "Choose another interpreter in VS Code"
+        correct: true
+        why: "The file is the same, so the interpreter is what differs. Use **Python: Select Interpreter**."
+  - prompt: "You change `rate = 85` to `rate = 90` and run the file from the terminal. The total does not change. What is the most likely reason?"
+    options:
+      - text: "The change has not been saved"
+        correct: true
+        why: "Python reads the file on the disk. Look for the dot on the file's tab."
+      - text: "Python remembers the previous total"
+        why: "Every run starts from nothing. No values survive from the last run."
+      - text: "The interpreter needs restarting"
+        why: "Each time you run a file, a new interpreter starts and stops again."
+  - prompt: "The debugger is paused, and this line is highlighted. What is true?\n\n```python\ntotal = nights * rate + cleaning_fee\n```"
+    options:
+      - text: "The line has run, and `total` has its new value"
+        why: "The highlight marks what comes next, not what has finished."
+      - text: "The line is about to run, so `total` has no value from it yet"
+        correct: true
+        why: "Press `F10` to run it, and watch `total` appear."
+      - text: "The line contains an error that you must fix first"
+        why: "A breakpoint is a stop that you asked for. It does not mean that anything is wrong."
+  - prompt: "Why open a folder in VS Code instead of one file?"
+    options:
+      - text: "Python can only run files that belong to a folder project"
+        why: "Python runs any file you point it to. The folder is for your convenience."
+      - text: "The built-in terminal then starts where your files are"
+        correct: true
+        why: "That prevents most \"No such file or directory\" messages."
+      - text: "Files opened on their own cannot be saved"
+        why: "They can. The trouble starts when a program needs its neighbors."

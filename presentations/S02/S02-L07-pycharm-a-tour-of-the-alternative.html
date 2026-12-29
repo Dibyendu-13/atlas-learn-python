@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S02-L07 PyCharm: a tour of the alternative</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>PyCharm: a tour of the alternative</h1><div class="screen"><p>Same Python, different window</p>
+</div></section><section class="slide"><h1>Two kinds of kitchen</h1><div class="screen"><img src="../../diagrams/S02/S02-L07-V1.svg" alt="Two columns. VS Code is a light general editor, extended for Python, and shown in this course. PyCharm is a full Python IDE with the tools built in, needs a stronger computer and is organized in projects."></div></section><section class="slide"><h1>Start with a project</h1><div class="screen"><ol>
+<li><em>New Project</em></li>
+<li><em>Pure Python</em></li>
+<li>A new folder: <code>greenhouse</code></li>
+<li><em>Create</em></li>
+</ol>
+</div></section><section class="slide"><h1>Add a file and run it</h1><div class="screen"><pre><code class="language-python"><span class="n">trays</span> <span class="o">=</span> <span class="mi">6</span>
+<span class="n">per_tray</span> <span class="o">=</span> <span class="mi">8</span>
+<span class="n">seedlings</span> <span class="o">=</span> <span class="n">trays</span> <span class="o">*</span> <span class="n">per_tray</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Seedlings to water:"</span><span class="p">,</span> <span class="n">seedlings</span><span class="p">)</span>
+</code></pre>
+</div></section><section class="slide"><h1>Break it</h1><div class="screen"><iframe src="../../diagrams/S02/S02-L07-V2.html" title="Four lines of code. trays becomes 6 and per_tray becomes 8. Line 3 uses the name tray, which does not exist, so the program stops with a NameError and prints nothing."></iframe></div></section><section class="slide"><h1>The run button trap</h1><div class="screen"><pre><code class="language-text">Process finished with exit code 0
+</code></pre>
+<p>No error. No output. <strong>Which file ran?</strong></p>
+</div></section><section class="slide"><h1>Choose one, then stop</h1><div class="screen"><p><strong>Strong computer, only Python?</strong> PyCharm</p>
+<p><strong>Lighter, many kinds of file?</strong> VS Code</p>
+<p>Either way: <strong>pick one and stay</strong></p>
+</div></section><div class="speech"><div class="words" hidden><p>Imagine your first day at a new job. You open the laptop, and the whole team uses PyCharm. Did you waste your time learning VS Code?</p>
+<p>Not at all. The ideas are the same, and only the buttons move. So let's take a short tour, and then you can choose. If you already know you're staying with VS Code, watch this one anyway, and skip the installation.</p>
+</div><div class="words" hidden><p>VS Code is like an empty kitchen. You bring in the tools you want. PyCharm is a professional kitchen that's already fully equipped. People call it an IDE, an integrated development environment, which means that all the Python tools come built in.</p>
+<p>What's the price? Not money, because the core of PyCharm is free. It's weight. It wants a fairly strong computer, with at least eight gigabytes of memory. If yours is older, VS Code will feel a lot better.</p>
+<p>And the dish is the same in both. Your Python file doesn't know or care which kitchen it was made in.</p>
+</div><div class="words" hidden><p>PyCharm thinks in projects. A project is a folder, together with the Python that belongs to it.</p>
+<p>So choose New Project, then the plain Python type, and give it a folder of its own. We're looking after some plants today, so let's call it greenhouse.</p>
+<p>It'll suggest an interpreter, and set up a private copy for this project. That's called a virtual environment, and there's a whole section about those later on. For now, accept the suggestion, and check that the version's new enough.</p>
+</div><div class="words" hidden><p>Right-click the folder, choose New, then Python File, and call it seedlings. We've got six trays with eight seedlings in each. How many need water? Work it out before you run it.</p>
+<p>Now right-click inside the editor, and choose Run. A window opens at the bottom. Forty-eight seedlings. And below that there's a line saying the process finished with exit code zero.</p>
+<p>Zero sounds bad, doesn't it? Here it's good. It means that the program ended normally. It doesn't mean the answer's right. Only you can judge that.</p>
+</div><div class="words" hidden><p>Let's do some damage. On line three, type tray where it should say trays. One missing letter.</p>
+<p>Watch the steps. Six trays, fine. Eight in each, fine. And then line three asks for a name that nobody's ever created, and everything stops. It's a name error, and it even suggests the word you meant.</p>
+<p>Look closely, and you'll see that it's the same message you'd get in the terminal. That's because the same interpreter wrote it. PyCharm only gave it a nicer frame. It probably warned you as well, by marking the word before you'd even pressed Run.</p>
+</div><div class="words" hidden><p>This one catches almost every new PyCharm user. You write a program, you press the big green button, and nothing appears. No error, no output. Only exit code zero.</p>
+<p>Your code isn't broken. It never ran! That button repeats the last thing it was asked to run, and that may be a different file. The top line of the Run window tells you which one.</p>
+<p>The cure is a habit. Right-click inside the file you're looking at, and run that one.</p>
+</div><div class="words" hidden><p>So which should you use? If your computer's powerful and you'll mostly write Python, PyCharm's lovely. If you'd like something lighter that handles everything, stay with VS Code. That's what you'll see on screen in this course.</p>
+<p>What I'd avoid is changing every week. Your fingers need time to learn. In the practice, there's a greenhouse program with two different mistakes. One of them shouts, and the other one keeps quiet.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S02-L07 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

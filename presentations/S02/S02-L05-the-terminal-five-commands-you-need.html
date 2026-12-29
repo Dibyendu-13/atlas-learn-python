@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S02-L05 The terminal: five commands you need</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>The terminal: five commands you need</h1><div class="screen"><p>&quot;The file is right there. Why can't it find it?&quot;</p>
+</div></section><section class="slide"><h1>You&#x27;re always standing somewhere</h1><div class="screen"><img src="../../diagrams/S02/S02-L05-V1.svg" alt="Three stacked boxes, from the outside in. The home folder contains trips, which is one level up from where you are and is reached with cd dot dot. The current folder, lisbon, is where the terminal is standing. Inside it, photos is reached with cd photos."></div></section><section class="slide"><h1>Where am I? What&#x27;s here?</h1><div class="screen"><pre><code class="language-text">$ pwd
+/home/mateo
+$ ls
+music  notes.txt  trips
+</code></pre>
+</div></section><section class="slide"><h1>Move</h1><div class="screen"><pre><code class="language-text">$ cd trips
+$ ls
+lisbon  packing.py
+</code></pre>
+<p><code>cd ..</code> goes back up</p>
+<p><code>cd ~</code> goes home</p>
+</div></section><section class="slide"><h1>Make a folder</h1><div class="screen"><pre><code class="language-text">$ cd ~
+$ mkdir python-course
+$ cd python-course
+</code></pre>
+<p>A hyphen, not a space</p>
+</div></section><section class="slide"><h1>Run a program</h1><div class="screen"><img src="../../diagrams/S02/S02-L05-V2.svg" alt="A terminal session. pwd shows the home folder, cd trips moves into another folder, ls shows a folder called lisbon and a file called packing.py, and python3 packing.py prints three lines."></div></section><section class="slide"><h1>The message everyone meets</h1><div class="screen"><img src="../../diagrams/S02/S02-L05-V3.svg" alt="A terminal in the home folder. Running packing.py fails with No such file or directory, and the message shows the path where Python looked. After cd trips, the same command works."></div></section><section class="slide"><h1>Two keys worth learning today</h1><div class="screen"><p><strong>Tab</strong> finishes the name for you</p>
+<p><strong>Up arrow</strong> brings back your last command</p>
+</div></section><section class="slide"><h1>Your turn</h1><div class="screen"><p><strong>A word hunt</strong></p>
+<ul>
+<li>Four folders</li>
+<li>One clue in each</li>
+<li>No mouse</li>
+</ul>
+</div></section><div class="speech"><div class="words" hidden><p>You've got a program called main dot py. You can see it, right there on your screen. You open a terminal, you ask Python to run it, and it says: no such file.</p>
+<p>It's infuriating. And it happens to everybody. The strange thing is that you're both right. The file exists, and the terminal can't see it. By the end of this lesson, you'll know why, and you'll be able to fix it in about ten seconds.</p>
+</div><div class="words" hidden><p>Here's the idea that makes terminals make sense. A terminal is always standing in one folder.</p>
+<p>Picture a building, with rooms inside rooms. Your home folder's a big room. Inside it there's a room called trips, and inside that there's one called Lisbon. The terminal is a person standing in one of those rooms. When you say &quot;run main dot py&quot;, that person looks around the room they're in. Only that room. They don't go searching the building.</p>
+<p>So two questions solve most problems. Where am I standing? And what's in here with me?</p>
+</div><div class="words" hidden><p>Each question has a command. Where am I? Type p, w, d. It stands for print working directory, and directory is an older word for folder. It answers with an address, called a path. Yours will look different from this one, and on Windows it'll start with C and a colon.</p>
+<p>What's here? Type l, s, short for list. Mateo has a music folder, a text file and a folder called trips.</p>
+<p>Try both of those now, on your own machine. Neither of them changes anything, so you can type them as often as you like. When I'm lost, those are always the first two questions.</p>
+</div><div class="words" hidden><p>To walk into another room, type c, d, a space, and the name. Change directory. So, c d trips.</p>
+<p>And what did it say? Nothing at all. That feels odd at first, but in a terminal, silence is good news. It means it worked. If you'd like proof, ask again what's here. Same command as before, different answer, because we've moved.</p>
+<p>To go back out, it's c d, space, dot dot. Two dots mean &quot;the folder that this one's inside&quot;. And if you get completely lost, c d and a tilde, that little wave, takes you home.</p>
+</div><div class="words" hidden><p>You'll want somewhere to keep your work. So go home, and type m k dir, for make directory, and a name. Now there's a new empty folder, and you can walk into it.</p>
+<p>Did you notice the hyphen? I could've put a space there, but the terminal uses spaces to separate one thing from the next. It would've seen two names instead of one. You can get around that with quotes, but it's nicer never to have the problem.</p>
+</div><div class="words" hidden><p>And now the fifth command, the one we came for. Mateo's program is called packing dot py. Before you look at the output, think. What has to be true for this to work?</p>
+<p>He has to be standing in the same folder as the file. He is, because he checked. So he types python three, then the name of the file. On Windows, that's py, and then the name.</p>
+<p>Python opens the file, runs every line from top to bottom, and hands you back your terminal. This is different from the three arrows, where you typed one line at a time. This time the program's saved. He can run it again tomorrow, or a thousand times.</p>
+</div><div class="words" hidden><p>So let's go back to that infuriating message, and make it happen. Mateo's in his home folder, and he forgets to move first.</p>
+<p>Can't open file. No such file or directory. But read the middle of it. There's a path in there, and that's Python telling you exactly where it looked. It looked in his home folder. The program is in trips.</p>
+<p>Now you know what to do. Where am I? What's here? Then c d into the right place, and run it again. If you're sure you're in the right folder, check the spelling, because a wrong letter gives you the very same message.</p>
+</div><div class="words" hidden><p>You'd be right to think that this is a lot of typing. So here are two keys that people who live in terminals use constantly.</p>
+<p>Start typing a name, and press Tab. The terminal finishes it for you. And if it doesn't? Then there's probably nothing here with that name, and you've caught a mistake before making it.</p>
+<p>The up arrow brings back whatever you typed last. Fix the program, go back to the terminal, up arrow, Enter. You'll do that hundreds of times.</p>
+</div><div class="words" hidden><p>For the practice, there's a small treasure hunt waiting in the course files. There are folders inside folders, and in each one there's a tiny Python program that gives you a word and tells you where to go next. You'll need all the moves from today. Do it without touching your mouse.</p>
+<p>After that, we'll put this terminal inside a proper editor, so you can write programs and run them in the same window.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S02-L05 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

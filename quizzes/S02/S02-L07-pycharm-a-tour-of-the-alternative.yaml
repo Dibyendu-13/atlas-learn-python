@@ -1,0 +1,29 @@
+lecture: S02-L07
+questions:
+  - prompt: "You press PyCharm's main Run button. The Run window shows `Process finished with exit code 0` and none of your output. What do you check first?"
+    options:
+      - text: "Which file the Run window says it ran"
+        correct: true
+        why: "The button repeats the last run, and that may have been a different file."
+      - text: "Whether Python is installed correctly"
+        why: "A program did run and end normally, so Python works."
+      - text: "Whether your file contains a syntax error"
+        why: "A syntax error would produce a message and an exit code other than 0."
+  - prompt: "A program that should print 67 prints 70 and ends with exit code 0. What does the 0 tell you?"
+    options:
+      - text: "That the result has been checked"
+        why: "Nothing checked the result. Python does not know what you wanted."
+      - text: "That the program contains zero mistakes"
+        why: "It has a logic error. The number reports how the program ended, not how good it is."
+      - text: "That it ended without a crash"
+        correct: true
+        why: "Exit code 0 means a normal end. The answer can still be wrong."
+  - prompt: "You move a `.py` file from VS Code to PyCharm. What has to change in the code?"
+    options:
+      - text: "The first line, so that PyCharm recognizes it"
+        why: "PyCharm recognizes Python files by the ending `.py`. No special line is needed."
+      - text: "Nothing"
+        correct: true
+        why: "Both are windows onto the same text file, and the interpreter runs it in the same way."
+      - text: "The `print` lines, because the Run window is different"
+        why: "`print` works the same way. Only the place where you read the output differs."

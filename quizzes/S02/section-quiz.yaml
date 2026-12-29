@@ -1,0 +1,62 @@
+section: S02
+questions:
+  - prompt: "What does this show?\n\n```python\nprint(\"Eggs:\", 6 * 2)\nprint(\"6 * 2\")\n```"
+    options:
+      - {text: "`Eggs: 12`, then `6 * 2`", correct: true, why: "Without quotes the multiplication is calculated. With quotes it is copied."}
+      - {text: "`Eggs: 12`, then `12`", why: "The second line has quotes, so Python does not look inside the text."}
+      - {text: "`Eggs: 6 * 2`, then `6 * 2`", why: "In the first line the multiplication is outside the quotes, so it is calculated."}
+  - prompt: "Your prompt is `>>>`. Which of these belongs there?"
+    options:
+      - {text: "`cd python-course`", why: "That is a terminal command. At `>>>` it gives a syntax error."}
+      - {text: "`python3 main.py`", why: "That starts Python from the terminal. Here, Python is already running."}
+      - {text: "`print(\"Ready\")`", correct: true, why: "`>>>` means that Python is listening, so it expects Python code."}
+  - prompt: "A Mac shows `zsh: command not found: python`, and `python3 --version` prints `Python 3.15.3`. What should you do?"
+    options:
+      - {text: "Install Python again", why: "It is installed. The second command proves it."}
+      - {text: "Use `python3` as the command", correct: true, why: "On macOS and on many Linux systems, the command includes the 3."}
+      - {text: "Delete Apple's copy of Python", why: "Never remove the system's copy. It is not the cause here, either."}
+  - prompt: "Why does this course tell you to leave the operating system's own Python alone?"
+    options:
+      - {text: "It cannot run ordinary programs", why: "It can. It may be too old, but the real issue is who else depends on it."}
+      - {text: "It belongs to another company, so using it is illegal", why: "Using it is allowed. Changing it is risky."}
+      - {text: "Parts of the system or other software may rely on it", correct: true, why: "Replacing or removing it can break tools that you did not know were using it."}
+  - prompt: "On Windows with the Python install manager, which command shows the versions of Python you have?"
+    options:
+      - {text: "`py list`", correct: true, why: "It lists the installed versions, including the default."}
+      - {text: "`ls python`", why: "`ls` lists what is in a folder. It knows nothing about installed Pythons."}
+      - {text: "`print(python)`", why: "`print` is Python code, not a Windows command."}
+  - prompt: "You see this:\n\n```text\npython3: can't open file '/home/leo/report.py':\n[Errno 2] No such file or directory\n```\n\n`ls` shows `music  work`, and `report.py` is in `work`. What do you type next?"
+    options:
+      - {text: "`mkdir report.py`", why: "That would create a folder with a confusing name."}
+      - {text: "`cd work`", correct: true, why: "Move to the folder that holds the file, then run the program again."}
+      - {text: "`cd ..`", why: "That goes up to `/home`, further away from the file."}
+  - prompt: "You are in `/home/leo/work/may`. Which command takes you to `/home/leo/music`?"
+    options:
+      - {text: "`cd music`", why: "That looks for `music` inside `may`."}
+      - {text: "`cd ../music`", why: "One level up is `work`, and `music` is not in there."}
+      - {text: "`cd ../../music`", correct: true, why: "Two levels up is `/home/leo`, and `music` is inside it."}
+  - prompt: "A file prints one Python version in the terminal and an older one in VS Code. What explains it?"
+    options:
+      - {text: "VS Code converts the file to an older format when it saves", why: "It saves plain text. The file is the same in both places."}
+      - {text: "VS Code is using a different interpreter", correct: true, why: "Choose the right one with **Python: Select Interpreter**."}
+      - {text: "The terminal always shows the newest version available", why: "The terminal starts whichever Python its command refers to."}
+  - prompt: "You edit a file and run it from the terminal, but the old result appears. There is a dot on the file's tab. What is wrong?"
+    options:
+      - {text: "The change has not been saved", correct: true, why: "Python reads the file on the disk, and the dot means that the disk has the old version."}
+      - {text: "The file contains a syntax error", why: "A syntax error would give a message instead of the old result."}
+      - {text: "A breakpoint is still set on that line", why: "A breakpoint is a red circle in the margin, and it does not change results."}
+  - prompt: "The debugger highlights line 5. What has already run?"
+    options:
+      - {text: "Only line 5", why: "Lines run in order, and the highlighted line is still waiting."}
+      - {text: "Lines 1 to 5", why: "The highlighted line is about to run. It has not run yet."}
+      - {text: "Lines 1 to 4", correct: true, why: "In a program without jumps, everything above the highlighted line has finished."}
+  - prompt: "PyCharm shows `Process finished with exit code 0`, and the total is wrong. What kind of mistake is it?"
+    options:
+      - {text: "A logic error", correct: true, why: "The program ended normally, but its instructions do not say what you meant."}
+      - {text: "A runtime error", why: "That would stop the program with a message and an exit code other than 0."}
+      - {text: "An interpreter that is not configured", why: "Then the program would not have run at all."}
+  - prompt: "A notebook's cells were run in the order of their numbers. What is `total` in memory now?\n\n```text\n[1]:  total = 100\n\n[4]:  total = total - 20\n```\n\nRuns 2 and 3 were also the second cell."
+    options:
+      - {text: "80", why: "That is the result of running the second cell once. It was run three times."}
+      - {text: "40", correct: true, why: "Runs 2, 3 and 4 each took away 20, so 60 in total."}
+      - {text: "20", why: "That would need four subtractions. Run 1 was the first cell."}

@@ -1,0 +1,38 @@
+lecture: S02-L03
+questions:
+  - prompt: "After you install Python 3.15, `which python3` prints `/usr/bin/python3`. What does this tell you?"
+    options:
+      - text: "The installation went into Apple's folder"
+        why: "The python.org installer does not put anything in `/usr/bin`. That path is Apple's own copy."
+      - text: "Apple's copy is answering, not yours"
+        correct: true
+        why: "Open a new terminal window and check again, or use `python3.15` to reach yours directly."
+      - text: "The installation was successful"
+        why: "It may have been, but this path does not show it. Your copy lives somewhere else."
+  - prompt: "What is the safest thing to do with the Python that Apple provides?"
+    options:
+      - text: "Delete it, so that only one copy remains"
+        why: "Other software may depend on it. Two copies side by side cause no harm."
+      - text: "Upgrade it to 3.15 in the same place"
+        why: "Changing it can break tools that expect the version Apple supplied."
+      - text: "Leave it as it is and install your own"
+        correct: true
+        why: "The two copies stay independent, so neither can break the other."
+  - prompt: "Why run **Install Certificates.command** after installing?"
+    options:
+      - text: "So that Python can verify secure websites later on"
+        correct: true
+        why: "Without the certificates, programs that contact secure sites can fail long after the installation."
+      - text: "So that macOS accepts the license for Python"
+        why: "You accept the license on one of the installer's screens."
+      - text: "So that `python3` appears in new terminal windows"
+        why: "The installer itself takes care of that. This step is about secure connections."
+  - prompt: "A tutorial says: type `py main.py`. What do you type on your Mac?"
+    options:
+      - text: "`python3 main.py`"
+        correct: true
+        why: "`py` is the usual command on Windows. On macOS it is `python3`."
+      - text: "`py3 main.py`"
+        why: "There is no such command. Adding a 3 works for `python`, not for `py`."
+      - text: "`print main.py`"
+        why: "`print` is an instruction inside Python, not a command that starts it."

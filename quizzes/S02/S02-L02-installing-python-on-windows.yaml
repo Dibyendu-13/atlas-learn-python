@@ -1,0 +1,38 @@
+lecture: S02-L02
+questions:
+  - prompt: "On Windows, `py --version` prints `Python 3.11.9`, but `py list` also shows 3.15. What is happening?"
+    options:
+      - text: "Python 3.15 was not installed correctly and must be downloaded again"
+        why: "It appears in the list, so it is installed. It is not the one that starts by default."
+      - text: "An older version is the default, and `py -V:3.15` starts the newer one"
+        correct: true
+        why: "Several versions can live side by side. You can name the one you want."
+      - text: "The numbers mean the same thing, because both begin with 3"
+        why: "The second number is the release. The course needs 3.14 or newer."
+  - prompt: "You type `print(\"Hi\")` in a new PowerShell window, and the message has nothing to do with Python. Why?"
+    options:
+      - text: "Windows received the line, because Python had not been started"
+        correct: true
+        why: "The prompt had one `>`. Type `py` first, and wait for `>>>`."
+      - text: "Python on Windows uses a different word for `print`"
+        why: "Python code is the same on every system."
+      - text: "The install manager has to approve each new line of code"
+        why: "The manager installs and starts versions. It does not check your code."
+  - prompt: "Which part does the Python install manager play?"
+    options:
+      - text: "It is an editor in which you write Python programs"
+        why: "Editors come later, in S02-L06 and S02-L07."
+      - text: "It translates your code into bytecode and runs it"
+        why: "That is the job of the interpreter, which the manager installs for you."
+      - text: "It installs, lists and starts versions of Python"
+        correct: true
+        why: "It answers to `py`, and it looks after one or more runtimes."
+  - prompt: "`py` is not recognized in a terminal that was open during the installation. What should you try first?"
+    options:
+      - text: "Uninstall everything and begin again"
+        why: "That takes much longer and removes something that is probably fine."
+      - text: "Type the command in capital letters"
+        why: "Windows does not care about capitals in command names, so nothing would change."
+      - text: "Close that terminal and open a new one"
+        correct: true
+        why: "A terminal reads the list of command folders when it starts, so an old one may miss the change."

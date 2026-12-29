@@ -1,0 +1,29 @@
+- id: V1
+  kind: compare
+  title: "Two Pythons can live on one Mac"
+  alt: "Two columns. Apple's copy is at /usr/bin/python3, is older, is used by other software and must be left alone. Your copy comes from python.org, is version 3.15 and is safe to update or remove."
+  columns:
+    - title: "Apple's copy: leave it alone"
+      color: red
+      items:
+        - "Lives at /usr/bin/python3"
+        - "Older, and changes when Apple decides"
+        - "Other software may depend on it"
+    - title: "Your copy: use this one"
+      color: green
+      items:
+        - "Installed from python.org"
+        - "Version 3.15, chosen by you"
+        - "Safe to update or remove"
+- id: V2
+  kind: terminal
+  title: "Which Python is answering?"
+  alt: "A Mac terminal. The command python is not found. The command python3 --version prints Python 3.15.3. The command which python3 prints a path inside the Library Frameworks folder, which is your own copy."
+  lines:
+    - "$ python --version"
+    - "! zsh: command not found: python"
+    - "$ python3 --version"
+    - "Python 3.15.3"
+    - "$ which python3"
+    - "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3"
+    - "# your own copy, not Apple's"

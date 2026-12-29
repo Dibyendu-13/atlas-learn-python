@@ -1,0 +1,38 @@
+lecture: S02-L01
+questions:
+  - prompt: "What does this line show?\n\n```python\nprint(\"Lockers free:\", 30 - 12)\n```"
+    options:
+      - text: "`Lockers free: 30 - 12`"
+        why: "That would need quotes around the subtraction as well. Without them, Python calculates it."
+      - text: "`Lockers free: 18`"
+        correct: true
+        why: "The label is copied, the subtraction is calculated, and the comma adds a space."
+      - text: "`\"Lockers free:\" 18`"
+        why: "Quotes mark where the text starts and ends. `print` does not show them."
+  - prompt: "A learner types `Print(\"Hi\")` and sees `NameError: name 'Print' is not defined. Did you mean: 'print'?` What should they do?"
+    options:
+      - text: "Type the same line with a lowercase `p`"
+        correct: true
+        why: "Python treats capital and lowercase letters as different, and the message suggests the correct name."
+      - text: "Put quotes around the word `Print`"
+        why: "That would make the instruction itself a piece of text. The spelling of the name is what needs fixing."
+      - text: "Refresh the page, since the console is broken"
+        why: "The console is fine. After the message it gives a new prompt, ready for another try."
+  - prompt: "You see `>>>` with nothing after it. What does it mean?"
+    options:
+      - text: "You should type three arrows to begin your line"
+        why: "Python supplies the arrows. If you type them too, you get a syntax error."
+      - text: "Your last line had an error in it"
+        why: "The prompt also appears after an error, but errors are reported in words."
+      - text: "Python is ready and waiting for your next line"
+        correct: true
+        why: "It is called the prompt. It appears whenever Python has finished the previous line."
+  - prompt: "Which line makes Python show the text `8 * 5`, exactly like that?"
+    options:
+      - text: "`print(\"8 * 5\")`"
+        correct: true
+        why: "The quotes tell Python to copy the characters without calculating."
+      - text: "`print(8 * 5)`"
+        why: "Without quotes, `*` means multiply, so this shows `40`."
+      - text: "`print(\"8\" * 5)`"
+        why: "Only the 8 is text here, so the line does not produce the characters you want."

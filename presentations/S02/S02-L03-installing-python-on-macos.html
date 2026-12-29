@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S02-L03 Installing Python on macOS</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>Installing Python on macOS</h1><div class="screen"><p><strong>Windows?</strong> Go to S02-L02</p>
+<p><strong>Linux?</strong> Go to S02-L04</p>
+<p>You need only one of the three</p>
+</div></section><section class="slide"><h1>Two Pythons, side by side</h1><div class="screen"><img src="../../diagrams/S02/S02-L03-V1.svg" alt="Two columns. Apple&#x27;s copy is at /usr/bin/python3, is older, is used by other software and must be left alone. Your copy comes from python.org, is version 3.15 and is safe to update or remove."></div></section><section class="slide"><h1>Run the installer</h1><div class="screen"><ol>
+<li><strong>python.org/downloads</strong></li>
+<li>Open the <code>.pkg</code> file</li>
+<li>Keep the standard choices, then <em>Install</em></li>
+</ol>
+</div></section><section class="slide"><h1>Don&#x27;t skip the certificates</h1><div class="screen"><p><em>Applications</em> → <em>Python 3.15</em></p>
+<p>Double-click <strong>Install Certificates.command</strong></p>
+<p>Wait for <code>update complete</code></p>
+</div></section><section class="slide"><h1>Ask which one answers</h1><div class="screen"><img src="../../diagrams/S02/S02-L03-V2.svg" alt="A Mac terminal. The command python is not found. The command python3 --version prints Python 3.15.3. The command which python3 prints a path inside the Library Frameworks folder, which is your own copy."></div></section><section class="slide"><h1>Let Python answer</h1><div class="screen"><pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Python 3 is working:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="o">.</span><span class="n">major</span> <span class="o">==</span> <span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Version is 3.14 or newer:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span> <span class="o">&gt;=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">14</span><span class="p">))</span>
+</code></pre>
+</div></section><section class="slide"><h1>The message everyone sees</h1><div class="screen"><pre><code class="language-text">zsh: command not found: python
+</code></pre>
+<p>On a Mac, add the <strong>3</strong></p>
+</div></section><section class="slide"><h1>Your turn</h1><div class="screen"><ul>
+<li><code>python3 --version</code></li>
+<li><code>which python3</code></li>
+<li>two answers of <code>True</code></li>
+</ul>
+</div></section><div class="speech"><div class="words" hidden><p>This lesson's for Mac users. If you're on Windows, go back one, and on Linux, go forward one.</p>
+<p>Your Mac might already have a Python on it. So why install another? Because that one isn't yours. It belongs to Apple, it's usually a few years old, and other software may be relying on it. We're going to leave it completely alone, and give you your own.</p>
+</div><div class="words" hidden><p>Say you're renting an apartment, and there's a toolbox in the hall that belongs to the building. You wouldn't throw out the old screwdriver, because the caretaker needs it. You'd buy your own.</p>
+<p>That's what we're doing. Apple's copy stays in its own folder, and yours goes somewhere else. There's one wrinkle. They both answer to the name python three. So today you'll install Python, and you'll also learn to check which one picked up the phone.</p>
+</div><div class="words" hidden><p>Go to python dot org, slash downloads, and check that you typed the address correctly. Choose the macOS download for Python three point fifteen. Then open the file and move through the screens. You don't need to change any of the options.</p>
+<p>It'll ask for an administrator's password. That's expected, because Python will be available to everyone who uses this Mac.</p>
+</div><div class="words" hidden><p>Now a step that lots of people miss. In your Applications folder there's a new folder for Python. Open it, and double-click Install Certificates.</p>
+<p>Why? Certificates are how Python checks that a website really is who it says it is. If you skip this, nothing goes wrong today. It goes wrong in a few months, when your program first tries to talk to a secure site, and by then you'll have forgotten all about it. So do it now.</p>
+</div><div class="words" hidden><p>Open Terminal. You can find it with Spotlight. If a terminal was already open, open a new window, because the old one won't know about the change.</p>
+<p>Type: python three, dash dash version. You're hoping for three point fifteen, and then some other number. Then type: which python three. That asks where this program lives. If the answer mentions Library Frameworks, or user local bin, it's yours. If it says slash user slash bin, that's Apple's copy answering.</p>
+</div><div class="words" hidden><p>Now type python three on its own. There are your three arrows, the same as in the browser, only this time it's your own machine doing the work.</p>
+<p>Type these lines. You don't need to understand them yet. We're asking Python two questions about itself. What are you hoping for?</p>
+<p>True, and true. That's your proof. To leave, type quit with round brackets, and you're back at the percent sign.</p>
+</div><div class="words" hidden><p>Here's the mistake nearly everybody makes, so make it on purpose. Type python, without the three.</p>
+<p>Command not found. It looks as if the whole installation failed! But read it again. It's telling you one small thing: there's no command with that exact name. On a Mac, the name is python three. That's all that was wrong.</p>
+<p>And if a tutorial tells you to type py? That's the Windows spelling. You use python three.</p>
+</div><div class="words" hidden><p>In the practice, you'll fill in a setup card, and help a few other Mac owners who are stuck. Each of them has everything they need on the screen already. You only have to read it carefully.</p>
+<p>Then jump to lesson five. Skip the Linux one. We'll take that terminal window and learn how to move around in it.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S02-L03 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

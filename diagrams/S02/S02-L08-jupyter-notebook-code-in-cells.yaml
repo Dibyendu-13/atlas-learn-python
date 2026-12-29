@@ -1,0 +1,34 @@
+- id: V1
+  kind: compare
+  title: "A notebook has two parts"
+  alt: "Two columns. The page shows cells from top to bottom, and a cell run twice looks the same. The kernel's memory keeps every value in the order things were run, and a restart empties it."
+  columns:
+    - title: "The page"
+      color: blue
+      items:
+        - "Cells, from top to bottom"
+        - "A cell run twice looks almost the same"
+        - "Deleting a cell removes it from here only"
+    - title: "The kernel's memory"
+      color: yellow
+      items:
+        - "Values, in the order you ran things"
+        - "A cell run twice counts twice"
+        - "Only a restart empties it"
+- id: V2
+  kind: flow
+  title: "Before you trust or share a notebook"
+  alt: "Three boxes joined by arrows. Restart empties the memory. Run all runs every cell from top to bottom. Compare checks that the results are still the same."
+  nodes:
+    - {label: "Restart", sub: "the kernel's memory is emptied"}
+    - {label: "Run all", sub: "every cell, from top to bottom", color: yellow}
+    - {label: "Compare", sub: "same results? The page tells the truth", color: green}
+- id: V3
+  kind: trace
+  title: "One cell, run twice"
+  alt: "The value of kilograms starts at 10, becomes 7 after the first subtraction and 4 after the same subtraction runs again. The output is Kilograms left: 4."
+  code: |
+    kilograms = 10
+    kilograms = kilograms - 3
+    kilograms = kilograms - 3
+    print("Kilograms left:", kilograms)

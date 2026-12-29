@@ -5,9 +5,9 @@ Read this first when resuming work. Update it at the end of every session.
 ## Current state
 
 - **Direction:** a standalone self-study product for our own platform. No marketplace rules, no approval stops, and no instructor details needed.
-- **Finished:** Batch 0 (planning and tools) and S01.
-- **In progress:** Batch A, the quality benchmark: S02 and S03.
-- **Next action:** finish S02 and S03, then Batch B from S04.
+- **Finished:** Batch 0 (planning and tools) and Batch A, the quality benchmark: S01, S02 and S03. That is 23 of 538 lectures, with section quizzes and three practical assessments.
+- **Next action:** Batch B, starting with S04, then S05 to S10, the six Phase 1 projects and the Phase 1 examination.
+- **Undecided:** whether to build a React or Next.js learning site, and whether the owner's existing platform should host the course. Content does not depend on the answer: lessons, quizzes and visuals are plain Markdown and YAML.
 
 ## How to resume
 
@@ -17,7 +17,7 @@ Read this first when resuming work. Update it at the end of every session.
 4. Follow "Steps for each section" in `COURSE_PLAN.md`, starting at the next action above.
 5. Do not publish, upload or push anything.
 
-When several writers work in parallel, give each one its own lectures. Only one person or agent edits the plan files, `tools/`, `status.yaml` or commits.
+When several writers work in parallel, give each one its own lectures and `templates/WRITER_BRIEF.md`. Only one person or agent edits the plan files, `tools/`, `status.yaml` or commits.
 
 ## Status by section
 
@@ -27,7 +27,7 @@ Statuses come from `curriculum/data/status.yaml`. `complete` means that automate
 | Section | Title | Lectures | planned | drafted | complete |
 |---|---|---:|---:|---:|---:|
 | S01 | Welcome: How Programming Works | 5 |  |  | 5 |
-| S02 | Setting Up Your Tools | 8 | 8 |  |  |
+| S02 | Setting Up Your Tools | 8 |  |  | 8 |
 | S03 | First Programs: Syntax, Variables and Input | 10 |  |  | 10 |
 | S04 | Strings and Text | 7 | 7 |  |  |
 | S05 | Operators and Decisions | 8 | 8 |  |  |
@@ -112,7 +112,8 @@ Statuses come from `curriculum/data/status.yaml`. `complete` means that automate
 ## Known limits
 
 - Automated checks cannot judge teaching quality. No real learner has tested any lecture yet.
-- Installation steps for Windows and macOS are written from official documentation; they have not been run on those systems.
+- Installation steps for Windows and macOS are written from official documentation; they have not been run on those systems. The same is true of the VS Code and PyCharm steps, and of a few sample error messages from Windows.
+- Phase 1 needs project folders with their own `pyproject.toml`; `tools/bootcamp.py` does not check projects or phase examinations yet. Add that in Batch B.
 
 ## Log
 
@@ -121,3 +122,4 @@ Statuses come from `curriculum/data/status.yaml`. `complete` means that automate
 | 2026-12-29 | Batch 0 | First draft was 113.6 hours. Lectures were shortened to fit the 100-hour limit; no topic was removed. |
 | 2026-12-29 | New direction | Marketplace limits and approval stops removed. Assessment plan expanded. Rendering tools, step-through demos and an offline site added. |
 | 2026-12-29 | S01 | First finished section and example of expected quality. |
+| 2026-12-29 | S02, S03 | Written in parallel and reviewed. Fixed during review: quiz answers were visible before answering, long code was cut off in demos, and links between lessons broke on the site. Each now has a check or test, except the demo width. Checked on 3.14 and on the final 3.15 release. |

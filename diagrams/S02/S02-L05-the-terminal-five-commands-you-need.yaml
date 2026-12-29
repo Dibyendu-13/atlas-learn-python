@@ -1,0 +1,35 @@
+- id: V1
+  kind: flow
+  direction: down
+  title: "Rooms inside rooms"
+  alt: "Three stacked boxes, from the outside in. The home folder contains trips, which is one level up from where you are and is reached with cd dot dot. The current folder, lisbon, is where the terminal is standing. Inside it, photos is reached with cd photos."
+  nodes:
+    - {label: "/home/mateo/trips", sub: "The parent folder. Go there with: cd .."}
+    - {label: "lisbon", sub: "You are standing here. pwd shows /home/mateo/trips/lisbon", color: yellow}
+    - {label: "photos", sub: "A folder inside this one. Go there with: cd photos"}
+- id: V2
+  kind: terminal
+  title: "Find the folder, then run the program"
+  alt: "A terminal session. pwd shows the home folder, cd trips moves into another folder, ls shows a folder called lisbon and a file called packing.py, and python3 packing.py prints three lines."
+  lines:
+    - "$ pwd"
+    - "/home/mateo"
+    - "$ cd trips"
+    - "$ ls"
+    - "lisbon  packing.py"
+    - "$ python3 packing.py"
+    - "Pack: passport"
+    - "Pack: charger"
+    - "Bags: 1"
+- id: V3
+  kind: terminal
+  title: "Right program, wrong folder"
+  alt: "A terminal in the home folder. Running packing.py fails with No such file or directory, and the message shows the path where Python looked. After cd trips, the same command works."
+  lines:
+    - "$ python3 packing.py"
+    - "! python3: can't open file '/home/mateo/packing.py':"
+    - "! [Errno 2] No such file or directory"
+    - "# Python looked in /home/mateo, but the file is in trips"
+    - "$ cd trips"
+    - "$ python3 packing.py"
+    - "Pack: passport"

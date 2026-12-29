@@ -1,0 +1,3 @@
+After running cell 2 twice: 4
+After restart and run all: 7
+With a new name, run twice: 7

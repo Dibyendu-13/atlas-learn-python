@@ -1,0 +1,38 @@
+lecture: S02-L05
+questions:
+  - prompt: "You see this message:\n\n```text\npython3: can't open file '/home/ada/budget.py':\n[Errno 2] No such file or directory\n```\n\nYou know that `budget.py` is in `/home/ada/money`. What fixes it?"
+    options:
+      - text: "`mkdir money`, then run it again"
+        why: "The folder already exists. `mkdir` makes new folders, and you want to go into one."
+      - text: "`cd money`, then run it again"
+        correct: true
+        why: "Python looked in `/home/ada`, the current folder. Move to where the file is."
+      - text: "Reinstall Python, then run it again"
+        why: "Python is working: it wrote the message. It looked in the folder where you were standing."
+  - prompt: "You are in `/home/ada/money/2026`. Where does `cd ..` take you?"
+    options:
+      - text: "`/home/ada`"
+        why: "That is two levels up, which you reach with `cd ../..`."
+      - text: "`/home/ada/money/2026/..`"
+        why: "`..` is not a folder with that name. It means the folder that contains the current one."
+      - text: "`/home/ada/money`"
+        correct: true
+        why: "`..` means one level up from where you are."
+  - prompt: "You type `cd reports` and nothing is displayed. What should you conclude?"
+    options:
+      - text: "You are now in `reports`"
+        correct: true
+        why: "`cd` stays silent when it succeeds. `pwd` will confirm it."
+      - text: "The folder `reports` is empty"
+        why: "`cd` never shows the contents. That is what `ls` is for."
+      - text: "The command was not understood"
+        why: "You would have seen a message. Silence means that it worked."
+  - prompt: "The prompt is `>>>`, and `python3 budget.py` gives `SyntaxError: invalid syntax`. What is wrong?"
+    options:
+      - text: "`budget.py` contains a grammar mistake"
+        why: "Python never opened the file. The error points at the line you typed."
+      - text: "You are in a folder without `budget.py`"
+        why: "That would give \"No such file or directory\", and it would happen at the terminal's prompt."
+      - text: "You are inside Python, not at the terminal"
+        correct: true
+        why: "At `>>>`, everything you type is read as Python code. Type `quit()` first."

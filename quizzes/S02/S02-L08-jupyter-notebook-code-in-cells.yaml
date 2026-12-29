@@ -1,0 +1,38 @@
+lecture: S02-L08
+questions:
+  - prompt: "These cells were run in the order of their numbers. What did the last run show?\n\n```text\n[1]:  stock = 20\n\n[3]:  print(stock)\n\n[2]:  stock = stock - 5\n```"
+    options:
+      - text: "`20`"
+        why: "That is what page order suggests. The subtraction was run second, before the `print` cell."
+      - text: "`15`"
+        correct: true
+        why: "20, then minus 5, and then `print`. The numbers give the order, not the position on the page."
+      - text: "An error, because the cells are out of order"
+        why: "A notebook allows any order. That is why the problem is so quiet."
+  - prompt: "You delete the cell that contains `rate = 12`. A later cell that uses `rate` still works. Why?"
+    options:
+      - text: "The value is still in the kernel's memory"
+        correct: true
+        why: "Deleting a cell changes the page only. After a restart, the later cell will fail."
+      - text: "Jupyter repairs the missing cell automatically"
+        why: "Nothing is repaired. The next restart reveals the problem."
+      - text: "The later cell keeps a copy of the old code"
+        why: "Cells know nothing about each other. They share only the kernel's memory."
+  - prompt: "What is the best check before you send a notebook to a colleague?"
+    options:
+      - text: "Read each cell once more from top to bottom"
+        why: "Reading shows you the page. The problem may be in the memory, which reading cannot reveal."
+      - text: "Run the last cell again to see if it still works"
+        why: "It uses the same memory as before, so hidden problems stay hidden."
+      - text: "Restart the kernel and run all the cells"
+        correct: true
+        why: "It reproduces what your colleague will see: an empty memory and cells in page order."
+  - prompt: "Which cell is safe to run several times in a row, once `start` exists?"
+    options:
+      - text: "`start = start + 1`"
+        why: "It changes its own input, so every run gives a new result."
+      - text: "`left = start - 1`"
+        correct: true
+        why: "`start` never changes, so `left` has the same value after every run."
+      - text: "`start = start * 1.1`"
+        why: "Each run raises the value by another ten percent."

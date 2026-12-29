@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One missing letter in the greenhouse</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+body { padding: 20px 24px; font-size: 16px; } h1 { font-size: 21px; margin: 0 0 12px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; }
+.panel { background: #182235; border: 1px solid #33425C; border-radius: 10px; padding: 14px; }
+.panel h2 { margin: 0 0 8px; font-size: 14px; color: #A9B6C9; font-weight: 600; }
+.code div { font: 16px/1.7 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere;
+  padding: 0 8px 0 calc(8px + 2em); text-indent: -2em; border-radius: 4px;
+  border-left: 4px solid transparent; }
+.code div.now { background: #33331f; border-left-color: #FFD343; }
+.code b { display: inline-block; width: 2em; text-indent: 0; color: #A9B6C9; font-weight: 400; }
+.frame { border: 1px solid #33425C; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+.frame.top { border-color: #5AA9E6; } .frame h3 { font-size: 14px; margin: 0 0 6px; }
+.name { display: grid; grid-template-columns: 9em 1fr; gap: 8px; font: 15px/1.7 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+.name span:first-child { color: #5AA9E6; } .name.changed { background: #33331f; }
+.name i { color: #A9B6C9; font-style: normal; font-size: 13px; }
+.name em { color: #FFD343; font: 13px Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+.out { font: 15px/1.6 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; white-space: pre-wrap; min-height: 3em; }
+.bar { display: flex; gap: 10px; align-items: center; margin: 14px 0; flex-wrap: wrap; }
+.error { color: #FF7B7B; } @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style></head>
+<body><h1>One missing letter in the greenhouse</h1><p hidden>Four lines of code. trays becomes 6 and per_tray becomes 8. Line 3 uses the name tray, which does not exist, so the program stops with a NameError and prints nothing.</p><div class="grid"><div class="panel code"><h2>Program</h2><div id="code" style="padding:0;border:0"></div></div><div><div class="panel"><h2>Names and their values</h2><div id="memory"></div></div><div class="panel" style="margin-top:16px"><h2>Output</h2><div id="out" class="out"></div></div></div></div><div class="bar"><button id="first">Restart</button><button id="back">Back</button><button id="next">Next step</button><span id="status" role="status"></span></div><script type="application/json" id="data">{"code": ["trays = 6", "per_tray = 8", "seedlings = tray * per_tray", "print(\"Seedlings to water:\", seedlings)"], "steps": [{"line": 1, "stack": [["main program", {}]], "output": "", "note": ""}, {"line": 2, "stack": [["main program", {"trays": ["int", "6", 0]}]], "output": "", "note": ""}, {"line": 3, "stack": [["main program", {"trays": ["int", "6", 0], "per_tray": ["int", "8", 0]}]], "output": "", "note": ""}, {"line": 0, "stack": [["main program", {"trays": ["int", "6", 0], "per_tray": ["int", "8", 0]}]], "output": "", "note": "NameError: name 'tray' is not defined"}]}</script><script>
+const data = JSON.parse(document.getElementById('data').textContent);
+const el = id => document.getElementById(id);
+let at = 0;
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+el('code').innerHTML = data.code.map((l, i) =>
+  `<div data-line="${i + 1}"><b>${i + 1}</b>${esc(l)}</div>`).join('');
+function draw() {
+  const step = data.steps[at], before = at ? data.steps[at - 1] : null;
+  document.querySelectorAll('#code div').forEach(d => {
+    const now = +d.dataset.line === step.line;
+    d.classList.toggle('now', now);
+    if (now) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+  });
+  const owners = {};
+  step.stack.forEach(f => Object.entries(f[1]).forEach(([n, v]) => {
+    if (v[2]) (owners[v[2]] ??= []).push(n); }));
+  el('memory').innerHTML = step.stack.map(([label, vars], depth) => {
+    const old = before?.stack[depth]?.[0] === label ? before.stack[depth][1] : {};
+    const rows = Object.entries(vars).map(([n, v]) => {
+      const changed = before && (!old[n] || old[n][1] !== v[1]);
+      const shared = v[2] && owners[v[2]].length > 1;
+      return `<div class="name${changed ? ' changed' : ''}"><span>${esc(n)}</span><span>${esc(v[1])}
+        <i>${v[0]}</i>${shared ? ' <em>shared object</em>' : ''}</span></div>`; }).join('');
+    const top = depth === step.stack.length - 1 ? ' top' : '';
+    return `<div class="frame${top}"><h3>${esc(label)}</h3>${rows || '<i>no names yet</i>'}</div>`;
+  }).join('');
+  el('out').textContent = step.output;
+  const last = at === data.steps.length - 1;
+  el('status').textContent = `Step ${at + 1} of ${data.steps.length}. ` +
+    (last ? step.note : `Line ${step.line} is about to run.`);
+  el('status').className = last && step.note !== 'Finished' ? 'error' : '';
+  el('back').disabled = el('first').disabled = at === 0;
+  el('next').disabled = last;
+}
+const move = to => { at = Math.max(0, Math.min(data.steps.length - 1, to)); draw(); };
+el('next').onclick = () => move(at + 1);
+el('back').onclick = () => move(at - 1);
+el('first').onclick = () => move(0);
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') move(at + 1);
+  if (e.key === 'ArrowLeft') move(at - 1);
+});
+draw();
+</script></body></html>
