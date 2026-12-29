@@ -21,4 +21,4 @@ Thumbs.db
 *.mp4
 *.wav
 # Rebuild with: uv run tools\/bootcamp.py render all
-site\/
+site/
