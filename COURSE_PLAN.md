@@ -36,7 +36,7 @@ Each phase page lists every section and lecture with its duration, outcome and p
 
 | Decision | Reason |
 |---|---|
-| Record on Python 3.15; support 3.14 and later | 3.15 is what a new learner downloads today and is due to be supported until October 2031. All 44 planned libraries resolved from prebuilt packages on both versions on 2026-12-29. |
+| Write for Python 3.15; support 3.14 and later | 3.15 is what a new learner downloads today and is due to be supported until October 2031. All 44 planned libraries resolved from prebuilt packages on both versions on 2026-12-29. |
 | Label anything that needs 3.15 | Learners on 3.14 must be able to finish every exercise. Lazy imports and `frozendict` are examples. |
 | Teach `venv` and `pip`, then use `uv` | Learners meet the standard tools first, then one fast tool for the rest of the course. |
 | FastAPI is the main framework | It is the one the brief takes to advanced level. Flask and Django get one build each and a comparison. |
