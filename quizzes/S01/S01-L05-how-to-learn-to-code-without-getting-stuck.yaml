@@ -1,0 +1,29 @@
+lecture: S01-L05
+questions:
+  - prompt: "You change three lines at once and the program works. What is the problem?"
+    options:
+      - text: "You do not know which change fixed it"
+        correct: true
+        why: "Two of the changes might be useless or harmful, and you have not learned the cause."
+      - text: "There is no problem, because it works"
+        why: "It works today, but you could not explain it or fix it next time."
+      - text: "Python may undo the changes later"
+        why: "Python never edits your file."
+  - prompt: "You try to say \"I expected …\" and cannot finish the sentence. What should you do?"
+    options:
+      - text: "Try small changes until something works"
+        why: "Without an expectation, you cannot tell whether a change helped."
+      - text: "Ask someone to fix the code"
+        why: "They would also need to know what it is supposed to do."
+      - text: "Go back to the idea or the task before touching the code"
+        correct: true
+        why: "The gap is in understanding what should happen, so that comes first."
+  - prompt: "A 40-line program gives a wrong total. Which is the best next step?"
+    options:
+      - text: "Read all 40 lines again, more carefully"
+        why: "It can work, but it is slow, and it is easy to miss the same thing twice."
+      - text: "Check whether the values are already wrong halfway through"
+        correct: true
+        why: "One test rules out about half of the program."
+      - text: "Delete it and start again"
+        why: "You would lose the evidence and could repeat the mistake."

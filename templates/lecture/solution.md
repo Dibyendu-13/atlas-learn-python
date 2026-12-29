@@ -1,10 +1,8 @@
 # Solutions: {{TITLE}}
 
-*Lecture {{ID}}*
-
 ## Warm-up
 
-TODO: answer and why
+TODO
 
 ## Main exercise
 

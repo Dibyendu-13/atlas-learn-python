@@ -1,14 +1,12 @@
 # Practice: {{TITLE}}
 
-*Lecture {{ID}}. You need only what has been taught up to this point.*
-
 ## Warm-up
 
 TODO: predict or explain something. About 2 minutes.
 
 ## Main exercise
 
-TODO: the task, an example of input and output, and the rules.
+TODO: the task, an example and the rules.
 
 ## Stretch
 

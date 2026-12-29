@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What programming really is: precise instructions · S01-L02</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+.shell { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 100vh; }
+nav { background: #182235; border-right: 1px solid #33425C; padding: 20px; font-size: 15px; }
+nav .inner { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; }
+nav a { display: block; padding: 7px 10px; color: inherit; text-decoration: none; border-radius: 6px; }
+nav a:hover { background: #33425C; } nav a.here { color: #FFD343; font-weight: 600; }
+nav a.done::after { content: " ✓"; color: #5FD38D; }
+main { max-width: 860px; padding: 40px 48px 80px; }
+h1 { font-size: 36px; line-height: 1.2; margin: 0 0 8px; } h2 { margin: 2.2em 0 .6em; font-size: 26px; }
+h3 { margin: 1.6em 0 .4em; font-size: 20px; } .meta { color: #A9B6C9; margin-top: 0; }
+img { max-width: 100%; display: block; margin: 24px 0; } figure { margin: 24px 0; }
+iframe.demo { width: 100%; height: 560px; border: 1px solid #33425C; border-radius: 10px; }
+figcaption { font-size: 15px; color: #A9B6C9; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid #33425C; padding: 8px 12px; text-align: left; vertical-align: top; }
+th { background: #182235; } blockquote { margin: 20px 0; padding: 2px 20px; background: #182235;
+  border-radius: 8px; }
+details { background: #182235; border-radius: 8px; padding: 12px 18px; margin: 12px 0; }
+summary { cursor: pointer; font-weight: 600; }
+fieldset { border: 1px solid #33425C; border-radius: 10px; margin: 20px 0; padding: 16px 20px; }
+fieldset label { display: block; padding: 8px; border-radius: 6px; cursor: pointer; }
+fieldset label:hover { background: #182235; } .why { display: block; font-size: 16px; margin: 4px 0 0 28px; }
+.right .why { color: #5FD38D; } .wrong .why { color: #FF7B7B; }
+.ends { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; }
+pre.source { max-height: 480px; } fieldset pre { margin: 12px 0; }
+@media (max-width: 860px) { .shell { display: block; } nav .inner { position: static; max-height: 220px; }
+  main { padding: 24px 20px 60px; } }
+</style></head>
+<body><div class="shell"><nav aria-label="Section"><div class="inner"><a href="../index.html">All sections</a><strong>S01</strong><a href="S01-L01.html" data-id="S01-L01">What you will build and how this course works</a><a href="S01-L02.html" data-id="S01-L02" class="here" aria-current="page">What programming really is: precise instructions</a><a href="S01-L03.html" data-id="S01-L03">Why Python, and where it is used</a><a href="S01-L04.html" data-id="S01-L04">From your code to the processor: what the interpreter does</a><a href="S01-L05.html" data-id="S01-L05">How to learn to code without getting stuck</a><a href="S01-quiz.html" data-id="S01-quiz">Section assessment</a></div></nav><main><h1>What programming really is: precise instructions</h1><p class="meta">S01-L02 · about 7 minutes of slides · <a href="../../presentations/S01/S01-L02-what-programming-really-is-precise-instructions.html">Open the slides and narration</a></p><h2>In one minute</h2>
+<p>A program is a list of exact instructions that turns some <strong>input</strong> into some <strong>output</strong>. The computer follows those instructions literally. It has no common sense, never guesses what you meant and never gets bored. Programming is therefore less about mathematics than about saying precisely what you want, in small enough steps.</p>
+<h2>The problem</h2>
+<p>Try writing instructions for making a jam sandwich. Most people start like this:</p>
+<ol>
+<li>Take two slices of bread.</li>
+<li>Put jam on the bread.</li>
+<li>Put the slices together.</li>
+</ol>
+<p>Now imagine something that follows those words exactly, with no experience of sandwiches. &quot;Put jam on the bread&quot; could mean placing the closed jar on the loaf. Nobody said to open the jar, use a knife or face the jam inward.</p>
+<p>A person fills those gaps without noticing. A computer cannot. Learning to notice the gaps is the first real programming skill.</p>
+<h2>The idea</h2>
+<p>Almost every program, from a calculator to a banking system, has the same shape.</p>
+<p><img src="../../diagrams/S01/S01-L02-V1.svg" alt="Input goes into processing, which produces output" /></p>
+<ul>
+<li><strong>Input</strong> is what the program receives: a key press, a file, a tap on a screen, a temperature reading.</li>
+<li><strong>Processing</strong> is what it does with the input: calculate, compare, sort, decide, remember.</li>
+<li><strong>Output</strong> is what comes out: text on screen, a sound, a saved file, a message to another computer.</li>
+</ul>
+<p>A washing machine is a good comparison. You put in clothes and choose a setting. It follows a fixed sequence and gives you clean clothes. The comparison stops working because a washing machine does one job, while a computer does whatever job its current program describes.</p>
+<h3>Three kinds of instruction</h3>
+<p>You can describe a surprising amount with three building blocks:</p>
+<table>
+<thead>
+<tr>
+<th>Building block</th>
+<th>Meaning</th>
+<th>Everyday example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sequence</strong></td>
+<td>Do this, then that</td>
+<td>Boil water, then add the tea</td>
+</tr>
+<tr>
+<td><strong>Decision</strong></td>
+<td>If something is true, do this; otherwise do that</td>
+<td>If it is raining, take an umbrella</td>
+</tr>
+<tr>
+<td><strong>Repetition</strong></td>
+<td>Do this again until something changes</td>
+<td>Stir until the sugar dissolves</td>
+</tr>
+</tbody>
+</table>
+<p>Everything you build in this course combines these three.</p>
+<p>An exact set of steps for solving a problem is called an <strong>algorithm</strong>. An algorithm written in a language a computer can run is a <strong>program</strong>. The written text of the program is called <strong>code</strong>.</p>
+<h2>See it work</h2>
+<p>You do not need to understand Python yet. Just notice the shape. This program works out the total for some cinema tickets.</p>
+<pre><code class="language-python"><span class="n">tickets</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">price</span> <span class="o">=</span> <span class="mi">12</span>
+<span class="n">total</span> <span class="o">=</span> <span class="n">tickets</span> <span class="o">*</span> <span class="n">price</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">36
+</code></pre>
+<p>The first two lines are the input, written directly into the program. The third is the processing; <code>*</code> means multiply. The last is the output; <code>print</code> shows something on the screen.</p>
+<p>Now add a decision. Groups of four or more get 10 off:</p>
+<pre><code class="language-python"><span class="n">tickets</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="n">price</span> <span class="o">=</span> <span class="mi">12</span>
+<span class="n">total</span> <span class="o">=</span> <span class="n">tickets</span> <span class="o">*</span> <span class="n">price</span>
+<span class="k">if</span> <span class="n">tickets</span> <span class="o">&gt;=</span> <span class="mi">4</span><span class="p">:</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">-</span> <span class="mi">10</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>
+</code></pre>
+<pre><code class="language-output">50
+</code></pre>
+<p>You can nearly read it aloud: <em>if tickets is at least four, total becomes total minus ten</em>. Five tickets cost 60, and the discount makes it 50.</p>
+<p>What if <code>tickets</code> were 4? And 3? For 4, the total is 48 and the discount makes it 38. For 3, the condition is not true, so the discount line is skipped and the answer is 36.</p>
+<h2>Try it interactively</h2>
+<p>Step through the ticket program one line at a time. Before each press of <strong>Next step</strong>, predict two things: which line runs next, and whether <code>total</code> will change.</p>
+<figure><iframe class="demo" src="../../diagrams/S01/S01-L02-V2.html" title="Step through the ticket program" loading="lazy"></iframe><figcaption><a href="../../diagrams/S01/S01-L02-V2.html" target="_blank">Step through the ticket program (full screen)</a></figcaption></figure>
+<p>The highlighted line is the one <em>about to</em> run. Watch <code>total</code> appear, then change.</p>
+<h2>Common mistakes</h2>
+<p><strong>Leaving out a step because it is obvious.</strong> It is obvious to you. Ask: what would someone do who had never seen this before?</p>
+<p><strong>Using vague words.</strong> &quot;A few&quot;, &quot;soon&quot;, &quot;a big number&quot; and &quot;sort it properly&quot; all need exact meanings. How many? In which order?</p>
+<p><strong>Forgetting the unusual cases.</strong> What if there are no tickets? What if someone types &quot;three&quot; rather than 3? Most real bugs live in cases nobody thought about.</p>
+<p><strong>Blaming the computer.</strong> When a program does something strange, it nearly always did exactly what it was told. The useful question is &quot;What did I actually say?&quot;</p>
+<h2>In industry</h2>
+<p>Much of a developer's day is spent on precision rather than typing. A manager asks for &quot;a discount for big orders&quot;. Before writing code, a developer asks: How big? Before or after tax? Can it combine with a voucher? What about an order that is partly returned? Those questions save far more time than fast typing.</p>
+<h2>Interview questions</h2>
+<details><summary>What is an algorithm?</summary>
+<p>A finite, ordered set of unambiguous steps that solves a problem or produces a result. A recipe is a useful comparison, but a recipe can say &quot;season to taste&quot; and an algorithm cannot. A program is an algorithm expressed in a language a computer can execute.</p>
+</details>
+<details><summary>A client says: "Show the best customers at the top." What do you ask?</summary>
+<p>What &quot;best&quot; means (total spent, number of orders, most recent order?), over what period, how many to show, what to do about ties, and whether refunds count. The interviewer is checking that you clarify before coding.</p>
+</details>
+<h2>Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Program</td>
+<td>Exact instructions a computer can follow</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>The written text of a program</td>
+</tr>
+<tr>
+<td>Algorithm</td>
+<td>The exact steps that solve a problem</td>
+</tr>
+<tr>
+<td>Input → processing → output</td>
+<td>The shape of almost every program</td>
+</tr>
+<tr>
+<td>Sequence, decision, repetition</td>
+<td>The three building blocks</td>
+</tr>
+</tbody>
+</table>
+<p><strong>When stuck, ask:</strong> What comes in? What should come out? What steps turn one into the other?</p>
+<h2>Sources</h2>
+<ul>
+<li>The examples were run on Python 3.14 when this lesson was validated. General definitions follow common computer-science usage.</li>
+</ul>
+<h2>Practice</h2><h2>Warm-up</h2>
+<p>For each of these, name one input, the processing and one output:</p>
+<ol>
+<li>A cash machine giving you money</li>
+<li>A phone alarm</li>
+<li>A search engine</li>
+</ol>
+<h2>Main exercise</h2>
+<p>Write numbered instructions for <strong>making a cup of tea</strong> for someone who does exactly what they are told and has never seen a kitchen.</p>
+<p>Rules:</p>
+<ul>
+<li>Use at least one <strong>decision</strong> (&quot;If …, then …&quot;).</li>
+<li>Use at least one <strong>repetition</strong> (&quot;Repeat … until …&quot;).</li>
+<li>Avoid vague words such as &quot;some&quot;, &quot;a bit&quot; and &quot;until ready&quot;.</li>
+</ul>
+<p>Then try to break your own instructions. Read each line as unhelpfully as you can, find at least three gaps, and fix them.</p>
+<h2>Stretch</h2>
+<p>Read this program and predict its output for <code>age = 11</code>, <code>age = 12</code> and <code>age = 65</code>. Which rule has the author probably forgotten to think about?</p>
+<pre><code class="language-python"><span class="n">age</span> <span class="o">=</span> <span class="mi">12</span>
+<span class="n">price</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="k">if</span> <span class="n">age</span> <span class="o">&lt;</span> <span class="mi">12</span><span class="p">:</span>
+    <span class="n">price</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">price</span><span class="p">)</span>
+</code></pre>
+<h2>Hints</h2>
+<details><summary>Hint 1: finding gaps</summary>
+<p>Look for things you assumed already exist. Where did the water come from? Is the kettle switched on? How does the reader know when to stop?</p>
+</details>
+<details><summary>Hint 2: the stretch</summary>
+<p><code>&lt;</code> means &quot;is less than&quot;. Is 12 less than 12?</p>
+</details>
+<details><summary>Show the solutions</summary><h2>Warm-up</h2>
+<ol>
+<li><strong>Cash machine:</strong> input is your card, PIN and amount; processing checks the PIN and your balance; output is cash and an updated balance.</li>
+<li><strong>Phone alarm:</strong> input is the alarm time you set and the current time; processing compares them again and again; output is a sound.</li>
+<li><strong>Search engine:</strong> input is your words; processing finds and ranks matching pages; output is a list of results.</li>
+</ol>
+<p>Many answers are possible. Check that yours separates what <em>arrives</em> from what <em>happens</em>.</p>
+<h2>Main exercise</h2>
+<p>One good answer:</p>
+<ol>
+<li>Pick up the empty kettle and take off its lid.</li>
+<li>Hold the kettle under the cold tap. Turn the tap on.</li>
+<li><strong>Repeat:</strong> look at the water level, <strong>until</strong> it reaches the line marked 1 cup. Then turn the tap off.</li>
+<li>Put the lid on, put the kettle on its base, and press the switch down.</li>
+<li>Put one tea bag in an empty cup.</li>
+<li><strong>Repeat:</strong> wait 5 seconds and look at the switch, <strong>until</strong> it has moved up by itself.</li>
+<li>Pour water from the kettle into the cup until it is 2 cm below the rim.</li>
+<li>Wait 3 minutes. Lift the tea bag out and put it in the bin.</li>
+<li>Ask the person, &quot;Do you want milk?&quot; <strong>If</strong> the answer is yes, add 20 ml of milk.</li>
+</ol>
+<p>Gaps people commonly find: the kettle was never filled, the tap was never turned off, the tea bag is still in the cup, and &quot;add milk&quot; has no amount.</p>
+<h2>Stretch</h2>
+<table>
+<thead>
+<tr>
+<th><code>age</code></th>
+<th>Is it less than 12?</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11</td>
+<td>Yes</td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>No</td>
+<td><code>10</code></td>
+</tr>
+<tr>
+<td>65</td>
+<td>No</td>
+<td><code>10</code></td>
+</tr>
+</tbody>
+</table>
+<p>A 12-year-old pays the full price, because 12 is not <em>less than</em> 12. The author should check whether &quot;children up to 12&quot; was meant to include 12. They may also have forgotten a price for older people. Boundaries like this cause many real bugs.</p>
+<h2>Other valid approaches</h2>
+<p>You could write the tea instructions as a flowchart instead of a list. Flowcharts make decisions easy to see, but become hard to read once there are many steps.</p>
+</details><h2>Check your understanding</h2><form class="quiz" data-id="S01-L02"><fieldset><legend>Question 1</legend><p>A thermostat reads the room temperature and switches the heating on when it is below 19 degrees. What is the <strong>input</strong>?</p>
+<label data-correct="0"><input type="radio" name="q1" value="0"> Switching the heating on<span class="why" hidden>Not quite. That is the output: the effect the program has.</span></label><label data-correct="0"><input type="radio" name="q1" value="1"> Comparing the temperature with 19<span class="why" hidden>Not quite. That is the processing: a decision made using the input.</span></label><label data-correct="1"><input type="radio" name="q1" value="2"> The room temperature<span class="why" hidden>Correct. It arrives from outside, and the program uses it to decide.</span></label></fieldset><fieldset><legend>Question 2</legend><p>What does this program show?</p>
+<pre><code class="language-python"><span class="n">tickets</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">price</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">total</span> <span class="o">=</span> <span class="n">tickets</span> <span class="o">*</span> <span class="n">price</span>
+<span class="k">if</span> <span class="n">tickets</span> <span class="o">&gt;=</span> <span class="mi">4</span><span class="p">:</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">-</span> <span class="mi">10</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>
+</code></pre>
+<label data-correct="0"><input type="radio" name="q2" value="0"> <code>40</code><span class="why" hidden>Not quite. That would be right if 4 did not qualify, but <code>&gt;=</code> means <em>at least</em>, so 4 does.</span></label><label data-correct="1"><input type="radio" name="q2" value="1"> <code>30</code><span class="why" hidden>Correct. 4 × 10 is 40, and 4 is at least 4, so 10 is taken off.</span></label><label data-correct="0"><input type="radio" name="q2" value="2"> <code>40</code>, then <code>30</code><span class="why" hidden>Not quite. <code>print</code> runs once, at the end, so only the final total is shown.</span></label></fieldset><fieldset><legend>Question 3</legend><p>Which instruction is precise enough for a computer?</p>
+<label data-correct="1"><input type="radio" name="q3" value="0"> Repeat 10 times: stir once clockwise<span class="why" hidden>Correct. It says what to do and exactly when to stop.</span></label><label data-correct="0"><input type="radio" name="q3" value="1"> Stir until it looks right<span class="why" hidden>Not quite. &quot;Looks right&quot; relies on human judgment.</span></label><label data-correct="0"><input type="radio" name="q3" value="2"> Stir for a while, then stop<span class="why" hidden>Not quite. &quot;A while&quot; has no exact meaning.</span></label></fieldset><fieldset><legend>Question 4</legend><p>Your program gives a surprising answer. What is the most useful first question?</p>
+<label data-correct="0"><input type="radio" name="q4" value="0"> Has the computer made a mistake?<span class="why" hidden>Not quite. It is possible but extremely rare. Almost always it followed the instructions it was given.</span></label><label data-correct="0"><input type="radio" name="q4" value="1"> Should I start again from the beginning?<span class="why" hidden>Not quite. You would lose the evidence and might repeat the same mistake.</span></label><label data-correct="1"><input type="radio" name="q4" value="2"> What did my instructions actually say?<span class="why" hidden>Correct. The gap between what you meant and what you wrote is usually the bug.</span></label></fieldset><button type="submit">Check answers</button> <output role="status"></output></form><div class="ends"><a href="S01-L01.html">Previous</a><a href="S01-L03.html">Next</a></div></main></div><script>
+let done = {};
+try { done = JSON.parse(localStorage.getItem('bootcamp-done') || '{}'); } catch {}
+const mark = () => document.querySelectorAll('nav a[data-id]').forEach(a =>
+  a.classList.toggle('done', !!done[a.dataset.id]));
+document.querySelectorAll('form.quiz').forEach(form => form.addEventListener('submit', e => {
+  e.preventDefault();
+  const sets = [...form.querySelectorAll('fieldset')];
+  const open = sets.filter(s => !s.querySelector('input:checked'));
+  const result = form.querySelector('output');
+  if (open.length) { result.textContent = `Answer every question first: ${open.length} left.`; return; }
+  let score = 0;
+  sets.forEach(s => s.querySelectorAll('label').forEach(l => {
+    const input = l.querySelector('input'), correct = l.dataset.correct === '1';
+    l.className = correct ? 'right' : input.checked ? 'wrong' : '';
+    l.querySelector('.why').hidden = false;
+    if (correct && input.checked) score++;
+  }));
+  result.textContent = `You scored ${score} out of ${sets.length}.` +
+    (score / sets.length >= .7 ? ' Ready to move on.' : ' Review the explanations, then try again.');
+  if (score / sets.length >= .7) { done[form.dataset.id] = 1;
+    try { localStorage.setItem('bootcamp-done', JSON.stringify(done)); } catch {} mark(); }
+}));
+mark();
+</script></body></html>

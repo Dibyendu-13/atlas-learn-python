@@ -15,12 +15,13 @@ Rules for anyone, human or AI, who writes course material.
 ## Narration
 
 - Write for the ear: contractions, short sentences, "you" and "we".
+- The narration must make sense when read aloud by a synthetic voice, so write symbols as words: "plus", "dot py".
 - Explain why a line exists. Never read code symbol by symbol.
-- Read every script aloud once. Rewrite any sentence that makes you stumble.
+- Say the sentence in your head. Rewrite anything that makes you stumble.
 - Spell out what must be spoken: say "dunder init" on first use and show `__init__`.
 - Avoid "simply", "just", "obviously" and "easy" about anything the learner has to do. ("Just enough Git" as a title is fine.)
 - No filler openings such as "In this video we're going to". Start with the problem.
-- Do not invent personal stories, credentials, employers, reviews or student numbers. Where a real story would help, write `[INSTRUCTOR STORY: topic]` for the instructor to fill in or delete.
+- The narrator has no name, biography or credentials. Never invent personal stories, employers, reviews or student numbers. Use clearly fictional learners, such as Sofia or Raj, for examples.
 - Plan for these paces: concept 130 words a minute, live coding 100, challenge 95, project 90.
 
 ## Analogies
@@ -91,22 +92,48 @@ Write in clear international English with American spelling in learner-facing te
 | Green: success | `#5FD38D` | 9.6 |
 | Red: error | `#FF7B7B` | 7.2 |
 
-- **Type:** Inter for text and JetBrains Mono for code. Minimum 28 pt body and 24 pt code on a 1920×1080 slide.
+- **Type:** Inter for text and JetBrains Mono for code, with system fonts as fallbacks. The look is defined once in `tools/theme.py`.
 - **One yellow item at a time.** Yellow means "look here", so it loses meaning if repeated.
 - **Never rely on color alone.** Add a label, icon or shape.
 - **One idea per slide.** Do not put narration on the slide.
 - **Motion** shows a change in state: a tag moving, a frame being pushed, a request traveling. No decorative motion.
 - **Memory diagrams:** names on the left as tags, objects on the right as panels, arrows between them. Frames stack upward.
-- Do not use the Python logo in the thumbnail or branding without checking the Python Software Foundation's trademark policy.
+- Do not use the Python logo in branding without checking the Python Software Foundation's trademark policy.
+
+## Writing the lesson
+
+- The lesson stands alone. A learner who never opens the slides must be able to learn everything from it.
+- Lesson and narration teach the same idea in different words. Do not paste one into the other.
+- Every heading in the template is required. Vary what is under them; do not fill them mechanically.
+- "In industry" names a specific situation, not "this is widely used".
+- Interview answers explain what the interviewer is looking for.
+
+### Code blocks the checker understands
+
+| Write | Meaning |
+|---|---|
+| ` ```python ` then ` ```output ` | Run as `example.py` and compared exactly, including any traceback |
+| ` ```input ` between them | Text supplied to `input()` |
+| ` ```python broken ` | Deliberately invalid code |
+| ` ```pycon ` | An interactive session, tested with doctest |
+| ` ```python ` alone | Must compile |
+| ` ```text ` | Not checked |
+
+When a program reads input, the recorded output has no line break after a prompt, because the learner's typing is not part of it. Show a friendly session in a `text` block as well.
+
+### Choosing a visual
+
+Use `trace` when order or changing values matter, `memory` for names and objects, `flow` for stages, `compare` for two ways of doing something, and `terminal` for commands. Add a new kind to `tools/visuals.py` when none fits, such as trees, graphs or call timelines.
 
 ## Files and names
 
 | Material | Location |
 |---|---|
 | Student notes | `modules/S03/S03-L02-title.md` |
-| Instructor script | `instructor-scripts/S03/S03-L02-title.md` |
-| Slides | `presentations/S03/S03-L02-title.pptx` |
-| Diagrams and animations | `diagrams/S03/S03-L02-V1-title.svg` or `.html` |
+| Slides and narration (source) | `instructor-scripts/S03/S03-L02-title.md` |
+| Slides (rendered) | `presentations/S03/S03-L02-title.html` |
+| Visual specifications | `diagrams/S03/S03-L02-title.yaml` |
+| Visuals (rendered) | `diagrams/S03/S03-L02-V1.svg` or `.html` |
 | Demo code | `source-code/S03/S03-L02-title/` |
 | Exercise and solution | `exercises/S03/S03-L02-title/`, `solutions/S03/S03-L02-title/` |
 | Challenge and solution | `exercises/challenges/CH01-title/`, `solutions/challenges/CH01-title/` |

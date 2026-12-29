@@ -1,5 +1,3 @@
-# Diagrams and animations
+# Diagrams and demos
 
-SVG diagrams and self-contained HTML animations, named after the lecture and visual cue that use them.
-
-Nothing has been produced yet. See [PROGRESS.md](../PROGRESS.md).
+Each `.yaml` file specifies the visuals for one lecture. The SVG and HTML files beside it are rendered from it.

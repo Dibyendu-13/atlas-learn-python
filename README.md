@@ -1,17 +1,21 @@
 # The Complete Python Developer Bootcamp
 
-Production repository for a zero-to-professional Python course: scripts, code, exercises, projects and publishing material.
+A complete self-study Python course: lessons, slides with narration, interactive demos, exercises, quizzes and projects. No instructor needed.
 
-**Status:** planning is complete and lecture production has not started. See [PROGRESS.md](PROGRESS.md).
+**Status:** in production. See [PROGRESS.md](PROGRESS.md) for finished sections.
 
-## Start here
+## Study the course
+
+Open `site/index.html` in a browser. It works offline. If the folder is missing, run `uv run tools/bootcamp.py render all`.
+
+## Work on the course
 
 | Document | Use it to |
 |---|---|
 | [COURSE_PLAN.md](COURSE_PLAN.md) | See the curriculum, durations, projects, decisions and roadmap |
 | [STYLE_GUIDE.md](STYLE_GUIDE.md) | Write material that sounds and looks like one course |
 | [PROGRESS.md](PROGRESS.md) | Find out what is done and what comes next |
-| [templates/lecture](templates/lecture/README.md) | Understand the parts of a lecture |
+| [S01](modules/S01) and [templates](templates/lecture) | Understand the parts of a lecture |
 
 ## Commands
 
@@ -21,7 +25,8 @@ Install [uv](https://docs.astral.sh/uv/), then run these from this folder. uv in
 uv run tools/bootcamp.py validate       # check curriculum, totals and prerequisites
 uv run tools/bootcamp.py build          # regenerate documents after editing the data
 uv run tools/bootcamp.py new S01-L01    # create the files for a lecture
-uv run tools/bootcamp.py check S01-L01  # check a finished lecture
+uv run tools/bootcamp.py render S01     # build diagrams, slides and pages for a section
+uv run tools/bootcamp.py check S01      # check a lecture or a whole section
 uv run pytest                           # test the tool itself
 ```
 
@@ -30,13 +35,14 @@ uv run pytest                           # test the tool itself
 | Folder | Contents |
 |---|---|
 | `curriculum/` | Generated phase pages; the source data is in `curriculum/data/` |
-| `modules/` | Student reference notes |
-| `instructor-scripts/` | Narration and recording cues |
-| `presentations/`, `diagrams/` | Slides, illustrations and animations |
+| `site/` | The rendered course; built locally and not stored in Git |
+| `modules/` | Written lessons |
+| `instructor-scripts/` | Source for slides and narration |
+| `presentations/`, `diagrams/` | Rendered slides, diagrams and step-through demos |
 | `source-code/` | Finished code from live-coding lectures |
 | `exercises/`, `solutions/` | Practice and tested answers, including the coding challenges |
-| `quizzes/`, `practice-tests/` | Lecture quizzes and the two full tests |
+| `quizzes/`, `practice-tests/` | Knowledge checks, section quizzes and examinations |
 | `projects/`, `capstone-projects/` | 35 mini and intermediate projects, and 5 capstones |
-| `cheat-sheets/` | One-page downloads |
-| `publishing/` | Udemy landing page, promotional scripts and messages |
+| `cheat-sheets/` | Quick reference for each section |
+| `publishing/` | Product pages, promotional scripts and messages |
 | `templates/`, `tools/`, `tests/` | Lecture template, production tool and its tests |

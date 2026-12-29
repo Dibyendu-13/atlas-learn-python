@@ -1,0 +1,29 @@
+lecture: S01-L01
+questions:
+  - prompt: "You are about to run an example. What should you do first?"
+    options:
+      - text: "Read the explanation of the result so that you are not surprised"
+        why: "That removes the surprise, and the surprise is what shows you a gap in your understanding."
+      - text: "Say what you expect it to do"
+        correct: true
+        why: "A prediction turns each run into a test of your understanding."
+      - text: "Copy it into your notes"
+        why: "Notes help later, but copying does not test whether you understand it."
+  - prompt: "Priya can study 10 hours in a good week and 3 in a bad one. Which number should her plan use?"
+    options:
+      - text: "3 hours"
+        correct: true
+        why: "A plan that survives bad weeks keeps going. Extra hours in good weeks are a bonus."
+      - text: "10 hours"
+        why: "The plan would fail in the first ordinary week, and failed plans are easy to abandon."
+      - text: "6.5 hours, the average"
+        why: "It still fails in every bad week, and those are when people stop."
+  - prompt: "You followed a demonstration and understood all of it. What does that show?"
+    options:
+      - text: "You can now write similar code yourself"
+        why: "Following and producing are different skills. Only trying shows whether you can do it."
+      - text: "You can skip the exercise"
+        why: "The exercise is where understanding becomes ability."
+      - text: "The explanation made sense, but you have not yet tested your own skill"
+        correct: true
+        why: "Recognition comes before ability. Practice closes the gap."

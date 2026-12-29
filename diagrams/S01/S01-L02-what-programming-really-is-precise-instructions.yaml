@@ -1,0 +1,19 @@
+- id: V1
+  kind: flow
+  title: "The shape of almost every program"
+  alt: "Three boxes joined by arrows: input, such as a location, goes to processing, which looks up a forecast, and then to output, which shows a cloud picture."
+  nodes:
+    - {label: "Input", sub: "what the program receives, such as your location"}
+    - {label: "Processing", sub: "the exact steps, such as looking up the forecast", color: yellow}
+    - {label: "Output", sub: "what comes out, such as a picture of a cloud", color: green}
+- id: V2
+  kind: trace
+  title: "Step through the ticket program"
+  alt: "Six lines of code run one at a time. The total becomes 60, then drops to 50 because five tickets qualify for the discount."
+  code: |
+    tickets = 5
+    price = 12
+    total = tickets * price
+    if tickets >= 4:
+        total = total - 10
+    print(total)

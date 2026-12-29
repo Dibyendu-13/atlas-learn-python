@@ -1,0 +1,29 @@
+lecture: S01-L03
+questions:
+  - prompt: "Which project is the weakest fit for Python?"
+    options:
+      - text: "Code that must run directly inside every visitor's web browser"
+        correct: true
+        why: "Browsers run JavaScript directly, so Python is an awkward choice there."
+      - text: "Sorting 5,000 invoices into folders by customer"
+        why: "Automating work with files is one of Python's strengths."
+      - text: "Finding patterns in two years of sales records"
+        why: "Data analysis is a very common use of Python."
+  - prompt: "A Python program spends 9 of its 10 seconds waiting for a website to reply. What would rewriting it in a faster language do?"
+    options:
+      - text: "Make it about ten times faster"
+        why: "Only the one second of processing could improve. The waiting would stay the same."
+      - text: "Improve it only slightly"
+        correct: true
+        why: "The language affects at most the one second of processing, not the nine seconds of waiting."
+      - text: "Make the website reply sooner"
+        why: "The website does not know or care which language asked the question."
+  - prompt: "A friend says, \"Language X is better than Python.\" What is the most useful reply?"
+    options:
+      - text: "\"Python is more popular, so it must be better.\""
+        why: "Popularity does not tell you whether a tool suits a particular job."
+      - text: "\"Then I should switch before I learn too much Python.\""
+        why: "Most of what you learn first carries over, and frequent switching costs more than it saves."
+      - text: "\"Better for which job?\""
+        correct: true
+        why: "Languages have different strengths, so the comparison needs a purpose."

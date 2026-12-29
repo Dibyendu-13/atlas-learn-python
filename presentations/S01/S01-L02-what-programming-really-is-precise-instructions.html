@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S01-L02 What programming really is: precise instructions</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>What programming really is: precise instructions</h1><div class="screen"><p>Saying exactly what you mean</p>
+</div></section><section class="slide"><h1>The listener with no common sense</h1><div class="screen"><ul>
+<li>Follows every word <strong>literally</strong></li>
+<li>Never guesses what you meant</li>
+<li>Never gets tired or bored</li>
+</ul>
+</div></section><section class="slide"><h1>Every program has this shape</h1><div class="screen"><img src="../../diagrams/S01/S01-L02-V1.svg" alt="Three boxes joined by arrows: input, such as a location, goes to processing, which looks up a forecast, and then to output, which shows a cloud picture."></div></section><section class="slide"><h1>Three building blocks</h1><div class="screen"><ul>
+<li><strong>Sequence:</strong> boil water, then add the tea</li>
+<li><strong>Decision:</strong> if it's raining, take an umbrella</li>
+<li><strong>Repetition:</strong> stir until the sugar dissolves</li>
+</ul>
+</div></section><section class="slide"><h1>Your first look at real code</h1><div class="screen"><pre><code class="language-python"><span class="n">tickets</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="n">price</span> <span class="o">=</span> <span class="mi">12</span>
+<span class="n">total</span> <span class="o">=</span> <span class="n">tickets</span> <span class="o">*</span> <span class="n">price</span>
+<span class="k">if</span> <span class="n">tickets</span> <span class="o">&gt;=</span> <span class="mi">4</span><span class="p">:</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">-</span> <span class="mi">10</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>
+</code></pre>
+</div></section><section class="slide"><h1>Watch it run</h1><div class="screen"><iframe src="../../diagrams/S01/S01-L02-V2.html" title="Six lines of code run one at a time. The total becomes 60, then drops to 50 because five tickets qualify for the discount."></iframe></div></section><section class="slide"><h1>When it goes wrong</h1><div class="screen"><blockquote>
+<p>&quot;Give a discount for big orders.&quot;</p>
+</blockquote>
+<ul>
+<li>How big?</li>
+<li>How much?</li>
+<li>Before or after tax?</li>
+</ul>
+</div></section><section class="slide"><h1>Your turn</h1><div class="screen"><p><strong>In:</strong> what comes in?</p>
+<p><strong>Out:</strong> what should come out?</p>
+<p><strong>Steps:</strong> how do you get from one to the other?</p>
+</div></section><div class="speech"><div class="words" hidden><p>Here's a small challenge. Tell someone how to make a jam sandwich. Easy, right? Take two slices of bread. Put jam on the bread. Put the slices together. Done.</p>
+<p>Now imagine the listener has never seen a sandwich, and does precisely what you say. Nothing more. &quot;Put jam on the bread.&quot; So they pick up the jar, still closed, and place it on top of the loaf.</p>
+<p>And they're right! That's what you said.</p>
+</div><div class="words" hidden><p>That listener is a computer. It has no common sense at all. It can't tell that you obviously meant to open the jar. But it has some wonderful qualities too. It never gets bored. It never skips a step because it's Friday afternoon. Give it good instructions, and it will follow them a million times without a complaint.</p>
+<p>So programming isn't mainly about math, and it isn't about typing fast. It's about being precise. It's noticing the gaps that a human would fill in without thinking. And you can already do that. You just did it with the jam jar.</p>
+</div><div class="words" hidden><p>Let's put some structure on this. Nearly every program you've ever used has the same shape. Something goes in. Something happens to it. Something comes out.</p>
+<p>Think of a washing machine. Clothes go in, and you pick a setting. It follows a fixed series of steps. Clean clothes come out. A weather app is the same. Your location goes in, it looks up a forecast, and a little picture of a cloud comes out.</p>
+<p>Where does the washing machine comparison fall apart? A washing machine does one job forever. A computer does whatever job its program describes. Change the instructions, and the same machine becomes a calculator, or a game, or a bank.</p>
+</div><div class="words" hidden><p>So what goes in the middle, in that processing step? Surprisingly few things. There's sequence: do this, then do that. There's decision: if something's true, do one thing, otherwise do another. And there's repetition: keep doing this until something changes.</p>
+<p>Making tea has all three. You boil the water and then pour it, and the order matters. If someone wants milk, you add some, and if they don't, you leave it out. And you keep stirring until the sugar's gone. You've been running programs in your kitchen for years. You just never had to write one down.</p>
+<p>That's it. Three building blocks. Everything you'll build in this course, right up to the AI projects, is a combination of those three.</p>
+</div><div class="words" hidden><p>Let's look at some real Python. You're not expected to know how to write this yet. Just try to read it, as if it were slightly odd English.</p>
+<p>There are five tickets, and each costs twelve. The total is tickets times price. Then there's a decision. If there are at least four tickets, take ten off the total. Finally, print means show it on the screen.</p>
+<p>So before we run it, what will it show? Work it out. Go on, pause if you need to.</p>
+</div><div class="words" hidden><p>Let's go one step at a time. Tickets is five. Price is twelve. The total becomes sixty. Now the question: is five at least four? Yes, it is, so we do the line underneath, and the total drops to fifty. And that's what appears.</p>
+<p>Now change it in your head. What if there were three tickets? The total would be thirty-six. Is three at least four? No. So the discount line is skipped completely, and thirty-six is the answer.</p>
+<p>You just traced a program. That's a real skill, and professional developers do it every day.</p>
+</div><div class="words" hidden><p>One more thing, because it'll save you a lot of frustration. When a program does something strange, the computer almost certainly did exactly what it was told. So the useful question isn't &quot;why is it broken?&quot; It's &quot;what did I actually say?&quot;</p>
+<p>It happens at work too. Someone asks for a discount on big orders. That sounds clear until you ask: how big? How much off? Before tax, or after? Asking those questions is programming, even though nobody's touched the keyboard.</p>
+</div><div class="words" hidden><p>In the exercise, you'll write exact instructions for an everyday task, and then try to break them. It's more fun than it sounds.</p>
+<p>Next up: with hundreds of programming languages out there, why are we choosing Python? And when would Python be the wrong choice?</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S01-L02 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

@@ -1,0 +1,22 @@
+- id: V1
+  kind: flow
+  title: "Every lesson has the same rhythm"
+  alt: "Five boxes in a row: read or watch, predict, run, practice, check. An arrow loops from the last back to the first for the next lesson."
+  loop: "next lesson"
+  nodes:
+    - {label: "Read", sub: "or watch the idea"}
+    - {label: "Predict", sub: "say what will happen", color: yellow}
+    - {label: "Run", sub: "compare with your guess"}
+    - {label: "Practice", sub: "without help"}
+    - {label: "Check", sub: "a few questions", color: green}
+- id: V2
+  kind: flow
+  direction: down
+  title: "Where the course goes"
+  alt: "Five stages from top to bottom: foundations, going deeper, applying Python, working professionally, and portfolio and career."
+  nodes:
+    - {label: "Foundations", sub: "Phases 1 and 2: from no code at all to organized programs that save files", color: yellow}
+    - {label: "Going deeper", sub: "Phases 3 and 4: how Python works inside, then algorithms"}
+    - {label: "Applying Python", sub: "Phases 5 to 9: automation, databases, web services, data and AI"}
+    - {label: "Professional", sub: "Phase 10: testing, Docker, automated delivery and security"}
+    - {label: "Portfolio", sub: "Five capstone projects, then career preparation", color: green}

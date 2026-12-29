@@ -1,0 +1,19 @@
+- id: V1
+  kind: flow
+  title: "What happens when you run a Python file"
+  alt: "Four boxes joined by arrows. Source code is the text you write. The grammar check reads the whole file. Bytecode is a set of compact instructions. The virtual machine carries them out."
+  nodes:
+    - {label: "Source code", sub: "the text you write in a .py file"}
+    - {label: "Grammar check", sub: "whole file is read; syntax errors stop here", color: yellow}
+    - {label: "Bytecode", sub: "compact instructions for the interpreter"}
+    - {label: "Virtual machine", sub: "carries them out; runtime errors stop here", color: green}
+- id: V2
+  kind: trace
+  title: "A runtime error stops the program"
+  alt: "Five lines of code. The first three run and a message is printed. Line 4 divides by zero and the program stops, so line 5 never runs."
+  code: |
+    cakes = 12
+    guests = 0
+    print("Sharing the cakes")
+    print(cakes / guests)
+    print("Enjoy")

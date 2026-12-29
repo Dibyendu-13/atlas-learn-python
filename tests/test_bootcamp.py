@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import bootcamp  # noqa: E402
+import visuals  # noqa: E402
 
 
 @pytest.fixture
@@ -45,40 +46,41 @@ def test_overlong_lecture_is_reported(course):
 
 def test_scaffold_never_overwrites_and_is_not_yet_complete(course, workspace):
     lecture = bootcamp.find_lecture(course, "S03-L01")
-    assert len(bootcamp.scaffold(course, lecture, workspace)) == 10
+    assert len(bootcamp.scaffold(course, lecture, workspace)) == 11
     assert bootcamp.scaffold(course, lecture, workspace) == []
     assert any("TODO" in p for p in bootcamp.check_lecture(lecture, workspace))
 
 
-def finish(lecture, root):
-    """Fill a scaffolded lecture with the minimum content that should pass."""
-    files = bootcamp.lecture_files(lecture, root)
-    for name, path in files.items():
-        path.write_text(path.read_text(encoding="utf-8").replace("TODO", "done"), encoding="utf-8")
-        if name == "script.md":
-            words = "word " * (lecture["minutes"] * bootcamp.PACE[lecture["kind"]] - 80)
-            text = path.read_text(encoding="utf-8")
-            path.write_text(text.replace("### Hook\n", f"### Hook\n\n{words}\n"), encoding="utf-8")
+def test_lesson_code_is_run_and_compared():
+    good = "```python\nprint(2 + 2)\n```\n```output\n4\n```\n"
+    assert bootcamp.check_code_blocks(good, "x.md") == []
+    assert "really prints" in bootcamp.check_code_blocks(good.replace("4\n", "5\n"), "x.md")[0]
+    session = "```pycon\n>>> 1 + 1\n3\n```\n"
+    assert "interactive example is wrong" in bootcamp.check_code_blocks(session, "x.md")[0]
+
+
+def test_trace_records_each_line_and_the_error():
+    steps = visuals.record_trace("a = 1\nprint(a)\na / 0\n", [])
+    assert [step["line"] for step in steps] == [1, 2, 3, 0]
+    assert steps[-1]["note"].startswith("ZeroDivisionError")
+    assert steps[2]["output"] == "1\n"
+
+
+def test_quiz_must_have_one_correct_option_and_varied_positions(tmp_path):
+    path = tmp_path / "quiz.yaml"
     option = "{text: a, why: b}, {text: c, why: d}, {text: e, correct: true, why: f}"
-    question = f"  - {{prompt: q, options: [{option}]}}\n"
-    files["quiz.yaml"].write_text("questions:\n" + question * 3, encoding="utf-8")
-    files["main.py"].write_text('print("hello")\n', encoding="utf-8")
-    files["expected_output.txt"].write_text("hello\n", encoding="utf-8")
-    files["test_solution.py"].write_text("def test_ok():\n    assert True\n", encoding="utf-8")
-    return files
-
-
-def test_finished_lecture_passes_then_wrong_output_fails(course, workspace):
-    lecture = bootcamp.find_lecture(course, "S03-L01")
-    bootcamp.scaffold(course, lecture, workspace)
-    files = finish(lecture, workspace)
-    assert bootcamp.check_lecture(lecture, workspace) == []
-    files["expected_output.txt"].write_text("goodbye\n", encoding="utf-8")
-    assert bootcamp.check_lecture(lecture, workspace) == [
-        "main.py output differs from expected_output.txt"
+    path.write_text("questions:\n" + f"  - {{prompt: q, options: [{option}]}}\n" * 3, "utf-8")
+    assert bootcamp.check_quiz(path) == [
+        "quiz.yaml always has the correct answer in the same position"
     ]
 
 
-def test_narration_count_ignores_cues_and_code():
-    script = "## Narration\n### Hook\nHello there\n> CODE: run\n```python\nx = 1\n```\n## Next\nno"
-    assert bootcamp.narration_words(script) == 2
+def test_finished_section_passes(course):
+    assert bootcamp.check_section(bootcamp.find_section(course, "S01")) == []
+
+
+def test_wrong_program_output_is_reported(course):
+    lecture = bootcamp.find_lecture(course, "S01-L02")
+    files = bootcamp.lecture_files(lecture)
+    lesson = files["notes.md"].read_text(encoding="utf-8").replace("\n36\n", "\n37\n", 1)
+    assert bootcamp.check_code_blocks(lesson, "notes.md")

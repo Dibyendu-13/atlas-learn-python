@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S01-L03 Why Python, and where it is used</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>Why Python, and where it is used</h1><div class="screen"><p>Choosing a tool, not a winner</p>
+</div></section><section class="slide"><h1>Python is a van</h1><div class="screen"><ul>
+<li><strong>Bicycle:</strong> small, light, goes anywhere</li>
+<li><strong>Racing car:</strong> as fast as possible</li>
+<li><strong>Van:</strong> easy to drive, carries almost anything</li>
+</ul>
+</div></section><section class="slide"><h1>You can already read it</h1><div class="screen"><pre><code class="language-python"><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Lena"</span><span class="p">,</span> <span class="s2">"Omar"</span><span class="p">,</span> <span class="s2">"Yuki"</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+</code></pre>
+</div></section><section class="slide"><h1>Where it fits, and where it doesn&#x27;t</h1><div class="screen"><img src="../../diagrams/S01/S01-L03-V1.svg" alt="Two columns. Python fits automation, web services, data and AI, and connecting systems. Consider something else for code inside a web page, tiny devices, strict real-time control and apps tied to one phone platform."></div></section><section class="slide"><h1>&quot;But isn&#x27;t Python slow?&quot;</h1><div class="screen"><ul>
+<li>Many programs mostly <strong>wait</strong></li>
+<li>Fast libraries do the <strong>heavy lifting</strong></li>
+<li>When speed matters: <strong>measure</strong>, don't guess</li>
+</ul>
+</div></section><section class="slide"><h1>Your ideas will travel</h1><div class="screen"><p>Decisions · Repetition · Functions · Data</p>
+<p><strong>Learn them once, use them in any language</strong></p>
+</div></section><div class="speech"><div class="words" hidden><p>If you ask the internet which programming language to learn first, you won't get an answer. You'll get an argument. People feel strongly about this. And beginners can lose weeks choosing a language when they could have been learning one.</p>
+<p>So let's skip the argument and ask a better question. What does Python make easy, and what does it make hard?</p>
+</div><div class="words" hidden><p>Think about vehicles. A bicycle, a racing car and a van are all good. None of them is the best. It depends what you're carrying and where you're going.</p>
+<p>Python's the van. It's comfortable, it carries nearly anything, and it gets most jobs done without fuss. It won't win a race. But here's where the comparison breaks down. Python can borrow parts from faster languages. So quite often there's a racing engine hidden inside the van, and you never have to touch it.</p>
+</div><div class="words" hidden><p>Here's a complete Python program. Have a guess at what it does.</p>
+<p>There's a list of three names. For each name in that list, it prints &quot;Hello&quot;, and then the name. So we get hello Lena, hello Omar, hello Yuki. You could read that before anyone taught you how. That's a big part of why Python is such a good first language. There's very little decoration, so your attention goes to the idea and not the punctuation.</p>
+<p>It also comes with a huge toolbox, called the standard library, for things like dates, files and email. And beyond that, other people share thousands more tools. By the way, the name comes from Monty Python, the comedy group. Not the snake.</p>
+</div><div class="words" hidden><p>So where does Python shine? Automating boring work with files and reports. Running the part of a website you don't see, behind the scenes. Analyzing data. Machine learning and AI. And acting as the glue between other systems.</p>
+<p>Where would you choose something else? If the code has to run inside a web page, that's JavaScript's home. If it's a tiny sensor with hardly any memory, you'd probably use C or Rust. If it's controlling the brakes in a car, you need guaranteed timing, and that's a very different kind of engineering.</p>
+<p>And sometimes you don't need a program at all. If you want to add up forty numbers once, open a spreadsheet and get on with your day.</p>
+</div><div class="words" hidden><p>You'll hear this one a lot, so let's deal with it fairly. For raw calculation, yes, Python is usually slower than something like C.</p>
+<p>But think about what most programs actually do. They wait. They wait for a website to answer, or a database, or a person to click a button. A faster language doesn't make the website answer sooner. And when there really is heavy calculation, Python usually hands it to a library that was written in one of those faster languages.</p>
+<p>So speed is sometimes a real problem, and later in the course you'll learn to measure it. It just isn't a reason to avoid starting.</p>
+</div><div class="words" hidden><p>One last worry to put to rest. What if you choose Python, and later you need something different?</p>
+<p>Then you'll be fine. Decisions, repetition, functions, organizing data: those ideas exist in almost every language. The first language teaches you to program. The second mostly teaches you new spelling. The only real mistake is switching every three weeks and never getting past the beginning.</p>
+<p>In the exercise you'll match some jobs to tools and defend your choices. After that, we'll follow a line of Python on its journey from your screen all the way down to the machine.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S01-L03 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

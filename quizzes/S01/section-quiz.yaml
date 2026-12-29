@@ -1,0 +1,52 @@
+section: S01
+questions:
+  - prompt: "A music app suggests a song because you listened to similar ones. What is the **output**?"
+    options:
+      - {text: "Your listening history", why: "That is the input."}
+      - {text: "The suggested song", correct: true, why: "It is what comes out for the user."}
+      - {text: "Comparing songs with your history", why: "That is the processing."}
+  - prompt: "Which list names the three building blocks of a program?"
+    options:
+      - {text: "Sequence, decision, repetition", correct: true, why: "Every program in this course is a combination of these."}
+      - {text: "Input, processing, output", why: "That is the overall shape of a program, not its building blocks."}
+      - {text: "Source code, bytecode, machine code", why: "Those are forms a program takes on its way to being run."}
+  - prompt: "What does this show?\n\n```python\ntickets = 3\nprice = 10\ntotal = tickets * price\nif tickets >= 4:\n    total = total - 10\nprint(total)\n```"
+    options:
+      - {text: "`20`", why: "The discount needs at least 4 tickets, and there are 3."}
+      - {text: "Nothing", why: "`print` is outside the decision, so it always runs."}
+      - {text: "`30`", correct: true, why: "3 × 10 is 30. The condition is false, so the discount line is skipped."}
+  - prompt: "Which task is the best reason to write a Python program?"
+    options:
+      - {text: "Splitting one restaurant bill tonight", why: "A calculator is quicker for a one-off."}
+      - {text: "Combining 50 sales files every Monday", correct: true, why: "It is repeated, follows rules and involves files."}
+      - {text: "Making a web page button glow when touched", why: "That runs in the browser, where JavaScript and CSS belong."}
+  - prompt: "A file has a runtime error on line 6 and valid grammar throughout. What has happened when the error appears?"
+    options:
+      - {text: "Nothing has run", why: "That describes a syntax error."}
+      - {text: "All the lines have run except line 6", why: "The program stops at line 6, so later lines never run."}
+      - {text: "The lines before line 6 have already taken effect", correct: true, why: "Execution reached line 6, so earlier results are already done."}
+  - prompt: "What does Python do immediately after confirming that a file's grammar is valid?"
+    options:
+      - {text: "Translates it into bytecode", correct: true, why: "The virtual machine then carries out that bytecode."}
+      - {text: "Sends the source text to the processor", why: "The processor cannot read Python source."}
+      - {text: "Checks that the answers will be correct", why: "Python cannot know which answers you intended."}
+  - prompt: "You find a folder called `__pycache__` beside your files. What should you do?"
+    options:
+      - {text: "Edit the files inside to speed up your program", why: "They hold bytecode, which is not meant to be edited."}
+      - {text: "Ignore it", correct: true, why: "It holds saved bytecode. Python recreates it when needed."}
+      - {text: "Reinstall Python, because something is damaged", why: "The folder is normal."}
+  - prompt: "A program that should *subtract* a refund adds it. It runs without any message. Who or what can detect this?"
+    options:
+      - {text: "The grammar check", why: "`+` is valid grammar."}
+      - {text: "The virtual machine", why: "Adding is a perfectly possible instruction."}
+      - {text: "Someone comparing the result with a known answer", correct: true, why: "Logic errors are only visible to someone who knows what should happen."}
+  - prompt: "You expected 50 and got 500. The first half of the program gives the right values. Where do you look next?"
+    options:
+      - {text: "In the second half", correct: true, why: "You have ruled out the first half, so the cause comes later."}
+      - {text: "In the first half again, to be sure", why: "You already have evidence that it is right."}
+      - {text: "In Python itself", why: "Bugs in Python are possible but very rare. Suspect your own code first."}
+  - prompt: "Which question is most likely to get a quick, useful answer?"
+    options:
+      - {text: "\"Why is Python so confusing?\"", why: "It gives no problem to solve."}
+      - {text: "\"I expected 12 and got 7 on line 3. The inputs are 3 and 4. What is wrong with my sum?\"", correct: true, why: "It gives the goal, the evidence and the place."}
+      - {text: "\"Here are my 200 lines. Can you find the bug?\"", why: "The reader has to discover what is wrong before helping."}

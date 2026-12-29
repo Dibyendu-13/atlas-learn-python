@@ -1,0 +1,19 @@
+- id: V1
+  kind: compare
+  title: "Match the tool to the job"
+  alt: "Two columns. Python fits automation, web services, data and AI, and connecting systems. Consider something else for code inside a web page, tiny devices, strict real-time control and apps tied to one phone platform."
+  columns:
+    - title: "Python fits well"
+      color: green
+      items:
+        - "Automating files, documents and reports"
+        - "Web services behind sites and apps"
+        - "Data analysis, machine learning and AI"
+        - "Connecting different systems together"
+    - title: "Consider something else"
+      color: yellow
+      items:
+        - "Code that runs inside a web page"
+        - "Tiny devices with very little memory"
+        - "Control systems with guaranteed timing"
+        - "Apps built closely around one phone platform"

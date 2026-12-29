@@ -2,7 +2,9 @@
 
 **The Complete Python Developer Bootcamp: Zero to Professional**
 
-For absolute beginners, college students, career switchers and working developers. No programming knowledge is assumed. Learners build from the first section and finish with five portfolio systems.
+A standalone, self-study product for absolute beginners, college students, career switchers and working developers. No programming knowledge is assumed, and no human instructor is needed. It can be used from this folder or delivered through our own learning platform.
+
+Learners build from the first section and finish with five portfolio systems. Established commercial courses are the quality benchmark; this course is not tied to any marketplace.
 
 The curriculum lives in `curriculum/data/*.yaml`. The tables between `BEGIN` and `END` markers, and every `curriculum/*.md` page, are generated from it. Edit the data, then run `uv run tools/bootcamp.py build`.
 
@@ -26,7 +28,7 @@ The curriculum lives in `curriculum/data/*.yaml`. The tables between `BEGIN` and
 | **Total** | **81** | **538** | **92h 46m** |
 <!-- END PHASES -->
 
-Durations are planning estimates for finished video. The brief allows 70–100 hours, so there is room for recordings to run long. Exercises, quizzes, challenges and practice tests are extra learning time and are not counted.
+Durations estimate the slides with narration. Reading, exercises, quizzes, challenges, projects and examinations are extra learning time and are not counted.
 
 Each phase page lists every section and lecture with its duration, outcome and prerequisites.
 
@@ -42,6 +44,9 @@ Each phase page lists every section and lecture with its duration, outcome and p
 | AI lectures run on an offline mock provider | Nobody needs a paid key to finish. Real providers sit behind the same interface. |
 | Payments use a mock gateway | The capstone teaches the payment states and webhooks without real money or credentials. |
 | Email and scraping use local practice targets | Lessons keep working, and no real site or person is affected. |
+| One written source per material, rendered by tools | Slides, diagrams, step-through demos, cheat sheets and the site are generated, so they stay consistent and can be restyled at once. |
+| Slides and lessons are offline HTML | They work without an account, a network or a special program, and move easily to a learning platform. The slides can read the narration aloud. |
+| Step-through demos are recorded from real runs | A demo cannot show something that Python does not do. |
 
 ## Where the order differs from the brief
 
@@ -134,47 +139,69 @@ The techniques are standard, so the originality is in the scenarios, wording, ex
 
 Word counts use the pace per lecture type set in `tools/bootcamp.py`. The script figure alone is several full-length books, so production happens in the batches below, and each batch must be finished before the next begins.
 
+## What each lecture contains
+
+| Requirement | Where it lives |
+|---|---|
+| Written lesson, explanation, examples and analogies | `modules/`: In one minute, The problem, The idea, See it work |
+| Presentation slides and complete narration | Written in `instructor-scripts/`, rendered to `presentations/` |
+| Executable code and expected output | `source-code/`, plus examples in the lesson that are run by the checker |
+| Diagrams and illustrations | Specified in `diagrams/*.yaml`, rendered beside it |
+| Interactive demonstration specification | Lesson: Try it interactively, with a step-through demo where execution matters |
+| Common mistakes and debugging | Lesson: Common mistakes |
+| Exercises of increasing difficulty, and solutions | `exercises/` and `solutions/`: warm-up, main, stretch |
+| Knowledge check | `quizzes/` |
+| Downloadable reference | Lesson: Quick reference, collected into `cheat-sheets/` |
+| Interview questions and industry use | Lesson: Interview questions, In industry |
+
+## Assessment plan
+
+| Assessment | Planned | Location | When |
+|---|---:|---|---|
+| Lecture knowledge check | 538 | `quizzes/S01/S01-L01-title.yaml` | Every lecture |
+| Section quiz, 10 or more questions | 81 | `quizzes/S01/section-quiz.yaml` | End of each section |
+| Debugging challenge or coding assignment, with rubric | 1 or more in each section that has code | `exercises/S03/assessment-*/` | End of each section |
+| Phase examination: questions plus timed coding | 12 | `practice-tests/phase-01/` | End of each phase |
+| Project assessment with rubric | 40 | Beside each project | With each project |
+| Comprehensive final examination | 2 | `practice-tests/final-*/` | End of the course |
+| Python interview practice test | 4 | `practice-tests/interview-*/` | Phase 11 |
+
+The pass mark is 70%. Every question explains every option, and every practical assessment has a rubric and a tested solution.
+
 ## Production roadmap
+
+Work continues from batch to batch without approval stops. Each batch is committed when its checks pass.
 
 | Batch | Scope | Finished when |
 |---|---|---|
 | 0 | Curriculum, plans, template, tools | `validate` and `pytest` pass |
-| A | Pilot: S01–S03 | The instructor approves voice, pace, slide design and depth after recording one lecture |
-| B | Rest of Phase 1: S04–S10 | A person with no coding background completes M01 unaided |
-| C | Phase 2: S11–S20, practice test 1 | All four Phase 2 projects run from a clean checkout |
-| D | Phase 3: S21–S30 | Concurrency timings are reproduced on two machines |
-| E | Phase 4: S31–S39, all challenges | Every reference solution passes its tests |
-| F | Phase 5: S40–S45 | Every automation runs against local targets only |
-| G | Phase 6: S46–S50 | Migrations run up and down on an empty and a filled database |
-| H | Phase 7: S51–S57 | Security review of all four backends is complete |
-| I | Phase 8: S58–S63 | Notebooks run top to bottom; data licenses are recorded |
-| J | Phase 9: S64–S69 | Everything runs offline with the mock provider |
-| K | Phase 10: S70–S74 | The CI pipeline passes on a fresh fork |
+| A | Quality benchmark: S01–S03 | Every lecture and section check passes, and rendered pages have been inspected |
+| B | Rest of Phase 1: S04–S10, phase examination | All six projects run from a clean checkout |
+| C | Phase 2: S11–S20, phase examination | All four Phase 2 projects run from a clean checkout |
+| D | Phase 3: S21–S30, phase examination | Concurrency timings are measured on 3.14 and 3.15 |
+| E | Phase 4: S31–S39, all challenges, phase examination | Every reference solution passes its tests |
+| F | Phase 5: S40–S45, phase examination | Every automation runs against local targets only |
+| G | Phase 6: S46–S50, phase examination | Migrations run up and down on an empty and a filled database |
+| H | Phase 7: S51–S57, phase examination | Security review of all four backends is complete |
+| I | Phase 8: S58–S63, phase examination | Notebooks run top to bottom; data licenses are recorded |
+| J | Phase 9: S64–S69, phase examination | Everything runs offline with the mock provider |
+| K | Phase 10: S70–S74, phase examination | The CI configuration passes locally |
 | L | Capstones: S75–S79 | Every item in the capstone checklist is ticked |
-| M | Phase 11: S80–S81 | Career claims are sourced and contain no income promises |
-| N | Udemy publishing pack, practice test 2, final audit | The landing page matches what the course contains |
+| M | Phase 11: S80–S81, interview tests, final examinations | Career claims are sourced and contain no income promises |
+| N | Product pages, thumbnails, welcome and completion messages, final audit | Descriptions match what the course contains |
 
 ### Steps for each section
 
-1. Read `PROGRESS.md`, `STYLE_GUIDE.md` and the section's entry in the curriculum.
-2. Check facts against current official documentation and record the links in each script.
-3. Scaffold with `new`, then write code and tests before the narration.
-4. Write narration, notes, exercises, solutions and quizzes, then slides and diagrams.
-5. Run `check` on every lecture, and run the examples on Python 3.14 and 3.15.
-6. Review: read scripts aloud, confirm nothing is used before it is taught, and look at every slide.
-7. Set statuses in `curriculum/data/status.yaml`, run `build`, and update the handoff in `PROGRESS.md`.
-8. **The instructor edits and approves.** Only then does a lecture become `human_reviewed` and ready to record.
+1. Read `PROGRESS.md`, `STYLE_GUIDE.md` and the section's entry in the curriculum. Use S01 as the example of finished quality.
+2. Check facts against current official documentation and record the links in each lesson.
+3. Write the code and tests first, then the lesson, slides, visuals, exercises, solutions and quizzes.
+4. Write the section quiz and practical assessment.
+5. Run `render`, then `check`, on Python 3.14 and 3.15.
+6. Open the rendered pages and look at every new visual.
+7. Review the section for accuracy, prerequisites and repetition, and fix what you find.
+8. Mark lectures `complete` in `curriculum/data/status.yaml`, run `build`, update `PROGRESS.md` and commit.
 
-## Udemy constraints
-
-Checked on 2026-12-29. Check again before publishing.
-
-| Constraint | Effect on this course |
-|---|---|
-| Udemy says courses overloaded with AI-generated content violate its policies and can be removed, and warns against unedited AI outlines, scripts and images ([teaching center](https://teach.udemy.com/publishing/high-quality-course-content-best-practices/)) | Step 8 above is mandatory. The instructor adds personal experience, corrects the scripts and records them. |
-| A regular course can hold at most two practice tests ([support](https://support.udemy.com/hc/articles/1500006547442)) | Test 1 follows Phase 2 and test 2 closes the course. Further tests would need a separate practice-test course of up to six. |
-| Titles are limited to 60 characters and subtitles to 120 ([teaching center](https://teach.udemy.com/clp-checklist-1-titles-subtitles-and-overall-tips/)) | The working title is exactly 60. |
-| Titles, subtitles and descriptions cannot promise income ([support](https://support.udemy.com/hc/articles/229232467)) | Career lectures and marketing describe skills, not earnings. |
+After each phase, audit terminology, analogies and prerequisites across all finished sections.
 
 ## Technology versions
 
@@ -196,7 +223,7 @@ These versions resolved together from prebuilt packages on Linux on 2026-12-29. 
 | Risk | Response |
 |---|---|
 | Fast-moving AI libraries change before launch | Produce Phase 9 late, teach the raw technique before the framework, and isolate providers behind one interface |
-| 90-plus hours is slow to finish and to update | Each phase stands alone, so the course can launch early with only the finished phases advertised |
+| The course is slow to finish and to update | Each phase stands alone, and materials are rebuilt from small sources |
 | Beginners drop out during setup | S02 starts in a browser, and each operating system has its own lecture |
-| Scripts sound written rather than spoken | The pilot batch exists to settle the voice before volume production |
+| Volume lowers quality | S01–S03 set the standard, checks run on every lecture, and each phase ends with an audit |
 | A dependency breaks a lesson after launch | Versions are pinned per project and re-tested before each course update |

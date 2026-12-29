@@ -1,0 +1,29 @@
+lecture: S01-L04
+questions:
+  - prompt: "A 10-line file is missing a bracket on line 10. How many lines run?"
+    options:
+      - text: "9"
+        why: "That would be true for a runtime error on line 10. Grammar is checked before anything runs."
+      - text: "10"
+        why: "Python cannot run a file whose grammar is not valid."
+      - text: "0"
+        correct: true
+        why: "The whole file is checked first, so a syntax error stops it before line 1."
+  - prompt: "What is bytecode?"
+    options:
+      - text: "Compact instructions that Python's virtual machine carries out"
+        correct: true
+        why: "Python translates your source into bytecode, and then executes it."
+      - text: "The instructions your processor runs directly"
+        why: "That is machine code. Bytecode is meant for the interpreter."
+      - text: "The text you write in a `.py` file"
+        why: "That is source code. Bytecode is made from it."
+  - prompt: "A program should print a 10% discount on 200 as 180. It prints 190 and finishes normally. What kind of mistake is it?"
+    options:
+      - text: "A syntax error"
+        why: "The program ran, so its grammar was valid."
+      - text: "A logic error"
+        correct: true
+        why: "It follows its instructions perfectly, but the instructions are wrong."
+      - text: "A runtime error"
+        why: "A runtime error would have stopped the program with a message."

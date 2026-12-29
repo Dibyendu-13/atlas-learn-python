@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S01-L05 How to learn to code without getting stuck</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>How to learn to code without getting stuck</h1><div class="screen"><p>Or rather: how to get <strong>unstuck</strong></p>
+</div></section><section class="slide"><h1>Think about a broken lamp</h1><div class="screen"><ul>
+<li>Is it plugged in?</li>
+<li>Does another bulb work?</li>
+<li>Does another socket work?</li>
+</ul>
+<p><strong>Each test rules something out</strong></p>
+</div></section><section class="slide"><h1>The routine</h1><div class="screen"><img src="../../diagrams/S01/S01-L05-V1.svg" alt="Five steps from top to bottom: read the message, say what you expected, make it smaller, change one thing, and ask precisely."></div></section><section class="slide"><h1>Watch the routine work</h1><div class="screen"><pre><code class="language-python"><span class="n">total</span> <span class="o">=</span> <span class="mi">70</span> <span class="o">+</span> <span class="mi">80</span> <span class="o">+</span> <span class="mi">90</span>
+<span class="n">average</span> <span class="o">=</span> <span class="n">total</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">average</span><span class="p">)</span>
+</code></pre>
+<p>Expected <strong>80</strong> · Got <strong>120.0</strong></p>
+</div></section><section class="slide"><h1>Ask a question people can answer</h1><div class="screen"><blockquote>
+<p>My code doesn't work. Help?</p>
+</blockquote>
+<blockquote>
+<p>I'm averaging 70, 80 and 90. I expected 80 and got 120.0. The total is right. What's wrong with the division?</p>
+</blockquote>
+</div></section><section class="slide"><h1>Use a timer</h1><div class="screen"><ol>
+<li><strong>15 minutes</strong> alone, using the routine</li>
+<li>One hint, then <strong>10 more</strong></li>
+<li>Solution, up to the <strong>first surprise</strong></li>
+<li>Again <strong>tomorrow</strong>, from an empty file</li>
+</ol>
+</div></section><div class="speech"><div class="words" hidden><p>It's going to happen, so let's talk about it now. You'll be forty minutes into an exercise. You've changed six things, and now there's a completely different error. You can't remember what the original code said. And a little voice tells you that everyone else finds this easy.</p>
+<p>That voice is wrong. Everybody who writes code gets stuck. People with twenty years of experience get stuck. They're just stuck on harder problems, and they've got a routine. So let's give you one.</p>
+</div><div class="words" hidden><p>If a lamp stops working, you don't rewire the house. You check the plug. You try another bulb. You try a different socket. Each little test rules something out, until there's only one explanation left.</p>
+<p>That's all debugging is. Small, cheap tests. The difference is that a lamp has about four parts, and a program can have thousands of lines. So we need a way to make the problem lamp-sized.</p>
+</div><div class="words" hidden><p>Five steps. One, read the message. Start with the last line, and read it as though somebody's trying to help you, because they are.</p>
+<p>Two, say what you expected. &quot;I expected this. Instead, I got that.&quot; If you can't finish the first sentence, you've learned something important. The problem isn't the code. You need to go back to the idea.</p>
+<p>Three, make it smaller. If ten lines fail, do the first five work? Cut away everything you don't need.</p>
+<p>Four, change one thing at a time. If you change three things and it works, you won't know why.</p>
+<p>And five, ask a precise question. By then you can explain the problem so clearly that you'll often answer it yourself, halfway through the sentence.</p>
+</div><div class="words" hidden><p>Let's try it. Sofia's averaging three test scores: seventy, eighty and ninety. She expects eighty. She gets a hundred and twenty.</p>
+<p>There's no error message, so it's a logic error. And look at the number. The average is higher than every single score. That can't be right, and it's a useful clue.</p>
+<p>Now make it smaller. Is the total right? Seventy, eighty and ninety make two hundred and forty. Good. So the first line's innocent, and the trouble must come after it. That leaves one line. And there it is: three scores, divided by two. She changes that two to a three, runs it, and gets eighty.</p>
+<p>She didn't stare at the whole program and hope. She proved half of it was fine, and looked at the other half.</p>
+</div><div class="words" hidden><p>Sometimes you'll still need help. Compare these two questions. &quot;My code doesn't work.&quot; Nobody can answer that. The second says what you're doing, what you expected, what you got, and what you've already checked. Somebody can answer that in ten seconds.</p>
+<p>The same goes for AI assistants. They're good at explaining errors, and sometimes they're confidently wrong. While you're learning, ask for a hint or an explanation, and not the finished answer.</p>
+</div><div class="words" hidden><p>How long should you struggle? Long enough to learn, and not so long that you hate it. Try this. Fifteen minutes on your own, with the routine. Then open one hint, and take ten more. If you're still stuck, read the solution, but only until you hit the first thing you didn't know. Then close it and finish by yourself.</p>
+<p>And the part that makes it stick: do the same exercise again tomorrow, starting from nothing.</p>
+<p>That's the end of section one. You know what a program is, how Python runs it, and what to do when it fights back. Next, we write some real Python, and you won't even need to install anything for the first one.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S01-L05 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

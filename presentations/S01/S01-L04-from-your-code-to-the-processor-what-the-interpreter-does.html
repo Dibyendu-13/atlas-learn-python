@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>S01-L04 From your code to the processor: what the interpreter does</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0F1724; color: #F4F7FB; font: 18px/1.65 Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+a { color: #5AA9E6; }
+code, pre { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: #182235; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+pre { background: #182235; border: 1px solid #33425C; border-radius: 8px; padding: 16px 20px;
+  overflow-x: auto; line-height: 1.5; font-size: 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; color: #F4F7FB; background: #182235; border: 1px solid #33425C;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #5AA9E6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #FFD343; outline-offset: 2px; }
+.k, .kn, .kc, .kd, .ow { color: #5AA9E6; } .s1, .s2, .sa, .se, .sd, .si { color: #5FD38D; }
+.c1, .cm { color: #A9B6C9; } .mi, .mf { color: #FFD343; } .nb, .nf { color: #C3B1F5; }
+.gt, .gr, .ne { color: #FF7B7B; } .gp { color: #A9B6C9; }
+
+html, body { height: 100%; overflow: hidden; }
+.deck { height: 100%; display: flex; flex-direction: column; }
+.slide { display: none; flex: 1; min-height: 0; padding: 4vh 6vw 2vh; overflow: auto; }
+.slide.on { display: flex; flex-direction: column; }
+.slide h1 { font-size: clamp(26px, 4.2vw, 60px); line-height: 1.15; margin: 0 0 3vh; }
+.slide .screen { font-size: clamp(18px, 2.3vw, 34px); line-height: 1.45; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: safe center; }
+.slide .screen li { margin-bottom: .5em; } .slide .screen li::marker { color: #FFD343; }
+.slide .screen img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+.slide .screen iframe { width: 100%; height: 64vh; border: 1px solid #33425C; border-radius: 10px; }
+.slide pre { font-size: clamp(15px, 1.9vw, 28px); }
+.slide.cover { justify-content: center; border-left: 1.2vw solid #FFD343; }
+.slide.cover p { color: #A9B6C9; } .slide.cover .screen { flex: 0 1 auto; }
+.speech { display: none; max-height: 28vh; overflow: auto; background: #182235;
+  border-top: 2px solid #5AA9E6; padding: 12px 6vw; font-size: 17px; }
+.said .speech { display: block; }
+.bar { display: flex; gap: 10px; align-items: center; padding: 10px 6vw; font-size: 16px; }
+.bar span { margin-left: auto; color: #A9B6C9; }
+@media print { html, body { overflow: visible; height: auto; } .bar, .speech { display: none; }
+  .slide { display: flex; height: 100vh; break-after: page; } }
+</style></head>
+<body><main class="deck"><section class="slide cover"><h1>From your code to the processor</h1><div class="screen"><p>What happens after you press Run?</p>
+</div></section><section class="slide"><h1>Your processor can&#x27;t read Python</h1><div class="screen"><p>You write <strong>Python</strong></p>
+<p>Your processor understands <strong>tiny numeric instructions</strong></p>
+<p>Something has to translate</p>
+</div></section><section class="slide"><h1>Four stages</h1><div class="screen"><img src="../../diagrams/S01/S01-L04-V1.svg" alt="Four boxes joined by arrows. Source code is the text you write. The grammar check reads the whole file. Bytecode is a set of compact instructions. The virtual machine carries them out."></div></section><section class="slide"><h1>Change it, run it</h1><div class="screen"><ul>
+<li>Edit the file, run it again, <strong>immediately</strong></li>
+<li>The same file runs on <strong>Windows, macOS and Linux</strong></li>
+<li>Some other languages build a separate program first</li>
+</ul>
+</div></section><section class="slide"><h1>The musician</h1><div class="screen"><ol>
+<li><strong>Glance</strong> over the whole page</li>
+<li>Unreadable? <strong>Refuse to start</strong></li>
+<li>Readable? <strong>Play</strong>, until something is impossible</li>
+</ol>
+</div></section><section class="slide"><h1>Solving the mystery</h1><div class="screen"><pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="s2">"Welcome"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Goodbye"</span>
+</code></pre>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="s2">"Welcome"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">10</span> <span class="o">/</span> <span class="mi">0</span><span class="p">)</span>
+</code></pre>
+</div></section><section class="slide"><h1>Watch it stop</h1><div class="screen"><iframe src="../../diagrams/S01/S01-L04-V2.html" title="Five lines of code. The first three run and a message is printed. Line 4 divides by zero and the program stops, so line 5 never runs."></iframe></div></section><section class="slide"><h1>The quiet kind of mistake</h1><div class="screen"><pre><code class="language-python"><span class="n">apples</span> <span class="o">=</span> <span class="mi">6</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Apples after eating one:"</span><span class="p">,</span> <span class="n">apples</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</code></pre>
+<p>Valid grammar. No crash. <strong>Wrong answer.</strong></p>
+</div></section><section class="slide"><h1>Three kinds of mistake</h1><div class="screen"><table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>When you find out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Syntax error</td>
+<td>Before it starts</td>
+</tr>
+<tr>
+<td>Runtime error</td>
+<td>When that line runs</td>
+</tr>
+<tr>
+<td>Logic error</td>
+<td>When someone checks</td>
+</tr>
+</tbody>
+</table>
+</div></section><div class="speech"><div class="words" hidden><p>Here's a small mystery. There are two programs. Each has one mistake, and both mistakes are on line two. Run the first, and you get an error and nothing else. Run the second, and it politely says &quot;Welcome&quot;, and then it crashes.</p>
+<p>Same line. Different behavior. Why did only one of them get to say hello? By the end of this lesson you'll know, and it'll make error messages a lot less mysterious.</p>
+</div><div class="words" hidden><p>Let's start with an awkward fact. The chip in your computer has no idea what Python is. It understands extremely small instructions, all stored as numbers. Move this. Add that. Compare these two.</p>
+<p>So when you run a Python program, something has to stand in the middle. That something is another program, called the interpreter. When people say &quot;install Python&quot;, the interpreter is the main thing they're installing.</p>
+</div><div class="words" hidden><p>Here's what it does. First there's your source code. That's just text in a file, and the file name ends in dot py.</p>
+<p>Next, the interpreter reads the entire file and checks the grammar. Are all the brackets closed? Is the punctuation where it should be? If something's wrong, it stops right here. Not one line has run.</p>
+<p>If the grammar's fine, it translates your code into something more compact, called bytecode. Think of bytecode as very short, simple instructions meant for the interpreter and not for you.</p>
+<p>And finally, a part of the interpreter called the virtual machine goes through that bytecode and actually does it, step by step.</p>
+</div><div class="words" hidden><p>You might hear people say that Python is an interpreted language, and that others, like C, are compiled. In C, you translate the whole program first. That gives you a separate file, made for one kind of machine, and you run that. In Python, the translation happens automatically, every time it's needed, and you hardly notice.</p>
+<p>What does that mean for you? Two nice things. You can change a line and run it again straight away. And the same file works on Windows, on a Mac and on Linux, as long as there's an interpreter there to read it.</p>
+</div><div class="words" hidden><p>Picture a musician with a new sheet of music. First they look over the whole page. If a corner's been torn off, they'll hand it back and won't play a note.</p>
+<p>If it's readable, they start. And maybe, half a page in, they reach a chord their instrument simply can't play. They've already performed the first half, and you heard it.</p>
+<p>The comparison isn't perfect. A good musician might improvise something. Python never improvises. It stops, and it tells you where.</p>
+</div><div class="words" hidden><p>Now look at our two programs. In the first, line two is missing its closing bracket. That's grammar. It's the torn page. Python noticed while reading, so it never started, and &quot;Welcome&quot; never appeared. We call that a syntax error.</p>
+<p>In the second, the grammar's perfect. You're allowed to write ten divided by zero. It just has no answer. So Python starts, it says &quot;Welcome&quot;, and only then does it reach the impossible part. That's a runtime error, and you'll also hear it called an exception.</p>
+<p>Let's watch that happen.</p>
+</div><div class="words" hidden><p>We set the number of cakes. We set the number of guests, which is zero. We print a message. And then we try to share the cakes among nobody. Stop. Look at the output: the message is there, because that line had already run. And the final line, &quot;Enjoy&quot;, never gets its turn.</p>
+</div><div class="words" hidden><p>There's one more kind, and it's the sneakiest. You have six apples, you eat one, and the program says you've got seven. The grammar's fine. Nothing crashed. But somebody typed plus when they meant minus.</p>
+<p>This is a logic error, and Python can't warn you, because it doesn't know what you wanted. So here's a habit worth building from day one. Work out the answer to a small example yourself, then compare. &quot;It ran&quot; and &quot;it's right&quot; are two different things.</p>
+</div><div class="words" hidden><p>So that's the full set. Syntax errors, before it starts. Runtime errors, when the line runs. Logic errors, when somebody checks. When something goes wrong, your first question can now be: which of the three is this?</p>
+<p>In the practice you'll sort some broken programs into those groups. Then, in the last lesson of this section, we'll talk about what to do when you're properly stuck.</p>
+</div></div><div class="bar"><button id="back">Back</button><button id="next">Next</button><button id="words">Transcript</button><button id="read">Read aloud</button><span>S01-L04 · <b id="count"></b></span></div></main><script>
+const slides = [...document.querySelectorAll('.slide')], speech = [...document.querySelectorAll('.words')];
+const byId = id => document.getElementById(id);
+let at = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+let reading = false;
+function speak() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if (!reading) return;
+  // Short pieces avoid a browser limit that silently cuts off long speech.
+  const parts = speech[at].textContent.match(/[^.!?]+[.!?]*\s*/g) || [];
+  parts.forEach((part, i) => {
+    const line = new SpeechSynthesisUtterance(part); line.lang = 'en-US';
+    if (i === parts.length - 1) line.onend = () => {
+      if (reading && at < slides.length - 1) go(at + 1); else toggle(false); };
+    speechSynthesis.speak(line); });
+}
+function toggle(on) { reading = on; byId('read').textContent = on ? 'Stop reading' : 'Read aloud'; speak(); }
+function go(to) {
+  at = Math.max(0, Math.min(slides.length - 1, to));
+  slides.forEach((s, i) => s.classList.toggle('on', i === at));
+  speech.forEach((s, i) => s.hidden = i !== at);
+  byId('count').textContent = `${at + 1} / ${slides.length}`;
+  byId('back').disabled = at === 0; byId('next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+  if (reading) speak();
+}
+byId('next').onclick = () => go(at + 1); byId('back').onclick = () => go(at - 1);
+byId('words').onclick = () => document.body.classList.toggle('said');
+byId('read').onclick = () => toggle(!reading);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(at + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) go(at - 1);
+  if (e.key === 'n') document.body.classList.toggle('said');
+});
+go(at);
+</script></body></html>

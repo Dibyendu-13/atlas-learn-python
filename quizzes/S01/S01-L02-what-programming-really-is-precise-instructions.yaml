@@ -1,0 +1,38 @@
+lecture: S01-L02
+questions:
+  - prompt: "A thermostat reads the room temperature and switches the heating on when it is below 19 degrees. What is the **input**?"
+    options:
+      - text: "Switching the heating on"
+        why: "That is the output: the effect the program has."
+      - text: "Comparing the temperature with 19"
+        why: "That is the processing: a decision made using the input."
+      - text: "The room temperature"
+        correct: true
+        why: "It arrives from outside, and the program uses it to decide."
+  - prompt: "What does this program show?\n\n```python\ntickets = 4\nprice = 10\ntotal = tickets * price\nif tickets >= 4:\n    total = total - 10\nprint(total)\n```"
+    options:
+      - text: "`40`"
+        why: "That would be right if 4 did not qualify, but `>=` means *at least*, so 4 does."
+      - text: "`30`"
+        correct: true
+        why: "4 × 10 is 40, and 4 is at least 4, so 10 is taken off."
+      - text: "`40`, then `30`"
+        why: "`print` runs once, at the end, so only the final total is shown."
+  - prompt: "Which instruction is precise enough for a computer?"
+    options:
+      - text: "Repeat 10 times: stir once clockwise"
+        correct: true
+        why: "It says what to do and exactly when to stop."
+      - text: "Stir until it looks right"
+        why: "\"Looks right\" relies on human judgment."
+      - text: "Stir for a while, then stop"
+        why: "\"A while\" has no exact meaning."
+  - prompt: "Your program gives a surprising answer. What is the most useful first question?"
+    options:
+      - text: "Has the computer made a mistake?"
+        why: "It is possible but extremely rare. Almost always it followed the instructions it was given."
+      - text: "Should I start again from the beginning?"
+        why: "You would lose the evidence and might repeat the same mistake."
+      - text: "What did my instructions actually say?"
+        correct: true
+        why: "The gap between what you meant and what you wrote is usually the bug."

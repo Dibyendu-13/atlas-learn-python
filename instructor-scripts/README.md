@@ -1,5 +1,3 @@
-# Instructor scripts
+# Slides and narration
 
-One recording script per lecture, grouped by section: `S01/S01-L01-title.md`.
-
-Nothing has been produced yet. See [PROGRESS.md](../PROGRESS.md).
+The source for each slide deck: what is on screen, and every word that is spoken.

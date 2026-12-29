@@ -1,5 +1,7 @@
-# Lecture production status. A lecture not listed here is "planned".
-# Allowed: drafted, validated, human_reviewed, recorded, published
-# Example:
-#   S01-L01: drafted
-{}
+# Set by the review step, never by a writer. A lecture not listed is "planned".
+# Allowed: drafted, complete
+S01-L01: complete
+S01-L02: complete
+S01-L03: complete
+S01-L04: complete
+S01-L05: complete

@@ -1,0 +1,11 @@
+- id: V1
+  kind: flow
+  direction: down
+  title: "The get-unstuck routine"
+  alt: "Five steps from top to bottom: read the message, say what you expected, make it smaller, change one thing, and ask precisely."
+  nodes:
+    - {label: "1. Read the message", sub: "Last line first. It usually names the problem and the line."}
+    - {label: "2. Say what you expected", sub: "\"I expected ... Instead, I got ...\""}
+    - {label: "3. Make it smaller", sub: "Cut away everything that is not needed to show the problem.", color: yellow}
+    - {label: "4. Change one thing", sub: "Run it. Look. Only then change something else."}
+    - {label: "5. Ask precisely", sub: "What you did, what you expected, what happened, what you ruled out.", color: green}

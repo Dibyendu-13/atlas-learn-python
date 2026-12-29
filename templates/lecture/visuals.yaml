@@ -1,0 +1,7 @@
+# Visuals for {{ID}}. Kinds and fields are described at the top of tools/visuals.py.
+- id: V1
+  kind: flow
+  title: "TODO"
+  alt: "TODO: what the picture shows, for someone who cannot see it"
+  nodes:
+    - {label: "TODO", sub: "TODO"}

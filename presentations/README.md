@@ -1,5 +1,3 @@
 # Presentations
 
-Slides per lecture, using the visual identity in the style guide: `S01/S01-L01-title.pptx`.
-
-Nothing has been produced yet. See [PROGRESS.md](../PROGRESS.md).
+Rendered slides. Open one in a browser: arrow keys move, N shows the transcript, and Read aloud speaks the narration. Do not edit; change `instructor-scripts/` instead.
