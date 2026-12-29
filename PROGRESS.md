@@ -8,7 +8,7 @@ Read this first when resuming work. Update it at the end of every session.
 - **Finished:** Batch 0 (planning and tools) and Batch A, the quality benchmark: S01, S02 and S03. That is 23 of 538 lectures, with section quizzes and three practical assessments.
 - **Next action:** Batch B, starting with S04, then S05 to S10, the six Phase 1 projects and the Phase 1 examination.
 - **Explainer videos come first.** The owner approved the style and English narration on 2026-12-29. Every topic gets a short animated story with Leo and Bolt. Section 1 is done (5 videos). Next: S02, then S03, then new sections with a video for each lesson. Read `videos/README.md` first.
-- **Video hosting is undecided.** Web copies are about 7 MB each and live in `web/public/videos`. That is fine for the first sections but not for all 538.
+- **Videos will be hosted on YouTube.** The owner created the channel @PythonDeveloperBootcamp on 2026-12-29. Titles, descriptions and the artwork source are in `videos/youtube`. Nothing is uploaded yet. Before embedding, the site must stop needing the COEP header (it blocks YouTube players), so `input()` needs another method.
 - **Website:** `web/` is a separate site for Netlify (Next.js static export with Pyodide). It reads lessons marked `complete` straight from this repository, so new sections appear at the next build. It has not been deployed. Only the owner decides when to publish.
 - **Each coded exercise needs `checks.yaml`** beside `starter.py` when its output can be graded. The format is described in `check_grading` in `tools/bootcamp.py`, which proves that the solution passes and the starter does not.
 

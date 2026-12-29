@@ -1,0 +1,92 @@
+PYTHON DEVELOPER BOOTCAMP - YOUTUBE UPLOAD DETAILS
+
+SETTINGS FOR EVERY VIDEO
+Playlist: Python for Beginners: How Programming Works
+Category: Education
+Video language: English
+Subtitles: upload the .srt file with the same number ("With timing")
+Thumbnail: the .jpg file with the same number
+Altered content: No (it is clearly a cartoon)
+Audience: your decision. The course is for beginners in general, not specifically for children, which points to "No, it's not made for kids". "Made for kids" switches off comments and some other features.
+
+
+CHANNEL DESCRIPTION
+Learn Python from zero, one short cartoon at a time. Leo is learning to code. Bolt is a robot who does exactly what he is told. Together they explain one programming idea per video, in about a minute, in plain English. No experience needed.
+
+
+----------------------------------------
+01  how-to-learn-python
+TITLE
+How to Learn Python (Watching Isn't Learning)
+
+DESCRIPTION
+Leo watches three hours of cycling videos. Then he gets on the bicycle. Ouch!
+
+Learning to code works the same way: you learn by doing. This short cartoon shows five small steps for every lesson (watch, predict, run, practice, check) and why a little practice every few days beats one long session a month.
+
+Next: What Is a Program?
+
+TAGS
+learn python, python for beginners, how to learn programming, start coding, python course
+
+
+----------------------------------------
+02  what-is-a-program
+TITLE
+What Is a Program? Explained With a Jam Sandwich
+
+DESCRIPTION
+Leo asks Bolt the robot to put the jam on the bread. Bolt does exactly that, and it is not what Leo wanted.
+
+Computers never guess. This short cartoon explains what a program really is: exact instructions, in the right order.
+
+Next: Why Python?
+
+TAGS
+what is a program, what is programming, coding for beginners, python for beginners, programming basics
+
+
+----------------------------------------
+03  why-python
+TITLE
+Why Python? A Racing Car, a Bicycle and a Van
+
+DESCRIPTION
+Leo is moving house and needs something that can carry his sofa. The racing car is faster, but the van does the job.
+
+No programming language is best at everything. This short cartoon explains what Python is good at, when people choose JavaScript or C instead, and why Python is a great first language.
+
+Next: What Happens When You Press Run?
+
+TAGS
+why python, what is python used for, best first programming language, python vs javascript, python for beginners
+
+
+----------------------------------------
+04  what-happens-when-you-press-run
+TITLE
+What Happens When You Press Run in Python?
+
+DESCRIPTION
+The chip in your computer cannot read Python. So who does?
+
+Bolt the robot plays a program like a sheet of music to explain the interpreter, bytecode, and the three kinds of errors: syntax errors, runtime errors and logic errors.
+
+Next: Stuck? Do This!
+
+TAGS
+python interpreter, python bytecode, syntax error, runtime error, logic error, python for beginners
+
+
+----------------------------------------
+05  stuck-do-this
+TITLE
+Stuck on Your Code? Do This!
+
+DESCRIPTION
+Leo's lamp does not turn on, so he wants to rebuild the whole house. Bolt has a better idea.
+
+Every programmer gets stuck. This short cartoon gives you five steps that work, then uses them to fix a real bug: an average that comes out as 120 instead of 80.
+
+TAGS
+debugging for beginners, how to debug python, stuck on code, learn to code, python for beginners
