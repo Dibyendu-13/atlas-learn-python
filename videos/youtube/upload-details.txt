@@ -6,7 +6,7 @@ Category: Education
 Video language: English
 Subtitles: upload the .srt file with the same number ("With timing")
 Thumbnail: the .jpg file with the same number
-Altered content: No (it is clearly a cartoon)
+AI use: your decision. YouTube asks for "Yes" when AI content looks realistic, and says cartoons and other non-realistic content do not need it. These videos were made with AI, including the computer voice, so "Yes" is also honest and only adds a label.
 Audience: your decision. The course is for beginners in general, not specifically for children, which points to "No, it's not made for kids". "Made for kids" switches off comments and some other features.
 
 
