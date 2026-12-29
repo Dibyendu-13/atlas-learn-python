@@ -1,0 +1,203 @@
+id: "10"
+order: 10
+title: "Professional Software Engineering"
+goal: "Work the way strong engineering teams work."
+sections:
+  - id: S70
+    title: "Git, GitHub and Code Quality"
+    outcome: "Collaborate through clean history, reviews and documentation"
+    requires: [S20, S28]
+    covers: ["10.1", "10.2", "10.3", "10.14", "10.15"]
+    lectures:
+      - id: S70-L01
+        title: "Branches and merging"
+        minutes: 10
+        kind: live-coding
+        outcome: "Develop a change on its own branch"
+        requires: [S20, S28]
+      - id: S70-L02
+        title: "Conflicts, rebase and undoing mistakes"
+        minutes: 12
+        kind: live-coding
+        outcome: "Resolve a conflict and recover lost work"
+        requires: [S70-L01]
+      - id: S70-L03
+        title: "Pull requests, end to end"
+        minutes: 10
+        kind: live-coding
+        outcome: "Propose a small, reviewable change"
+        requires: [S70-L02]
+      - id: S70-L04
+        title: "Giving and receiving code reviews"
+        minutes: 10
+        kind: concept
+        outcome: "Write comments that improve code"
+        requires: [S70-L03]
+      - id: S70-L05
+        title: "Organizing a professional project"
+        minutes: 9
+        kind: live-coding
+        outcome: "Lay out a repository newcomers understand"
+        requires: [S70-L04]
+      - id: S70-L06
+        title: "Formatting and linting with Ruff"
+        minutes: 9
+        kind: live-coding
+        outcome: "Enforce one style automatically"
+        requires: [S70-L05]
+      - id: S70-L07
+        title: "Documentation people read"
+        minutes: 10
+        kind: live-coding
+        outcome: "Write a README and a decision record"
+        requires: [S70-L06]
+  - id: S71
+    title: "Testing in Depth"
+    outcome: "Trust your code because you tested it"
+    requires: [S53, S70]
+    covers: ["10.4", "10.5", "10.6"]
+    lectures:
+      - id: S71-L01
+        title: "What makes a test valuable"
+        minutes: 8
+        kind: concept
+        outcome: "Judge a test by the bugs it catches"
+        requires: [S53, S70]
+      - id: S71-L02
+        title: "Fixtures and parametrization"
+        minutes: 11
+        kind: live-coding
+        outcome: "Remove duplication from tests"
+        requires: [S71-L01]
+      - id: S71-L03
+        title: "Mocking without lying to yourself"
+        minutes: 11
+        kind: live-coding
+        outcome: "Replace only what you must"
+        requires: [S71-L02]
+      - id: S71-L04
+        title: "Integration tests with real services"
+        minutes: 11
+        kind: live-coding
+        outcome: "Test database code with a disposable database"
+        requires: [S71-L03]
+      - id: S71-L05
+        title: "Test-driven development, live"
+        minutes: 14
+        kind: live-coding
+        outcome: "Build a feature red, green, refactor"
+        requires: [S71-L04]
+      - id: S71-L06
+        title: "Coverage, flaky tests and property testing"
+        minutes: 10
+        kind: live-coding
+        outcome: "Find gaps and fix unreliable tests"
+        requires: [S71-L05]
+  - id: S72
+    title: "Docker and Docker Compose"
+    outcome: "Run software the same way everywhere"
+    requires: [S56, S70]
+    covers: ["10.7", "10.8"]
+    lectures:
+      - id: S72-L01
+        title: "Images, containers and layers"
+        minutes: 9
+        kind: concept
+        outcome: "Explain what a container isolates"
+        requires: [S56, S70]
+      - id: S72-L02
+        title: "Writing a Dockerfile"
+        minutes: 11
+        kind: live-coding
+        outcome: "Build an image for a Python service"
+        requires: [S72-L01]
+      - id: S72-L03
+        title: "Smaller, faster, safer images"
+        minutes: 10
+        kind: live-coding
+        outcome: "Use caching, multi-stage builds and a non-root user"
+        requires: [S72-L02]
+      - id: S72-L04
+        title: "Compose: several services together"
+        minutes: 11
+        kind: live-coding
+        outcome: "Run an API, database and cache with one command"
+        requires: [S72-L03]
+      - id: S72-L05
+        title: "Debugging containers"
+        minutes: 9
+        kind: live-coding
+        outcome: "Diagnose a container that will not start"
+        requires: [S72-L04]
+  - id: S73
+    title: "CI/CD, Configuration and Cloud"
+    outcome: "Ship every change through an automated path"
+    requires: [S71, S72]
+    covers: ["10.9", "10.10", "10.11"]
+    lectures:
+      - id: S73-L01
+        title: "Continuous integration with GitHub Actions"
+        minutes: 11
+        kind: live-coding
+        outcome: "Run checks on every pull request"
+        requires: [S71, S72]
+      - id: S73-L02
+        title: "Building and publishing images"
+        minutes: 10
+        kind: live-coding
+        outcome: "Produce traceable images from CI"
+        requires: [S73-L01]
+      - id: S73-L03
+        title: "Environment variables and secrets management"
+        minutes: 10
+        kind: live-coding
+        outcome: "Keep secrets out of code, logs and images"
+        requires: [S73-L02]
+      - id: S73-L04
+        title: "Cloud building blocks"
+        minutes: 9
+        kind: concept
+        outcome: "Map an application to cloud services"
+        requires: [S73-L03]
+      - id: S73-L05
+        title: "Continuous deployment and rollback"
+        minutes: 11
+        kind: live-coding
+        outcome: "Release automatically and reverse safely"
+        requires: [S73-L04]
+  - id: S74
+    title: "Observability and Application Security"
+    outcome: "See problems early and close common holes"
+    requires: [S54, S73]
+    covers: ["10.12", "10.13"]
+    lectures:
+      - id: S74-L01
+        title: "Structured logging"
+        minutes: 10
+        kind: live-coding
+        outcome: "Emit searchable logs with context"
+        requires: [S54, S73]
+      - id: S74-L02
+        title: "Metrics, traces and alerts"
+        minutes: 11
+        kind: live-coding
+        outcome: "Trace one request across services"
+        requires: [S74-L01]
+      - id: S74-L03
+        title: "Threat modeling for developers"
+        minutes: 9
+        kind: concept
+        outcome: "List what could go wrong before attackers do"
+        requires: [S74-L02]
+      - id: S74-L04
+        title: "Common vulnerabilities in Python services"
+        minutes: 12
+        kind: live-coding
+        outcome: "Find and fix flaws in a practice application"
+        requires: [S74-L03]
+      - id: S74-L05
+        title: "Dependency and supply-chain security"
+        minutes: 9
+        kind: live-coding
+        outcome: "Audit and update dependencies"
+        requires: [S74-L04]

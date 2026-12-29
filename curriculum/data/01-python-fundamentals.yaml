@@ -1,0 +1,533 @@
+id: "1"
+order: 1
+title: "Python Fundamentals"
+goal: "Go from never having coded to writing complete command-line programs unaided."
+sections:
+  - id: S01
+    title: "Welcome: How Programming Works"
+    outcome: "Explain what a program is and how Python runs one"
+    requires: []
+    covers: ["1.1"]
+    lectures:
+      - id: S01-L01
+        title: "What you will build and how this course works"
+        minutes: 5
+        kind: concept
+        outcome: "Navigate the course and set a realistic weekly study rhythm"
+        requires: []
+      - id: S01-L02
+        title: "What programming really is: precise instructions"
+        minutes: 7
+        kind: concept
+        outcome: "Describe a program as input, processing and output"
+        requires: [S01-L01]
+      - id: S01-L03
+        title: "Why Python, and where it is used"
+        minutes: 6
+        kind: concept
+        outcome: "Name real uses of Python and cases where it is a poor fit"
+        requires: [S01-L02]
+      - id: S01-L04
+        title: "From your code to the processor: what the interpreter does"
+        minutes: 7
+        kind: concept
+        outcome: "Trace source code through bytecode to execution"
+        requires: [S01-L03]
+      - id: S01-L05
+        title: "How to learn to code without getting stuck"
+        minutes: 6
+        kind: concept
+        outcome: "Apply a get-unstuck routine when an exercise resists you"
+        requires: [S01-L04]
+  - id: S02
+    title: "Setting Up Your Tools"
+    outcome: "Run Python on your own machine in an editor, a debugger-ready IDE and a notebook"
+    requires: [S01]
+    covers: ["1.2", "1.3"]
+    lectures:
+      - id: S02-L01
+        title: "Your first line of Python, before installing anything"
+        minutes: 6
+        kind: live-coding
+        outcome: "Run a line of Python in a browser and read its output"
+        requires: [S01]
+      - id: S02-L02
+        title: "Installing Python on Windows"
+        minutes: 7
+        kind: live-coding
+        outcome: "Install and verify Python on Windows"
+        requires: [S02-L01]
+      - id: S02-L03
+        title: "Installing Python on macOS"
+        minutes: 6
+        kind: live-coding
+        outcome: "Install and verify Python on macOS without touching the system copy"
+        requires: [S02-L01]
+      - id: S02-L04
+        title: "Installing Python on Linux"
+        minutes: 6
+        kind: live-coding
+        outcome: "Install and verify Python on Linux without touching the system copy"
+        requires: [S02-L01]
+      - id: S02-L05
+        title: "The terminal: five commands you need"
+        minutes: 8
+        kind: live-coding
+        outcome: "Move between folders and run a script from a terminal"
+        requires: [S02-L01]
+      - id: S02-L06
+        title: "VS Code: your main editor for this course"
+        minutes: 10
+        kind: live-coding
+        outcome: "Configure VS Code and run a file with the correct interpreter"
+        requires: [S02-L05]
+      - id: S02-L07
+        title: "PyCharm: a tour of the alternative"
+        minutes: 6
+        kind: live-coding
+        outcome: "Create and run a project in PyCharm"
+        requires: [S02-L06]
+      - id: S02-L08
+        title: "Jupyter Notebook: code in cells"
+        minutes: 7
+        kind: live-coding
+        outcome: "Run cells and avoid out-of-order execution bugs"
+        requires: [S02-L07]
+  - id: S03
+    title: "First Programs: Syntax, Variables and Input"
+    outcome: "Write small interactive programs that store, convert and print data"
+    requires: [S02]
+    covers: ["1.4", "1.5", "1.6", "1.7"]
+    lectures:
+      - id: S03-L01
+        title: "Statements, comments and indentation"
+        minutes: 8
+        kind: live-coding
+        outcome: "Read a Python file's structure from its indentation"
+        requires: [S02]
+      - id: S03-L02
+        title: "Variables are name tags, not boxes"
+        minutes: 9
+        kind: live-coding
+        outcome: "Predict what a name refers to after reassignment"
+        requires: [S03-L01]
+      - id: S03-L03
+        title: "Naming conventions and constants"
+        minutes: 6
+        kind: live-coding
+        outcome: "Choose clear names that follow PEP 8"
+        requires: [S03-L02]
+      - id: S03-L04
+        title: "Numbers: int, float and why 0.1 + 0.2 surprises you"
+        minutes: 10
+        kind: live-coding
+        outcome: "Choose int or float and explain rounding surprises"
+        requires: [S03-L03]
+      - id: S03-L05
+        title: "Booleans, None and checking a type"
+        minutes: 6
+        kind: live-coding
+        outcome: "Identify a value's type and use None deliberately"
+        requires: [S03-L04]
+      - id: S03-L06
+        title: "Converting between types"
+        minutes: 8
+        kind: live-coding
+        outcome: "Convert values safely and predict when conversion fails"
+        requires: [S03-L05]
+      - id: S03-L07
+        title: "Printing output with f-strings"
+        minutes: 9
+        kind: live-coding
+        outcome: "Format readable output with f-strings"
+        requires: [S03-L06]
+      - id: S03-L08
+        title: "Reading input from the user"
+        minutes: 7
+        kind: live-coding
+        outcome: "Read keyboard input and convert it to the right type"
+        requires: [S03-L07]
+      - id: S03-L09
+        title: "Reading your first error messages"
+        minutes: 7
+        kind: live-coding
+        outcome: "Locate the cause of an error from a traceback"
+        requires: [S03-L08]
+      - id: S03-L10
+        title: "Build together: a tip splitter"
+        minutes: 10
+        kind: live-coding
+        outcome: "Combine input, conversion and output in one program"
+        requires: [S03-L09]
+  - id: S04
+    title: "Strings and Text"
+    outcome: "Slice, search, clean and assemble text"
+    requires: [S03]
+    covers: ["1.8"]
+    lectures:
+      - id: S04-L01
+        title: "Strings as sequences: indexing and slicing"
+        minutes: 10
+        kind: live-coding
+        outcome: "Extract any part of a string by position"
+        requires: [S03]
+      - id: S04-L02
+        title: "Why strings never change in place"
+        minutes: 6
+        kind: live-coding
+        outcome: "Explain why string methods return new strings"
+        requires: [S04-L01]
+      - id: S04-L03
+        title: "The string methods you will use weekly"
+        minutes: 10
+        kind: live-coding
+        outcome: "Clean and transform text with the core methods"
+        requires: [S04-L02]
+      - id: S04-L04
+        title: "Splitting and joining text"
+        minutes: 8
+        kind: live-coding
+        outcome: "Convert between strings and lists of words"
+        requires: [S04-L03]
+      - id: S04-L05
+        title: "Formatting numbers, columns and dates in f-strings"
+        minutes: 9
+        kind: live-coding
+        outcome: "Align and format values with format specifiers"
+        requires: [S04-L04]
+      - id: S04-L06
+        title: "Unicode, escapes and raw strings"
+        minutes: 8
+        kind: live-coding
+        outcome: "Handle emoji, newlines and Windows paths correctly"
+        requires: [S04-L05]
+      - id: S04-L07
+        title: "Build together: a name-badge formatter"
+        minutes: 9
+        kind: live-coding
+        outcome: "Turn messy text into consistent output"
+        requires: [S04-L06]
+  - id: S05
+    title: "Operators and Decisions"
+    outcome: "Make programs choose between paths correctly"
+    requires: [S03, S04]
+    covers: ["1.9", "1.10"]
+    lectures:
+      - id: S05-L01
+        title: "Arithmetic operators and precedence"
+        minutes: 9
+        kind: live-coding
+        outcome: "Evaluate expressions, including // and %, by hand"
+        requires: [S03, S04]
+      - id: S05-L02
+        title: "Comparisons and chained comparisons"
+        minutes: 6
+        kind: live-coding
+        outcome: "Write comparisons, including ranges, that read naturally"
+        requires: [S05-L01]
+      - id: S05-L03
+        title: "and, or, not, and short-circuiting"
+        minutes: 9
+        kind: live-coding
+        outcome: "Combine conditions and predict what gets evaluated"
+        requires: [S05-L02]
+      - id: S05-L04
+        title: "if, elif and else"
+        minutes: 10
+        kind: live-coding
+        outcome: "Branch a program on one or more conditions"
+        requires: [S05-L03]
+      - id: S05-L05
+        title: "Truthiness: what counts as False"
+        minutes: 7
+        kind: live-coding
+        outcome: "Use truthiness without hiding bugs"
+        requires: [S05-L04]
+      - id: S05-L06
+        title: "Untangling nested conditions"
+        minutes: 8
+        kind: live-coding
+        outcome: "Flatten nested ifs with guard conditions"
+        requires: [S05-L05]
+      - id: S05-L07
+        title: "Pattern matching with match"
+        minutes: 9
+        kind: live-coding
+        outcome: "Choose between match and if for a set of cases"
+        requires: [S05-L06]
+      - id: S05-L08
+        title: "Build together: a ticket-price calculator"
+        minutes: 10
+        kind: live-coding
+        outcome: "Turn written business rules into tested branches"
+        requires: [S05-L07]
+  - id: S06
+    title: "Loops"
+    outcome: "Repeat work with the right loop and stop it when intended"
+    requires: [S05]
+    covers: ["1.11"]
+    lectures:
+      - id: S06-L01
+        title: "Why loops exist: the for loop"
+        minutes: 8
+        kind: live-coding
+        outcome: "Repeat an action for each item in a sequence"
+        requires: [S05]
+      - id: S06-L02
+        title: "Counting with range"
+        minutes: 7
+        kind: live-coding
+        outcome: "Generate number sequences without off-by-one errors"
+        requires: [S06-L01]
+      - id: S06-L03
+        title: "while loops and stopping conditions"
+        minutes: 9
+        kind: live-coding
+        outcome: "Write a while loop that is certain to end"
+        requires: [S06-L02]
+      - id: S06-L04
+        title: "break, continue and loop else"
+        minutes: 9
+        kind: live-coding
+        outcome: "Control a loop's flow from inside it"
+        requires: [S06-L03]
+      - id: S06-L05
+        title: "Patterns: accumulate, count, search"
+        minutes: 10
+        kind: live-coding
+        outcome: "Recognize and apply three core loop patterns"
+        requires: [S06-L04]
+      - id: S06-L06
+        title: "enumerate and zip"
+        minutes: 7
+        kind: live-coding
+        outcome: "Loop with positions and over parallel sequences"
+        requires: [S06-L05]
+      - id: S06-L07
+        title: "Nested loops, one frame at a time"
+        minutes: 9
+        kind: live-coding
+        outcome: "Trace nested loops on paper"
+        requires: [S06-L06]
+      - id: S06-L08
+        title: "Build together: a multiplication-table trainer"
+        minutes: 10
+        kind: live-coding
+        outcome: "Combine loops, input and scoring"
+        requires: [S06-L07]
+  - id: S07
+    title: "Collections: Lists, Tuples, Sets, Dictionaries"
+    outcome: "Pick the collection that fits the data and use it fluently"
+    requires: [S06]
+    covers: ["1.12"]
+    lectures:
+      - id: S07-L01
+        title: "Lists: ordered and changeable"
+        minutes: 10
+        kind: live-coding
+        outcome: "Create, read and modify lists"
+        requires: [S06]
+      - id: S07-L02
+        title: "List methods, sorting and copying"
+        minutes: 10
+        kind: live-coding
+        outcome: "Sort lists and avoid the None-from-sort bug"
+        requires: [S07-L01]
+      - id: S07-L03
+        title: "Two names, one list: your first aliasing bug"
+        minutes: 8
+        kind: live-coding
+        outcome: "Predict when two variables share one list"
+        requires: [S07-L02]
+      - id: S07-L04
+        title: "Tuples and unpacking"
+        minutes: 8
+        kind: live-coding
+        outcome: "Group fixed values and unpack them into names"
+        requires: [S07-L03]
+      - id: S07-L05
+        title: "Dictionaries: look up by key"
+        minutes: 10
+        kind: live-coding
+        outcome: "Store and retrieve values by key"
+        requires: [S07-L04]
+      - id: S07-L06
+        title: "Looping over dictionaries and counting things"
+        minutes: 9
+        kind: live-coding
+        outcome: "Build a frequency count from any sequence"
+        requires: [S07-L05]
+      - id: S07-L07
+        title: "Sets: uniqueness and fast membership"
+        minutes: 8
+        kind: live-coding
+        outcome: "Remove duplicates and compare groups"
+        requires: [S07-L06]
+      - id: S07-L08
+        title: "Nested data: lists of dictionaries"
+        minutes: 10
+        kind: live-coding
+        outcome: "Navigate and update nested structures"
+        requires: [S07-L07]
+      - id: S07-L09
+        title: "Choosing the right collection"
+        minutes: 7
+        kind: concept
+        outcome: "Justify a choice of collection for a scenario"
+        requires: [S07-L08]
+      - id: S07-L10
+        title: "Build together: a contact book"
+        minutes: 11
+        kind: live-coding
+        outcome: "Build a menu-driven program around a dictionary"
+        requires: [S07-L09]
+  - id: S08
+    title: "Functions and Scope"
+    outcome: "Break programs into small, named, reusable pieces"
+    requires: [S07]
+    covers: ["1.13", "1.14"]
+    lectures:
+      - id: S08-L01
+        title: "Why functions: naming a piece of work"
+        minutes: 8
+        kind: live-coding
+        outcome: "Extract repeated code into a function"
+        requires: [S07]
+      - id: S08-L02
+        title: "Parameters and arguments"
+        minutes: 10
+        kind: live-coding
+        outcome: "Pass data by position and by keyword"
+        requires: [S08-L01]
+      - id: S08-L03
+        title: "Return values versus printing"
+        minutes: 9
+        kind: live-coding
+        outcome: "Return results instead of printing them"
+        requires: [S08-L02]
+      - id: S08-L04
+        title: "Default values and the mutable default trap"
+        minutes: 9
+        kind: live-coding
+        outcome: "Set safe default parameter values"
+        requires: [S08-L03]
+      - id: S08-L05
+        title: "Flexible arguments: *args and **kwargs"
+        minutes: 10
+        kind: live-coding
+        outcome: "Accept and forward a variable number of arguments"
+        requires: [S08-L04]
+      - id: S08-L06
+        title: "Scope: where names live"
+        minutes: 10
+        kind: live-coding
+        outcome: "Resolve a name with the LEGB rule"
+        requires: [S08-L05]
+      - id: S08-L07
+        title: "Namespaces, global and nonlocal"
+        minutes: 8
+        kind: live-coding
+        outcome: "Explain why modifying globals causes trouble"
+        requires: [S08-L06]
+      - id: S08-L08
+        title: "Docstrings and your first type hints"
+        minutes: 8
+        kind: live-coding
+        outcome: "Document a function's purpose, inputs and result"
+        requires: [S08-L07]
+      - id: S08-L09
+        title: "Breaking a problem into functions"
+        minutes: 10
+        kind: live-coding
+        outcome: "Decompose a program before writing it"
+        requires: [S08-L08]
+  - id: S09
+    title: "Debugging Fundamentals"
+    outcome: "Find bugs by method instead of guesswork"
+    requires: [S08]
+    covers: ["1.15"]
+    lectures:
+      - id: S09-L01
+        title: "A debugging method: reproduce, isolate, explain, fix"
+        minutes: 7
+        kind: concept
+        outcome: "Follow a four-step process on an unfamiliar bug"
+        requires: [S08]
+      - id: S09-L02
+        title: "Tracebacks from bottom to top"
+        minutes: 8
+        kind: live-coding
+        outcome: "Read a multi-function traceback"
+        requires: [S09-L01]
+      - id: S09-L03
+        title: "print debugging done well"
+        minutes: 6
+        kind: live-coding
+        outcome: "Place prints that confirm or reject a hypothesis"
+        requires: [S09-L02]
+      - id: S09-L04
+        title: "Breakpoints and stepping in VS Code"
+        minutes: 10
+        kind: live-coding
+        outcome: "Pause a program and inspect its state"
+        requires: [S09-L03]
+      - id: S09-L05
+        title: "assert: catching wrong assumptions early"
+        minutes: 6
+        kind: live-coding
+        outcome: "State assumptions that fail loudly"
+        requires: [S09-L04]
+      - id: S09-L06
+        title: "Bug hunt: five broken programs"
+        minutes: 13
+        kind: live-coding
+        outcome: "Repair five programs by applying the method"
+        requires: [S09-L05]
+  - id: S10
+    title: "Phase 1 Projects"
+    outcome: "Build six complete programs from written requirements"
+    requires: [S08, S09]
+    covers: []
+    lectures:
+      - id: S10-L01
+        title: "M01 Calculator: a menu that keeps running"
+        minutes: 14
+        kind: project
+        outcome: "Build an interactive calculator with input checks"
+        requires: [S08, S09]
+      - id: S10-L02
+        title: "M02 Number Guessing Game: random numbers and hints"
+        minutes: 12
+        kind: project
+        outcome: "Build a game loop with difficulty levels"
+        requires: [S10-L01]
+      - id: S10-L03
+        title: "M03 Password Generator: secrets, not random"
+        minutes: 13
+        kind: project
+        outcome: "Generate passwords with a cryptographically secure source"
+        requires: [S10-L02]
+      - id: S10-L04
+        title: "M04 Quiz Application: questions as data"
+        minutes: 16
+        kind: project
+        outcome: "Separate a program's data from its logic"
+        requires: [S10-L03]
+      - id: S10-L05
+        title: "M05 Expense Tracker: design and data model"
+        minutes: 12
+        kind: project
+        outcome: "Choose data structures from requirements"
+        requires: [S10-L04]
+      - id: S10-L06
+        title: "M05 Expense Tracker: reports and finishing touches"
+        minutes: 15
+        kind: project
+        outcome: "Summarize records by category and month"
+        requires: [S10-L05]
+      - id: S10-L07
+        title: "M06 Text Adventure: a world in a dictionary"
+        minutes: 15
+        kind: project
+        outcome: "Model connected rooms and player state"
+        requires: [S10-L06]

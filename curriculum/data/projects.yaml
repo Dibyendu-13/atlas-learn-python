@@ -1,0 +1,40 @@
+- {id: M01, tier: mini, title: "Calculator", grows_into: null}
+- {id: M02, tier: mini, title: "Number Guessing Game", grows_into: null}
+- {id: M03, tier: mini, title: "Password Generator", grows_into: null}
+- {id: M04, tier: mini, title: "Quiz Application", grows_into: null}
+- {id: M05, tier: mini, title: "Expense Tracker", grows_into: M08}
+- {id: M06, tier: mini, title: "Text Adventure", grows_into: null}
+- {id: M07, tier: mini, title: "Library Management System", grows_into: null}
+- {id: M08, tier: mini, title: "Personal Finance Manager", grows_into: C1}
+- {id: M09, tier: mini, title: "Inventory Management System", grows_into: I03}
+- {id: M10, tier: mini, title: "File Organizer", grows_into: null}
+- {id: M11, tier: mini, title: "Log Analyzer", grows_into: null}
+- {id: M12, tier: mini, title: "Concurrent File Processor", grows_into: null}
+- {id: M13, tier: mini, title: "Expression Calculator", grows_into: null}
+- {id: M14, tier: mini, title: "LRU Cache", grows_into: null}
+- {id: M15, tier: mini, title: "Maze Solver", grows_into: null}
+- {id: M16, tier: mini, title: "Job Listing Tracker", grows_into: null}
+- {id: M17, tier: mini, title: "Automated Report Generator", grows_into: C2}
+- {id: M18, tier: mini, title: "Website Monitor", grows_into: null}
+- {id: M19, tier: mini, title: "Spreadsheet Processor", grows_into: C2}
+- {id: M20, tier: mini, title: "Movie Library", grows_into: null}
+- {id: M21, tier: mini, title: "House Price Prediction", grows_into: C4}
+- {id: M22, tier: mini, title: "Customer Segmentation", grows_into: null}
+- {id: M23, tier: mini, title: "Sales Analytics", grows_into: null}
+- {id: M24, tier: mini, title: "Spam Classifier", grows_into: null}
+- {id: M25, tier: mini, title: "Semantic FAQ Search", grows_into: I08}
+- {id: I01, tier: intermediate, title: "Asynchronous API Client", grows_into: I02}
+- {id: I02, tier: intermediate, title: "Custom Python Package", grows_into: null}
+- {id: I03, tier: intermediate, title: "Inventory Management Backend", grows_into: null}
+- {id: I04, tier: intermediate, title: "Task Management Backend", grows_into: null}
+- {id: I05, tier: intermediate, title: "E-commerce REST API", grows_into: C3}
+- {id: I06, tier: intermediate, title: "Real-Time Chat Server", grows_into: null}
+- {id: I07, tier: intermediate, title: "Authentication Service", grows_into: C3}
+- {id: I08, tier: intermediate, title: "Document Q&A Assistant", grows_into: C5}
+- {id: I09, tier: intermediate, title: "Research Agent", grows_into: null}
+- {id: I10, tier: intermediate, title: "Customer Support Agent", grows_into: C2}
+- {id: C1, tier: capstone, title: "Personal Finance and Expense Management API", grows_into: null}
+- {id: C2, tier: capstone, title: "Intelligent Business Automation Platform", grows_into: null}
+- {id: C3, tier: capstone, title: "E-commerce Backend with Payments", grows_into: null}
+- {id: C4, tier: capstone, title: "Machine Learning Prediction Service", grows_into: null}
+- {id: C5, tier: capstone, title: "Agentic AI Knowledge Assistant", grows_into: null}

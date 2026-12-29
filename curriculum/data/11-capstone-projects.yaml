@@ -1,0 +1,185 @@
+id: "C"
+order: 11
+title: "Capstone Projects"
+goal: "Combine everything in five portfolio-ready systems."
+sections:
+  - id: S75
+    title: "Capstone 1: Personal Finance and Expense Management API"
+    outcome: "Ship a complete, multi-user finance API"
+    requires: [S57, S74]
+    covers: []
+    lectures:
+      - id: S75-L01
+        title: "C1 Requirements and architecture"
+        minutes: 11
+        kind: project
+        outcome: "Turn a product brief into a design"
+        requires: [S57, S74]
+      - id: S75-L02
+        title: "C1 Accounts, transactions and money rules"
+        minutes: 16
+        kind: project
+        outcome: "Model money exactly and enforce ownership"
+        requires: [S75-L01]
+      - id: S75-L03
+        title: "C1 Budgets, recurring items and reports"
+        minutes: 16
+        kind: project
+        outcome: "Implement reporting in SQL"
+        requires: [S75-L02]
+      - id: S75-L04
+        title: "C1 CSV import and a simple web client"
+        minutes: 16
+        kind: project
+        outcome: "Import statements idempotently and display results"
+        requires: [S75-L03]
+      - id: S75-L05
+        title: "C1 Tests, hardening and deployment"
+        minutes: 16
+        kind: project
+        outcome: "Release with CI, security checks and monitoring"
+        requires: [S75-L04]
+  - id: S76
+    title: "Capstone 2: Intelligent Business Automation Platform"
+    outcome: "Automate document-driven business work with human oversight"
+    requires: [S45, S69, S75]
+    covers: []
+    lectures:
+      - id: S76-L01
+        title: "C2 Requirements and workflow design"
+        minutes: 11
+        kind: project
+        outcome: "Define triggers, steps and approvals"
+        requires: [S45, S69, S75]
+      - id: S76-L02
+        title: "C2 The workflow engine"
+        minutes: 17
+        kind: project
+        outcome: "Execute and resume persistent workflows"
+        requires: [S76-L01]
+      - id: S76-L03
+        title: "C2 Connectors: files, email and APIs"
+        minutes: 16
+        kind: project
+        outcome: "Build interchangeable integrations with mocks"
+        requires: [S76-L02]
+      - id: S76-L04
+        title: "C2 AI extraction with human review"
+        minutes: 16
+        kind: project
+        outcome: "Extract fields and route low-confidence cases"
+        requires: [S76-L03]
+      - id: S76-L05
+        title: "C2 Audit trail, tests and deployment"
+        minutes: 16
+        kind: project
+        outcome: "Make every action traceable"
+        requires: [S76-L04]
+  - id: S77
+    title: "Capstone 3: E-commerce Backend with Payments"
+    outcome: "Take an order from cart to confirmed payment"
+    requires: [S57, S75]
+    covers: []
+    lectures:
+      - id: S77-L01
+        title: "C3 Requirements, architecture and threat model"
+        minutes: 12
+        kind: project
+        outcome: "Identify money and data risks early"
+        requires: [S57, S75]
+      - id: S77-L02
+        title: "C3 Integrating authentication and roles"
+        minutes: 14
+        kind: project
+        outcome: "Reuse the authentication service"
+        requires: [S77-L01]
+      - id: S77-L03
+        title: "C3 Payments: intents and a mock gateway"
+        minutes: 17
+        kind: project
+        outcome: "Implement a payment state machine"
+        requires: [S77-L02]
+      - id: S77-L04
+        title: "C3 Webhooks, refunds and reconciliation"
+        minutes: 17
+        kind: project
+        outcome: "Process duplicate and late events correctly"
+        requires: [S77-L03]
+      - id: S77-L05
+        title: "C3 Load tests and deployment"
+        minutes: 16
+        kind: project
+        outcome: "Find a bottleneck before customers do"
+        requires: [S77-L04]
+  - id: S78
+    title: "Capstone 4: Machine Learning Prediction Service"
+    outcome: "Operate a model as a maintained product"
+    requires: [S63, S75]
+    covers: []
+    lectures:
+      - id: S78-L01
+        title: "C4 Requirements, data and baseline"
+        minutes: 12
+        kind: project
+        outcome: "Define success before modeling"
+        requires: [S63, S75]
+      - id: S78-L02
+        title: "C4 A reproducible training pipeline"
+        minutes: 16
+        kind: project
+        outcome: "Produce versioned models with one command"
+        requires: [S78-L01]
+      - id: S78-L03
+        title: "C4 The prediction API"
+        minutes: 15
+        kind: project
+        outcome: "Serve, validate and log predictions"
+        requires: [S78-L02]
+      - id: S78-L04
+        title: "C4 Drift, monitoring and retraining"
+        minutes: 16
+        kind: project
+        outcome: "Detect when a model goes stale"
+        requires: [S78-L03]
+      - id: S78-L05
+        title: "C4 Tests, model card and deployment"
+        minutes: 15
+        kind: project
+        outcome: "Release with documented limits"
+        requires: [S78-L04]
+  - id: S79
+    title: "Capstone 5: Agentic AI Knowledge Assistant"
+    outcome: "Deliver a grounded, evaluated AI assistant"
+    requires: [S69, S75]
+    covers: []
+    lectures:
+      - id: S79-L01
+        title: "C5 Requirements, architecture and evaluation plan"
+        minutes: 13
+        kind: project
+        outcome: "Decide how quality will be proven"
+        requires: [S69, S75]
+      - id: S79-L02
+        title: "C5 Ingestion and permission-aware retrieval"
+        minutes: 17
+        kind: project
+        outcome: "Return only documents a user may read"
+        requires: [S79-L01]
+      - id: S79-L03
+        title: "C5 The agent graph: route, retrieve, act, answer"
+        minutes: 17
+        kind: project
+        outcome: "Build a bounded agent with tools"
+        requires: [S79-L02]
+      - id: S79-L04
+        title: "C5 Injection defences and evaluation gates"
+        minutes: 16
+        kind: project
+        outcome: "Block releases that lower quality"
+        requires: [S79-L03]
+      - id: S79-L05
+        title: "C5 Tracing, cost control and deployment"
+        minutes: 16
+        kind: project
+        outcome: "Operate the assistant within a budget"
+        requires: [S79-L04]

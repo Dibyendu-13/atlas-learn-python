@@ -1,0 +1,14 @@
+# {{ID}} {{TITLE}}
+# At least 3 questions. Exactly one correct option each. Explain every option.
+# Wrong options must reflect mistakes that real learners make.
+lecture: {{ID}}
+questions:
+  - prompt: "TODO"
+    options:
+      - text: "TODO"
+        correct: true
+        why: "TODO"
+      - text: "TODO"
+        why: "TODO"
+      - text: "TODO"
+        why: "TODO"

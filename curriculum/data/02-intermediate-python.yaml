@@ -1,0 +1,479 @@
+id: "2"
+order: 2
+title: "Intermediate Python"
+goal: "Write organized, typed, file-backed programs the way working developers do."
+sections:
+  - id: S11
+    title: "Object-Oriented Programming: Classes and Objects"
+    outcome: "Model real things as classes with state and behavior"
+    requires: [S10]
+    covers: ["2.1", "2.2"]
+    lectures:
+      - id: S11-L01
+        title: "From dictionaries to objects"
+        minutes: 9
+        kind: live-coding
+        outcome: "Explain what a class adds over a dictionary"
+        requires: [S10]
+      - id: S11-L02
+        title: "Your first class: __init__ and self"
+        minutes: 11
+        kind: live-coding
+        outcome: "Define a class and create independent objects"
+        requires: [S11-L01]
+      - id: S11-L03
+        title: "Methods that protect an object's rules"
+        minutes: 10
+        kind: live-coding
+        outcome: "Put behavior beside the data it changes"
+        requires: [S11-L02]
+      - id: S11-L04
+        title: "Class attributes versus instance attributes"
+        minutes: 9
+        kind: live-coding
+        outcome: "Predict attribute lookup and avoid shared-state bugs"
+        requires: [S11-L03]
+      - id: S11-L05
+        title: "Readable objects: __repr__ and __str__"
+        minutes: 7
+        kind: live-coding
+        outcome: "Give objects useful printed forms"
+        requires: [S11-L04]
+      - id: S11-L06
+        title: "Class methods and static methods"
+        minutes: 9
+        kind: live-coding
+        outcome: "Add alternative constructors with classmethod"
+        requires: [S11-L05]
+      - id: S11-L07
+        title: "Build together: a bank account"
+        minutes: 10
+        kind: live-coding
+        outcome: "Enforce rules through an object's methods"
+        requires: [S11-L06]
+  - id: S12
+    title: "Object-Oriented Programming: Working Together"
+    outcome: "Combine classes using inheritance, composition, abstract classes and dataclasses"
+    requires: [S11]
+    covers: ["2.3", "2.4", "2.5"]
+    lectures:
+      - id: S12-L01
+        title: "Inheritance and super()"
+        minutes: 10
+        kind: live-coding
+        outcome: "Extend a class without copying it"
+        requires: [S11]
+      - id: S12-L02
+        title: "Polymorphism and duck typing"
+        minutes: 9
+        kind: live-coding
+        outcome: "Treat different objects through one interface"
+        requires: [S12-L01]
+      - id: S12-L03
+        title: "Encapsulation, underscores and properties"
+        minutes: 10
+        kind: live-coding
+        outcome: "Validate attributes with a property"
+        requires: [S12-L02]
+      - id: S12-L04
+        title: "Composition: has-a instead of is-a"
+        minutes: 9
+        kind: live-coding
+        outcome: "Choose composition over inheritance when it fits"
+        requires: [S12-L03]
+      - id: S12-L05
+        title: "Abstract classes: a contract for subclasses"
+        minutes: 9
+        kind: live-coding
+        outcome: "Define methods that subclasses must provide"
+        requires: [S12-L04]
+      - id: S12-L06
+        title: "Dataclasses: less boilerplate"
+        minutes: 10
+        kind: live-coding
+        outcome: "Replace a hand-written data class with a dataclass"
+        requires: [S12-L05]
+      - id: S12-L07
+        title: "Frozen dataclasses, defaults and slots"
+        minutes: 8
+        kind: live-coding
+        outcome: "Configure a dataclass for safety and size"
+        requires: [S12-L06]
+      - id: S12-L08
+        title: "Enums: a fixed set of choices"
+        minutes: 7
+        kind: live-coding
+        outcome: "Replace magic strings with an Enum"
+        requires: [S12-L07]
+  - id: S13
+    title: "Errors, Files and Data Formats"
+    outcome: "Read and write files safely and recover from failure"
+    requires: [S12]
+    covers: ["2.6", "2.7", "2.8"]
+    lectures:
+      - id: S13-L01
+        title: "Exceptions: what happens when things go wrong"
+        minutes: 8
+        kind: live-coding
+        outcome: "Describe how an exception travels up the call stack"
+        requires: [S12]
+      - id: S13-L02
+        title: "try, except, else and finally"
+        minutes: 10
+        kind: live-coding
+        outcome: "Handle only the errors you can act on"
+        requires: [S13-L01]
+      - id: S13-L03
+        title: "Raising errors and custom exceptions"
+        minutes: 9
+        kind: live-coding
+        outcome: "Signal invalid states with a clear exception"
+        requires: [S13-L02]
+      - id: S13-L04
+        title: "Reading and writing text files"
+        minutes: 10
+        kind: live-coding
+        outcome: "Open files with a context manager and explicit encoding"
+        requires: [S13-L03]
+      - id: S13-L05
+        title: "Paths with pathlib"
+        minutes: 9
+        kind: live-coding
+        outcome: "Build paths that work on every operating system"
+        requires: [S13-L04]
+      - id: S13-L06
+        title: "CSV: rows in, rows out"
+        minutes: 10
+        kind: live-coding
+        outcome: "Read and write CSV with the csv module"
+        requires: [S13-L05]
+      - id: S13-L07
+        title: "JSON: nested data on disk"
+        minutes: 9
+        kind: live-coding
+        outcome: "Save and load nested data as JSON"
+        requires: [S13-L06]
+      - id: S13-L08
+        title: "Validating data you did not create"
+        minutes: 9
+        kind: live-coding
+        outcome: "Reject bad records without losing good ones"
+        requires: [S13-L07]
+  - id: S14
+    title: "Modules, Packages and Environments"
+    outcome: "Organize code across files and isolate each project's dependencies"
+    requires: [S13]
+    covers: ["2.9", "2.10"]
+    lectures:
+      - id: S14-L01
+        title: "Splitting a program into modules"
+        minutes: 9
+        kind: live-coding
+        outcome: "Import your own code from another file"
+        requires: [S13]
+      - id: S14-L02
+        title: "__name__ and the main guard"
+        minutes: 6
+        kind: live-coding
+        outcome: "Make a file both importable and runnable"
+        requires: [S14-L01]
+      - id: S14-L03
+        title: "Packages and import paths"
+        minutes: 10
+        kind: live-coding
+        outcome: "Arrange modules in a package and import from it"
+        requires: [S14-L02]
+      - id: S14-L04
+        title: "A tour of the standard library"
+        minutes: 9
+        kind: live-coding
+        outcome: "Find a standard-library tool before writing your own"
+        requires: [S14-L03]
+      - id: S14-L05
+        title: "Why virtual environments exist"
+        minutes: 6
+        kind: concept
+        outcome: "Explain the dependency conflicts environments prevent"
+        requires: [S14-L04]
+      - id: S14-L06
+        title: "venv and pip, step by step"
+        minutes: 10
+        kind: live-coding
+        outcome: "Create an environment and install a package into it"
+        requires: [S14-L05]
+      - id: S14-L07
+        title: "uv: faster project and dependency management"
+        minutes: 10
+        kind: live-coding
+        outcome: "Manage a project with pyproject.toml and a lock file"
+        requires: [S14-L06]
+  - id: S15
+    title: "Comprehensions and Functional Tools"
+    outcome: "Transform data concisely while keeping it readable"
+    requires: [S14]
+    covers: ["2.11", "2.12", "2.13"]
+    lectures:
+      - id: S15-L01
+        title: "List comprehensions"
+        minutes: 10
+        kind: live-coding
+        outcome: "Rewrite a loop as a comprehension and back"
+        requires: [S14]
+      - id: S15-L02
+        title: "Set and dictionary comprehensions"
+        minutes: 7
+        kind: live-coding
+        outcome: "Build sets and dictionaries in one expression"
+        requires: [S15-L01]
+      - id: S15-L03
+        title: "When a comprehension is the wrong choice"
+        minutes: 6
+        kind: live-coding
+        outcome: "Judge when a loop reads better"
+        requires: [S15-L02]
+      - id: S15-L04
+        title: "Functions are values"
+        minutes: 8
+        kind: live-coding
+        outcome: "Pass a function to another function"
+        requires: [S15-L03]
+      - id: S15-L05
+        title: "Lambda functions and sort keys"
+        minutes: 8
+        kind: live-coding
+        outcome: "Sort records with a key function"
+        requires: [S15-L04]
+      - id: S15-L06
+        title: "map, filter and reduce"
+        minutes: 9
+        kind: live-coding
+        outcome: "Compare functional tools with comprehensions"
+        requires: [S15-L05]
+  - id: S16
+    title: "Iterators, Generators, Closures and Decorators"
+    outcome: "Produce values lazily and wrap functions with new behavior"
+    requires: [S15]
+    covers: ["2.14", "2.15"]
+    lectures:
+      - id: S16-L01
+        title: "What a for loop really does"
+        minutes: 9
+        kind: live-coding
+        outcome: "Drive an iterator by hand with next"
+        requires: [S15]
+      - id: S16-L02
+        title: "Writing your own iterator class"
+        minutes: 9
+        kind: live-coding
+        outcome: "Implement the iterator protocol"
+        requires: [S16-L01]
+      - id: S16-L03
+        title: "Generators and yield"
+        minutes: 10
+        kind: live-coding
+        outcome: "Write a generator that pauses and resumes"
+        requires: [S16-L02]
+      - id: S16-L04
+        title: "Generator pipelines for large files"
+        minutes: 10
+        kind: live-coding
+        outcome: "Process a file larger than memory"
+        requires: [S16-L03]
+      - id: S16-L05
+        title: "itertools highlights"
+        minutes: 9
+        kind: live-coding
+        outcome: "Combine iterators with standard tools"
+        requires: [S16-L04]
+      - id: S16-L06
+        title: "Closures: functions that remember"
+        minutes: 10
+        kind: live-coding
+        outcome: "Explain what a closure captures, and when"
+        requires: [S16-L05]
+      - id: S16-L07
+        title: "Decorators from first principles"
+        minutes: 12
+        kind: live-coding
+        outcome: "Build a decorator without the @ syntax first"
+        requires: [S16-L06]
+      - id: S16-L08
+        title: "Decorators with arguments and functools.wraps"
+        minutes: 10
+        kind: live-coding
+        outcome: "Write a configurable decorator that keeps metadata"
+        requires: [S16-L07]
+      - id: S16-L09
+        title: "Build together: a retry decorator"
+        minutes: 10
+        kind: live-coding
+        outcome: "Combine closures, exceptions and decorators"
+        requires: [S16-L08]
+  - id: S17
+    title: "Text Patterns, Dates and Times"
+    outcome: "Extract patterns from text and handle time without mistakes"
+    requires: [S16]
+    covers: ["2.16", "2.17"]
+    lectures:
+      - id: S17-L01
+        title: "Regular expressions: the core symbols"
+        minutes: 11
+        kind: live-coding
+        outcome: "Read and write basic patterns"
+        requires: [S16]
+      - id: S17-L02
+        title: "Groups, named groups and substitution"
+        minutes: 10
+        kind: live-coding
+        outcome: "Extract structured fields from text"
+        requires: [S17-L01]
+      - id: S17-L03
+        title: "Greedy matching and when not to use regex"
+        minutes: 8
+        kind: live-coding
+        outcome: "Fix over-matching and choose simpler tools"
+        requires: [S17-L02]
+      - id: S17-L04
+        title: "Dates, times and timedelta"
+        minutes: 9
+        kind: live-coding
+        outcome: "Calculate with dates and durations"
+        requires: [S17-L03]
+      - id: S17-L05
+        title: "Time zones without tears"
+        minutes: 10
+        kind: live-coding
+        outcome: "Store UTC and display local time with zoneinfo"
+        requires: [S17-L04]
+      - id: S17-L06
+        title: "Parsing and formatting dates"
+        minutes: 7
+        kind: live-coding
+        outcome: "Convert between text and datetime objects"
+        requires: [S17-L05]
+      - id: S17-L07
+        title: "M11 Log Analyzer: regex meets datetime"
+        minutes: 15
+        kind: project
+        outcome: "Turn raw logs into an hourly error report"
+        requires: [S17-L06]
+  - id: S18
+    title: "Type Hints and Static Checking"
+    outcome: "Use types to catch bugs before running the program"
+    requires: [S12, S16]
+    covers: ["2.18"]
+    lectures:
+      - id: S18-L01
+        title: "What type hints do, and do not do"
+        minutes: 7
+        kind: concept
+        outcome: "Explain why hints are not enforced at run time"
+        requires: [S12, S16]
+      - id: S18-L02
+        title: "Annotating functions and collections"
+        minutes: 9
+        kind: live-coding
+        outcome: "Annotate everyday code accurately"
+        requires: [S18-L01]
+      - id: S18-L03
+        title: "Optional values and unions"
+        minutes: 8
+        kind: live-coding
+        outcome: "Handle None in a way a type checker can verify"
+        requires: [S18-L02]
+      - id: S18-L04
+        title: "Running a type checker"
+        minutes: 10
+        kind: live-coding
+        outcome: "Read and fix mypy errors"
+        requires: [S18-L03]
+      - id: S18-L05
+        title: "Typing a real module, start to finish"
+        minutes: 10
+        kind: live-coding
+        outcome: "Add hints to existing code incrementally"
+        requires: [S18-L04]
+  - id: S19
+    title: "Bridge: First Commits and First Tests"
+    outcome: "Save history and test code from here on, ahead of the deep dives in Phase 10"
+    requires: [S14, S18]
+    covers: []
+    lectures:
+      - id: S19-L01
+        title: "Why version control: a safety net"
+        minutes: 6
+        kind: concept
+        outcome: "Explain commits as restorable snapshots"
+        requires: [S14, S18]
+      - id: S19-L02
+        title: "Just enough Git: init, add, commit, log"
+        minutes: 10
+        kind: live-coding
+        outcome: "Record a project's history locally"
+        requires: [S19-L01]
+      - id: S19-L03
+        title: "Pushing to GitHub"
+        minutes: 9
+        kind: live-coding
+        outcome: "Publish a repository without leaking secrets"
+        requires: [S19-L02]
+      - id: S19-L04
+        title: "Just enough pytest: your first test"
+        minutes: 10
+        kind: live-coding
+        outcome: "Write and run a test for a function"
+        requires: [S19-L03]
+      - id: S19-L05
+        title: "Testing errors and edge cases"
+        minutes: 9
+        kind: live-coding
+        outcome: "Test that code fails correctly"
+        requires: [S19-L04]
+  - id: S20
+    title: "Phase 2 Projects"
+    outcome: "Build four tested, file-backed applications"
+    requires: [S18, S19]
+    covers: []
+    lectures:
+      - id: S20-L01
+        title: "M07 Library Management: modeling the domain"
+        minutes: 14
+        kind: project
+        outcome: "Turn requirements into cooperating classes"
+        requires: [S18, S19]
+      - id: S20-L02
+        title: "M07 Library Management: loans, due dates and tests"
+        minutes: 16
+        kind: project
+        outcome: "Enforce lending rules with tests as proof"
+        requires: [S20-L01]
+      - id: S20-L03
+        title: "M08 Personal Finance Manager: storage layer"
+        minutes: 14
+        kind: project
+        outcome: "Separate storage from business rules"
+        requires: [S20-L02]
+      - id: S20-L04
+        title: "M08 Personal Finance Manager: budgets and reports"
+        minutes: 16
+        kind: project
+        outcome: "Produce monthly budget reports from saved data"
+        requires: [S20-L03]
+      - id: S20-L05
+        title: "M09 Inventory Management: stock movements"
+        minutes: 15
+        kind: project
+        outcome: "Derive stock levels from a movement history"
+        requires: [S20-L04]
+      - id: S20-L06
+        title: "M09 Inventory Management: import, export and alerts"
+        minutes: 14
+        kind: project
+        outcome: "Exchange inventory data as CSV and JSON"
+        requires: [S20-L05]
+      - id: S20-L07
+        title: "M10 File Organizer: dry run first"
+        minutes: 16
+        kind: project
+        outcome: "Move files safely with preview and undo"
+        requires: [S20-L06]

@@ -1,0 +1,275 @@
+id: "8"
+order: 8
+title: "Data Science and Machine Learning"
+goal: "Analyze data and train, evaluate and ship models honestly."
+sections:
+  - id: S58
+    title: "NumPy and Pandas"
+    outcome: "Handle tabular data efficiently"
+    requires: [S20]
+    covers: ["8.1", "8.2"]
+    lectures:
+      - id: S58-L01
+        title: "Why arrays are fast"
+        minutes: 9
+        kind: live-coding
+        outcome: "Compare a loop with a vectorized operation"
+        requires: [S20]
+      - id: S58-L02
+        title: "Indexing, slicing and masks"
+        minutes: 10
+        kind: live-coding
+        outcome: "Select array data without loops"
+        requires: [S58-L01]
+      - id: S58-L03
+        title: "Broadcasting"
+        minutes: 10
+        kind: live-coding
+        outcome: "Predict the result shape of an operation"
+        requires: [S58-L02]
+      - id: S58-L04
+        title: "Series and DataFrames"
+        minutes: 10
+        kind: live-coding
+        outcome: "Load and inspect a dataset"
+        requires: [S58-L03]
+      - id: S58-L05
+        title: "Selecting and filtering rows and columns"
+        minutes: 10
+        kind: live-coding
+        outcome: "Use loc and iloc correctly"
+        requires: [S58-L04]
+      - id: S58-L06
+        title: "Grouping and aggregating"
+        minutes: 10
+        kind: live-coding
+        outcome: "Summarize data by group"
+        requires: [S58-L05]
+      - id: S58-L07
+        title: "Joining and reshaping tables"
+        minutes: 10
+        kind: live-coding
+        outcome: "Merge and pivot datasets"
+        requires: [S58-L06]
+      - id: S58-L08
+        title: "Copy-on-Write and method chaining"
+        minutes: 8
+        kind: live-coding
+        outcome: "Write pandas code free of chained assignment"
+        requires: [S58-L07]
+  - id: S59
+    title: "Cleaning, Exploring and Visualizing Data"
+    outcome: "Turn raw data into trustworthy insight"
+    requires: [S58]
+    covers: ["8.3", "8.4", "8.5"]
+    lectures:
+      - id: S59-L01
+        title: "Missing, duplicated and wrong data"
+        minutes: 11
+        kind: live-coding
+        outcome: "Choose and justify a cleaning strategy"
+        requires: [S58]
+      - id: S59-L02
+        title: "Types, categories and dates"
+        minutes: 9
+        kind: live-coding
+        outcome: "Convert columns to useful types"
+        requires: [S59-L01]
+      - id: S59-L03
+        title: "Charts with Matplotlib"
+        minutes: 10
+        kind: live-coding
+        outcome: "Build a chart from figure and axes"
+        requires: [S59-L02]
+      - id: S59-L04
+        title: "Statistical charts with Seaborn"
+        minutes: 10
+        kind: live-coding
+        outcome: "Compare distributions and groups"
+        requires: [S59-L03]
+      - id: S59-L05
+        title: "Choosing an honest chart"
+        minutes: 8
+        kind: concept
+        outcome: "Avoid misleading scales and chart types"
+        requires: [S59-L04]
+      - id: S59-L06
+        title: "Exploratory analysis, start to finish"
+        minutes: 14
+        kind: live-coding
+        outcome: "Move from question to evidence"
+        requires: [S59-L05]
+      - id: S59-L07
+        title: "M23 Sales Analytics: clean, explore, explain"
+        minutes: 16
+        kind: project
+        outcome: "Deliver findings a manager can act on"
+        requires: [S59-L06]
+  - id: S60
+    title: "Statistics and Probability for Developers"
+    outcome: "Reason about uncertainty without heavy mathematics"
+    requires: [S58]
+    covers: ["8.6"]
+    lectures:
+      - id: S60-L01
+        title: "Averages, spread and outliers"
+        minutes: 9
+        kind: live-coding
+        outcome: "Choose summaries that suit the data"
+        requires: [S58]
+      - id: S60-L02
+        title: "Distributions you will meet"
+        minutes: 10
+        kind: live-coding
+        outcome: "Recognize common shapes by simulation"
+        requires: [S60-L01]
+      - id: S60-L03
+        title: "Probability and Bayes with real examples"
+        minutes: 10
+        kind: live-coding
+        outcome: "Update a belief from evidence"
+        requires: [S60-L02]
+      - id: S60-L04
+        title: "Sampling and confidence intervals"
+        minutes: 10
+        kind: live-coding
+        outcome: "Estimate uncertainty with the bootstrap"
+        requires: [S60-L03]
+      - id: S60-L05
+        title: "Correlation, causation and A/B tests"
+        minutes: 10
+        kind: live-coding
+        outcome: "Interpret an experiment carefully"
+        requires: [S60-L04]
+  - id: S61
+    title: "Supervised Learning with scikit-learn"
+    outcome: "Train models that generalize to new data"
+    requires: [S59, S60]
+    covers: ["8.7", "8.8", "8.9", "8.13"]
+    lectures:
+      - id: S61-L01
+        title: "What machine learning is, and is not"
+        minutes: 8
+        kind: concept
+        outcome: "Decide whether a problem needs learning"
+        requires: [S59, S60]
+      - id: S61-L02
+        title: "Train and test: the golden rule"
+        minutes: 10
+        kind: live-coding
+        outcome: "Split data and explain leakage"
+        requires: [S61-L01]
+      - id: S61-L03
+        title: "Linear regression"
+        minutes: 11
+        kind: live-coding
+        outcome: "Fit and interpret a line"
+        requires: [S61-L02]
+      - id: S61-L04
+        title: "Logistic regression"
+        minutes: 10
+        kind: live-coding
+        outcome: "Predict and interpret probabilities"
+        requires: [S61-L03]
+      - id: S61-L05
+        title: "Decision trees"
+        minutes: 10
+        kind: live-coding
+        outcome: "Read and limit a tree"
+        requires: [S61-L04]
+      - id: S61-L06
+        title: "Random forests"
+        minutes: 10
+        kind: live-coding
+        outcome: "Explain why many trees beat one"
+        requires: [S61-L05]
+      - id: S61-L07
+        title: "Overfitting and underfitting"
+        minutes: 10
+        kind: live-coding
+        outcome: "Diagnose both with learning curves"
+        requires: [S61-L06]
+      - id: S61-L08
+        title: "Pipelines: preprocessing without leakage"
+        minutes: 11
+        kind: live-coding
+        outcome: "Combine preparation and model"
+        requires: [S61-L07]
+  - id: S62
+    title: "Evaluation, Features and Clustering"
+    outcome: "Improve models and judge them fairly"
+    requires: [S61]
+    covers: ["8.10", "8.11", "8.12"]
+    lectures:
+      - id: S62-L01
+        title: "Regression metrics"
+        minutes: 8
+        kind: live-coding
+        outcome: "Report error in useful units"
+        requires: [S61]
+      - id: S62-L02
+        title: "Precision, recall and the cost of being wrong"
+        minutes: 11
+        kind: live-coding
+        outcome: "Choose a metric and threshold from consequences"
+        requires: [S62-L01]
+      - id: S62-L03
+        title: "Cross-validation and tuning"
+        minutes: 10
+        kind: live-coding
+        outcome: "Compare models without fooling yourself"
+        requires: [S62-L02]
+      - id: S62-L04
+        title: "Feature engineering"
+        minutes: 11
+        kind: live-coding
+        outcome: "Create and test useful features"
+        requires: [S62-L03]
+      - id: S62-L05
+        title: "Clustering with k-means"
+        minutes: 10
+        kind: live-coding
+        outcome: "Group unlabeled data and question the groups"
+        requires: [S62-L04]
+  - id: S63
+    title: "Shipping Models and Phase 8 Projects"
+    outcome: "Serve a model and complete three projects"
+    requires: [S56, S62]
+    covers: ["8.14"]
+    lectures:
+      - id: S63-L01
+        title: "Saving models safely"
+        minutes: 9
+        kind: live-coding
+        outcome: "Persist a model and explain pickle risks"
+        requires: [S56, S62]
+      - id: S63-L02
+        title: "Serving predictions with FastAPI"
+        minutes: 11
+        kind: live-coding
+        outcome: "Validate input and return predictions"
+        requires: [S63-L01]
+      - id: S63-L03
+        title: "M21 House Price Prediction: baseline to forest"
+        minutes: 16
+        kind: project
+        outcome: "Beat a baseline with evidence"
+        requires: [S63-L02]
+      - id: S63-L04
+        title: "M21 House Price Prediction: errors and limits"
+        minutes: 12
+        kind: project
+        outcome: "Explain where a model fails"
+        requires: [S63-L03]
+      - id: S63-L05
+        title: "M22 Customer Segmentation: groups that mean something"
+        minutes: 15
+        kind: project
+        outcome: "Turn clusters into usable descriptions"
+        requires: [S63-L04]
+      - id: S63-L06
+        title: "M24 Spam Classifier: text into numbers"
+        minutes: 15
+        kind: project
+        outcome: "Build and evaluate a text classifier"
+        requires: [S63-L05]

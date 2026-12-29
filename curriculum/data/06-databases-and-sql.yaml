@@ -1,0 +1,245 @@
+id: "6"
+order: 6
+title: "Databases and SQL"
+goal: "Design, query and maintain databases behind real applications."
+sections:
+  - id: S46
+    title: "Relational Thinking and SQL with SQLite"
+    outcome: "Model data as tables and query it with SQL"
+    requires: [S20]
+    covers: ["6.1", "6.2", "6.3"]
+    lectures:
+      - id: S46-L01
+        title: "Why databases instead of files"
+        minutes: 7
+        kind: concept
+        outcome: "Name the problems a database solves"
+        requires: [S20]
+      - id: S46-L02
+        title: "Tables, rows, keys and constraints"
+        minutes: 10
+        kind: concept
+        outcome: "Design a table that rejects bad data"
+        requires: [S46-L01]
+      - id: S46-L03
+        title: "SELECT, WHERE and ORDER BY"
+        minutes: 10
+        kind: live-coding
+        outcome: "Filter and sort rows"
+        requires: [S46-L02]
+      - id: S46-L04
+        title: "INSERT, UPDATE and DELETE without regret"
+        minutes: 9
+        kind: live-coding
+        outcome: "Change data safely"
+        requires: [S46-L03]
+      - id: S46-L05
+        title: "SQLite from Python"
+        minutes: 10
+        kind: live-coding
+        outcome: "Run queries from Python"
+        requires: [S46-L04]
+      - id: S46-L06
+        title: "SQL injection: see it, then stop it"
+        minutes: 9
+        kind: live-coding
+        outcome: "Use parameters for every value"
+        requires: [S46-L05]
+      - id: S46-L07
+        title: "M20 Movie Library: SQLite with a clean interface"
+        minutes: 16
+        kind: project
+        outcome: "Build a searchable library behind a repository class"
+        requires: [S46-L06]
+  - id: S47
+    title: "PostgreSQL, Relationships and Queries"
+    outcome: "Use a production database and its strengths"
+    requires: [S46]
+    covers: ["6.4", "6.5", "6.6", "6.7"]
+    lectures:
+      - id: S47-L01
+        title: "Running PostgreSQL: one Docker command or a native install"
+        minutes: 10
+        kind: live-coding
+        outcome: "Start PostgreSQL and connect to it"
+        requires: [S46]
+      - id: S47-L02
+        title: "Data types and constraints in PostgreSQL"
+        minutes: 9
+        kind: live-coding
+        outcome: "Choose types that protect data"
+        requires: [S47-L01]
+      - id: S47-L03
+        title: "One-to-many and many-to-many relationships"
+        minutes: 10
+        kind: live-coding
+        outcome: "Model relationships with foreign keys"
+        requires: [S47-L02]
+      - id: S47-L04
+        title: "Normalization in plain language"
+        minutes: 9
+        kind: concept
+        outcome: "Remove duplication from a table design"
+        requires: [S47-L03]
+      - id: S47-L05
+        title: "Joins, drawn and typed"
+        minutes: 12
+        kind: live-coding
+        outcome: "Combine tables and choose the correct join"
+        requires: [S47-L04]
+      - id: S47-L06
+        title: "Aggregations, GROUP BY and HAVING"
+        minutes: 10
+        kind: live-coding
+        outcome: "Summarize data by group"
+        requires: [S47-L05]
+      - id: S47-L07
+        title: "Subqueries and common table expressions"
+        minutes: 10
+        kind: live-coding
+        outcome: "Break a complex query into steps"
+        requires: [S47-L06]
+      - id: S47-L08
+        title: "Window functions"
+        minutes: 10
+        kind: live-coding
+        outcome: "Rank and compare rows without collapsing them"
+        requires: [S47-L07]
+      - id: S47-L09
+        title: "Transactions: all or nothing"
+        minutes: 10
+        kind: live-coding
+        outcome: "Keep data correct when a step fails"
+        requires: [S47-L08]
+      - id: S47-L10
+        title: "Indexes and EXPLAIN"
+        minutes: 11
+        kind: live-coding
+        outcome: "Speed up a query and prove it"
+        requires: [S47-L09]
+  - id: S48
+    title: "SQLAlchemy and Alembic"
+    outcome: "Work with databases through typed Python models"
+    requires: [S47]
+    covers: ["6.8", "6.9"]
+    lectures:
+      - id: S48-L01
+        title: "What an ORM does, and costs"
+        minutes: 7
+        kind: concept
+        outcome: "Decide between ORM and raw SQL"
+        requires: [S47]
+      - id: S48-L02
+        title: "Declaring models with type hints"
+        minutes: 10
+        kind: live-coding
+        outcome: "Define tables as typed classes"
+        requires: [S48-L01]
+      - id: S48-L03
+        title: "Sessions and the unit of work"
+        minutes: 11
+        kind: live-coding
+        outcome: "Explain when changes reach the database"
+        requires: [S48-L02]
+      - id: S48-L04
+        title: "Querying with select"
+        minutes: 10
+        kind: live-coding
+        outcome: "Write ORM queries with filters and joins"
+        requires: [S48-L03]
+      - id: S48-L05
+        title: "Relationships and the N+1 problem"
+        minutes: 11
+        kind: live-coding
+        outcome: "Detect and fix N+1 queries"
+        requires: [S48-L04]
+      - id: S48-L06
+        title: "Migrations with Alembic"
+        minutes: 11
+        kind: live-coding
+        outcome: "Evolve a schema with reviewed migrations"
+        requires: [S48-L05]
+      - id: S48-L07
+        title: "Migrating a table that already has data"
+        minutes: 10
+        kind: live-coding
+        outcome: "Make a breaking change in safe steps"
+        requires: [S48-L06]
+  - id: S49
+    title: "MongoDB and Redis"
+    outcome: "Know what non-relational databases offer"
+    requires: [S48]
+    covers: ["6.10", "6.11"]
+    lectures:
+      - id: S49-L01
+        title: "Documents instead of rows"
+        minutes: 9
+        kind: concept
+        outcome: "Compare embedding with referencing"
+        requires: [S48]
+      - id: S49-L02
+        title: "CRUD with PyMongo"
+        minutes: 10
+        kind: live-coding
+        outcome: "Store and query documents"
+        requires: [S49-L01]
+      - id: S49-L03
+        title: "Aggregation pipelines in MongoDB"
+        minutes: 9
+        kind: live-coding
+        outcome: "Summarize documents in stages"
+        requires: [S49-L02]
+      - id: S49-L04
+        title: "Redis: data structures in memory"
+        minutes: 10
+        kind: live-coding
+        outcome: "Use strings, hashes and sorted sets"
+        requires: [S49-L03]
+      - id: S49-L05
+        title: "Caching with expiry"
+        minutes: 10
+        kind: live-coding
+        outcome: "Cache a query and invalidate it correctly"
+        requires: [S49-L04]
+  - id: S50
+    title: "Database Performance, Security and Project"
+    outcome: "Run a database responsibly and build on it"
+    requires: [S48, S49]
+    covers: ["6.12"]
+    lectures:
+      - id: S50-L01
+        title: "Connection pools and slow queries"
+        minutes: 10
+        kind: live-coding
+        outcome: "Size a pool and find the slowest queries"
+        requires: [S48, S49]
+      - id: S50-L02
+        title: "Least privilege, secrets and backups"
+        minutes: 10
+        kind: live-coding
+        outcome: "Limit access and restore a backup"
+        requires: [S50-L01]
+      - id: S50-L03
+        title: "I03 Inventory Backend: schema and migrations"
+        minutes: 15
+        kind: project
+        outcome: "Design a movement-based inventory schema"
+        requires: [S50-L02]
+      - id: S50-L04
+        title: "I03 Inventory Backend: services and transactions"
+        minutes: 16
+        kind: project
+        outcome: "Prevent overselling under concurrent orders"
+        requires: [S50-L03]
+      - id: S50-L05
+        title: "I03 Inventory Backend: reports and indexes"
+        minutes: 13
+        kind: project
+        outcome: "Answer business questions efficiently"
+        requires: [S50-L04]
+      - id: S50-L06
+        title: "I03 Inventory Backend: testing against a real database"
+        minutes: 14
+        kind: project
+        outcome: "Test with isolated transactions"
+        requires: [S50-L05]

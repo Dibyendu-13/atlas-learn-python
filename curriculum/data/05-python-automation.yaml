@@ -1,0 +1,251 @@
+id: "5"
+order: 5
+title: "Python Automation"
+goal: "Automate the repetitive work found in real offices."
+sections:
+  - id: S40
+    title: "Files, the System and Command-Line Tools"
+    outcome: "Automate files and package scripts as proper commands"
+    requires: [S20]
+    covers: ["5.1", "5.2", "5.10"]
+    lectures:
+      - id: S40-L01
+        title: "Automation mindset: what is worth automating?"
+        minutes: 6
+        kind: concept
+        outcome: "Estimate whether a task repays automation"
+        requires: [S20]
+      - id: S40-L02
+        title: "Environment, processes and subprocess"
+        minutes: 10
+        kind: live-coding
+        outcome: "Run external programs without shell injection"
+        requires: [S40-L01]
+      - id: S40-L03
+        title: "Finding, renaming and archiving files"
+        minutes: 10
+        kind: live-coding
+        outcome: "Batch-process files with a dry run"
+        requires: [S40-L02]
+      - id: S40-L04
+        title: "Watching a folder for changes"
+        minutes: 8
+        kind: live-coding
+        outcome: "React to new files by polling safely"
+        requires: [S40-L03]
+      - id: S40-L05
+        title: "Command-line arguments with argparse"
+        minutes: 9
+        kind: live-coding
+        outcome: "Parse arguments using the standard library"
+        requires: [S40-L04]
+      - id: S40-L06
+        title: "Better CLIs with Typer"
+        minutes: 10
+        kind: live-coding
+        outcome: "Build a multi-command tool from type hints"
+        requires: [S40-L05]
+      - id: S40-L07
+        title: "Exit codes, help text and progress bars"
+        minutes: 8
+        kind: live-coding
+        outcome: "Make a tool behave well for people and scripts"
+        requires: [S40-L06]
+  - id: S41
+    title: "Spreadsheets, PDFs and Reports"
+    outcome: "Read, create and combine office documents"
+    requires: [S40]
+    covers: ["5.3", "5.4", "5.12"]
+    lectures:
+      - id: S41-L01
+        title: "Reading spreadsheets with openpyxl"
+        minutes: 10
+        kind: live-coding
+        outcome: "Extract typed rows from a workbook"
+        requires: [S40]
+      - id: S41-L02
+        title: "Writing formatted workbooks"
+        minutes: 10
+        kind: live-coding
+        outcome: "Create styled sheets with formulas and charts"
+        requires: [S41-L01]
+      - id: S41-L03
+        title: "Cleaning a messy workbook"
+        minutes: 10
+        kind: live-coding
+        outcome: "Normalize inconsistent spreadsheet data"
+        requires: [S41-L02]
+      - id: S41-L04
+        title: "Reading, merging and splitting PDFs"
+        minutes: 10
+        kind: live-coding
+        outcome: "Manipulate PDFs and recognize scanned pages"
+        requires: [S41-L03]
+      - id: S41-L05
+        title: "Creating PDFs from data"
+        minutes: 10
+        kind: live-coding
+        outcome: "Generate a paginated PDF"
+        requires: [S41-L04]
+      - id: S41-L06
+        title: "Report templates with Jinja"
+        minutes: 10
+        kind: live-coding
+        outcome: "Separate report layout from data"
+        requires: [S41-L05]
+  - id: S42
+    title: "Email and REST APIs"
+    outcome: "Exchange data with other systems reliably"
+    requires: [S40]
+    covers: ["5.5", "5.6"]
+    lectures:
+      - id: S42-L01
+        title: "Composing email in Python"
+        minutes: 9
+        kind: live-coding
+        outcome: "Build a message with text, HTML and attachments"
+        requires: [S40]
+      - id: S42-L02
+        title: "Sending safely with a local test server"
+        minutes: 9
+        kind: live-coding
+        outcome: "Send mail in development without reaching real people"
+        requires: [S42-L01]
+      - id: S42-L03
+        title: "Calling REST APIs"
+        minutes: 10
+        kind: live-coding
+        outcome: "Send requests and parse responses"
+        requires: [S42-L02, S30-L01]
+      - id: S42-L04
+        title: "API keys, headers and environment variables"
+        minutes: 8
+        kind: live-coding
+        outcome: "Authenticate without putting secrets in code"
+        requires: [S42-L03]
+      - id: S42-L05
+        title: "Pagination, rate limits and retries"
+        minutes: 11
+        kind: live-coding
+        outcome: "Fetch complete datasets politely"
+        requires: [S42-L04]
+  - id: S43
+    title: "Web Scraping and Browser Automation"
+    outcome: "Collect web data responsibly"
+    requires: [S42]
+    covers: ["5.7", "5.8"]
+    lectures:
+      - id: S43-L01
+        title: "Before you scrape: law, terms and manners"
+        minutes: 7
+        kind: concept
+        outcome: "Decide whether scraping a site is acceptable"
+        requires: [S42]
+      - id: S43-L02
+        title: "How a web page is built"
+        minutes: 7
+        kind: concept
+        outcome: "Read HTML structure and find selectors"
+        requires: [S43-L01]
+      - id: S43-L03
+        title: "Extracting data with BeautifulSoup"
+        minutes: 11
+        kind: live-coding
+        outcome: "Parse a practice site into records"
+        requires: [S43-L02]
+      - id: S43-L04
+        title: "Crawling several pages"
+        minutes: 10
+        kind: live-coding
+        outcome: "Follow links with delays and deduplication"
+        requires: [S43-L03]
+      - id: S43-L05
+        title: "Browser automation with Playwright"
+        minutes: 11
+        kind: live-coding
+        outcome: "Control a browser with reliable locators"
+        requires: [S43-L04]
+      - id: S43-L06
+        title: "Forms, waiting and screenshots"
+        minutes: 10
+        kind: live-coding
+        outcome: "Automate a form on a local practice site"
+        requires: [S43-L05]
+  - id: S44
+    title: "Scheduling, Logging and Recovery"
+    outcome: "Run automation unattended and learn when it fails"
+    requires: [S41, S43]
+    covers: ["5.9", "5.11"]
+    lectures:
+      - id: S44-L01
+        title: "Logging instead of printing"
+        minutes: 10
+        kind: live-coding
+        outcome: "Configure levels, handlers and formats"
+        requires: [S41, S43]
+      - id: S44-L02
+        title: "Error recovery: retry, skip, alert, stop"
+        minutes: 10
+        kind: live-coding
+        outcome: "Choose a recovery policy for each failure"
+        requires: [S44-L01]
+      - id: S44-L03
+        title: "Idempotent jobs: safe to run twice"
+        minutes: 9
+        kind: live-coding
+        outcome: "Design a job that repeats without damage"
+        requires: [S44-L02]
+      - id: S44-L04
+        title: "Scheduling with cron and Task Scheduler"
+        minutes: 10
+        kind: live-coding
+        outcome: "Schedule a script on any operating system"
+        requires: [S44-L03]
+      - id: S44-L05
+        title: "Scheduling inside Python"
+        minutes: 8
+        kind: live-coding
+        outcome: "Run periodic jobs from one process"
+        requires: [S44-L04]
+  - id: S45
+    title: "Phase 5 Projects"
+    outcome: "Deliver four automation tools"
+    requires: [S41, S43, S44]
+    covers: []
+    lectures:
+      - id: S45-L01
+        title: "M16 Job Listing Tracker: collect and deduplicate"
+        minutes: 15
+        kind: project
+        outcome: "Collect listings from a local sample site"
+        requires: [S41, S43, S44]
+      - id: S45-L02
+        title: "M16 Job Listing Tracker: changes and alerts"
+        minutes: 12
+        kind: project
+        outcome: "Report only what is new"
+        requires: [S45-L01]
+      - id: S45-L03
+        title: "M17 Automated Report Generator: from CSV to PDF"
+        minutes: 16
+        kind: project
+        outcome: "Build a templated report from raw data"
+        requires: [S45-L02]
+      - id: S45-L04
+        title: "M18 Website Monitor: checks and history"
+        minutes: 14
+        kind: project
+        outcome: "Record uptime and response times concurrently"
+        requires: [S45-L03]
+      - id: S45-L05
+        title: "M18 Website Monitor: alerts without noise"
+        minutes: 11
+        kind: project
+        outcome: "Alert on state changes only"
+        requires: [S45-L04]
+      - id: S45-L06
+        title: "M19 Spreadsheet Processor: validate, merge, summarize"
+        minutes: 16
+        kind: project
+        outcome: "Merge workbooks and report rejected rows"
+        requires: [S45-L05]

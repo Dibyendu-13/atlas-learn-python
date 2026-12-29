@@ -1,0 +1,359 @@
+id: "7"
+order: 7
+title: "Backend Web Development"
+goal: "Design, secure and deploy web APIs with FastAPI."
+sections:
+  - id: S51
+    title: "HTTP, REST and the Framework Landscape"
+    outcome: "Understand the web beneath the frameworks"
+    requires: [S30, S50]
+    covers: ["7.1", "7.2", "7.3"]
+    lectures:
+      - id: S51-L01
+        title: "What happens when you open a URL"
+        minutes: 10
+        kind: concept
+        outcome: "Follow a request through DNS, TCP, TLS and HTTP"
+        requires: [S30, S50]
+      - id: S51-L02
+        title: "Methods, status codes and headers"
+        minutes: 10
+        kind: live-coding
+        outcome: "Choose correct methods and status codes"
+        requires: [S51-L01]
+      - id: S51-L03
+        title: "A tiny web server with only the standard library"
+        minutes: 10
+        kind: live-coding
+        outcome: "See what frameworks do for you"
+        requires: [S51-L02]
+      - id: S51-L04
+        title: "Designing a REST API"
+        minutes: 11
+        kind: concept
+        outcome: "Name resources and shape responses"
+        requires: [S51-L03]
+      - id: S51-L05
+        title: "Flask in one sitting"
+        minutes: 11
+        kind: live-coding
+        outcome: "Build a small application in Flask"
+        requires: [S51-L04]
+      - id: S51-L06
+        title: "Django in one sitting"
+        minutes: 13
+        kind: live-coding
+        outcome: "Build a small application with models and admin"
+        requires: [S51-L05]
+      - id: S51-L07
+        title: "Flask, Django or FastAPI?"
+        minutes: 6
+        kind: concept
+        outcome: "Choose a framework for a set of requirements"
+        requires: [S51-L06]
+  - id: S52
+    title: "FastAPI Foundations"
+    outcome: "Build validated, documented endpoints"
+    requires: [S26, S51]
+    covers: ["7.4", "7.5", "7.15"]
+    lectures:
+      - id: S52-L01
+        title: "Your first FastAPI application"
+        minutes: 9
+        kind: live-coding
+        outcome: "Serve and explore an endpoint"
+        requires: [S26, S51]
+      - id: S52-L02
+        title: "Path and query parameters"
+        minutes: 10
+        kind: live-coding
+        outcome: "Read typed values from a URL"
+        requires: [S52-L01]
+      - id: S52-L03
+        title: "Request bodies with Pydantic"
+        minutes: 10
+        kind: live-coding
+        outcome: "Validate incoming JSON"
+        requires: [S52-L02]
+      - id: S52-L04
+        title: "Pydantic validators and nested models"
+        minutes: 10
+        kind: live-coding
+        outcome: "Enforce rules across fields"
+        requires: [S52-L03]
+      - id: S52-L05
+        title: "Response models: what you expose"
+        minutes: 9
+        kind: live-coding
+        outcome: "Prevent internal fields from leaking"
+        requires: [S52-L04]
+      - id: S52-L06
+        title: "Errors and exception handlers"
+        minutes: 10
+        kind: live-coding
+        outcome: "Return consistent error responses"
+        requires: [S52-L05]
+      - id: S52-L07
+        title: "Dependency injection in FastAPI"
+        minutes: 11
+        kind: live-coding
+        outcome: "Share logic with Depends"
+        requires: [S52-L06, S28-L04]
+      - id: S52-L08
+        title: "async def or def?"
+        minutes: 9
+        kind: live-coding
+        outcome: "Choose correctly and avoid blocking the server"
+        requires: [S52-L07]
+      - id: S52-L09
+        title: "API documentation people can use"
+        minutes: 8
+        kind: live-coding
+        outcome: "Improve the generated OpenAPI documentation"
+        requires: [S52-L08]
+  - id: S53
+    title: "Data-Driven APIs"
+    outcome: "Connect an API to a database and structure it to grow"
+    requires: [S52]
+    covers: ["7.6", "7.10", "7.11", "7.12"]
+    lectures:
+      - id: S53-L01
+        title: "Project structure: routers, services, repositories"
+        minutes: 10
+        kind: live-coding
+        outcome: "Organize an API by responsibility"
+        requires: [S52]
+      - id: S53-L02
+        title: "Settings from the environment"
+        minutes: 7
+        kind: live-coding
+        outcome: "Load typed configuration"
+        requires: [S53-L01]
+      - id: S53-L03
+        title: "Database sessions per request"
+        minutes: 10
+        kind: live-coding
+        outcome: "Manage a session with a dependency"
+        requires: [S53-L02]
+      - id: S53-L04
+        title: "CRUD: create and read"
+        minutes: 10
+        kind: live-coding
+        outcome: "Implement create and read endpoints"
+        requires: [S53-L03]
+      - id: S53-L05
+        title: "CRUD: update and delete"
+        minutes: 10
+        kind: live-coding
+        outcome: "Handle partial updates and missing records"
+        requires: [S53-L04]
+      - id: S53-L06
+        title: "Pagination, filtering and sorting"
+        minutes: 12
+        kind: live-coding
+        outcome: "Compare offset and cursor pagination"
+        requires: [S53-L05]
+      - id: S53-L07
+        title: "File uploads done safely"
+        minutes: 10
+        kind: live-coding
+        outcome: "Limit size, check content and store files safely"
+        requires: [S53-L06]
+      - id: S53-L08
+        title: "Middleware: around every request"
+        minutes: 9
+        kind: live-coding
+        outcome: "Add request IDs and timing"
+        requires: [S53-L07]
+      - id: S53-L09
+        title: "Testing API endpoints"
+        minutes: 10
+        kind: live-coding
+        outcome: "Test endpoints with overridden dependencies"
+        requires: [S53-L08]
+  - id: S54
+    title: "Authentication, Authorization and API Security"
+    outcome: "Protect users and data"
+    requires: [S53]
+    covers: ["7.7", "7.8", "7.9", "7.18"]
+    lectures:
+      - id: S54-L01
+        title: "Who are you, and what may you do?"
+        minutes: 7
+        kind: concept
+        outcome: "Separate authentication from authorization"
+        requires: [S53]
+      - id: S54-L02
+        title: "Hashing passwords properly"
+        minutes: 10
+        kind: live-coding
+        outcome: "Store passwords with Argon2"
+        requires: [S54-L01]
+      - id: S54-L03
+        title: "Sessions and tokens compared"
+        minutes: 8
+        kind: concept
+        outcome: "Weigh server sessions against tokens"
+        requires: [S54-L02]
+      - id: S54-L04
+        title: "JWT: what is inside a token"
+        minutes: 10
+        kind: live-coding
+        outcome: "Create and verify a signed token"
+        requires: [S54-L03]
+      - id: S54-L05
+        title: "Login, access tokens and refresh tokens"
+        minutes: 13
+        kind: live-coding
+        outcome: "Implement login with token rotation"
+        requires: [S54-L04]
+      - id: S54-L06
+        title: "Roles, permissions and ownership checks"
+        minutes: 10
+        kind: live-coding
+        outcome: "Stop users reaching each other's data"
+        requires: [S54-L05]
+      - id: S54-L07
+        title: "OAuth and OpenID Connect explained"
+        minutes: 10
+        kind: concept
+        outcome: "Follow the authorization code flow with PKCE"
+        requires: [S54-L06]
+      - id: S54-L08
+        title: "CORS, CSRF and security headers"
+        minutes: 10
+        kind: live-coding
+        outcome: "Configure browser protections correctly"
+        requires: [S54-L07]
+      - id: S54-L09
+        title: "API attacks and defences"
+        minutes: 11
+        kind: live-coding
+        outcome: "Find and fix common API flaws in a sample"
+        requires: [S54-L08]
+  - id: S55
+    title: "Real Time, Background Work and Scale"
+    outcome: "Keep APIs responsive as usage grows"
+    requires: [S53]
+    covers: ["7.13", "7.14", "7.16", "7.17"]
+    lectures:
+      - id: S55-L01
+        title: "WebSockets: a two-way connection"
+        minutes: 10
+        kind: live-coding
+        outcome: "Exchange messages in real time"
+        requires: [S53]
+      - id: S55-L02
+        title: "Managing connected clients"
+        minutes: 10
+        kind: live-coding
+        outcome: "Broadcast and handle disconnection"
+        requires: [S55-L01]
+      - id: S55-L03
+        title: "Background tasks and job queues"
+        minutes: 11
+        kind: live-coding
+        outcome: "Choose between in-process tasks and a queue"
+        requires: [S55-L02]
+      - id: S55-L04
+        title: "Caching API responses"
+        minutes: 10
+        kind: live-coding
+        outcome: "Cache with Redis and HTTP headers"
+        requires: [S55-L03, S49-L05]
+      - id: S55-L05
+        title: "Rate limiting"
+        minutes: 10
+        kind: live-coding
+        outcome: "Limit requests with a shared counter"
+        requires: [S55-L04]
+  - id: S56
+    title: "Production Deployment"
+    outcome: "Put an API on the internet properly"
+    requires: [S54, S55]
+    covers: ["7.19"]
+    lectures:
+      - id: S56-L01
+        title: "What production changes"
+        minutes: 8
+        kind: concept
+        outcome: "List what differs from your laptop"
+        requires: [S54, S55]
+      - id: S56-L02
+        title: "Workers, reverse proxies and HTTPS"
+        minutes: 10
+        kind: live-coding
+        outcome: "Explain each layer before your application"
+        requires: [S56-L01]
+      - id: S56-L03
+        title: "Packaging an API in a container"
+        minutes: 10
+        kind: live-coding
+        outcome: "Build and run an image from a supplied Dockerfile"
+        requires: [S56-L02]
+      - id: S56-L04
+        title: "Health checks, graceful shutdown and migrations"
+        minutes: 10
+        kind: live-coding
+        outcome: "Release without dropping requests"
+        requires: [S56-L03]
+      - id: S56-L05
+        title: "Deploying to a cloud platform"
+        minutes: 12
+        kind: live-coding
+        outcome: "Publish an API and verify it"
+        requires: [S56-L04]
+  - id: S57
+    title: "Phase 7 Projects"
+    outcome: "Build four backends of increasing difficulty"
+    requires: [S54, S55, S56]
+    covers: []
+    lectures:
+      - id: S57-L01
+        title: "I04 Task Management Backend: teams, projects, tasks"
+        minutes: 15
+        kind: project
+        outcome: "Model multi-user data and permissions"
+        requires: [S54, S55, S56]
+      - id: S57-L02
+        title: "I04 Task Management Backend: filters, activity and tests"
+        minutes: 15
+        kind: project
+        outcome: "Add search and an activity history"
+        requires: [S57-L01]
+      - id: S57-L03
+        title: "I07 Authentication Service: accounts and tokens"
+        minutes: 16
+        kind: project
+        outcome: "Build registration, login and token rotation"
+        requires: [S57-L02]
+      - id: S57-L04
+        title: "I07 Authentication Service: reset, lockout and audit"
+        minutes: 15
+        kind: project
+        outcome: "Add recovery without revealing accounts"
+        requires: [S57-L03]
+      - id: S57-L05
+        title: "I05 E-commerce REST API: catalog and cart"
+        minutes: 15
+        kind: project
+        outcome: "Model products, variants and carts"
+        requires: [S57-L04]
+      - id: S57-L06
+        title: "I05 E-commerce REST API: orders and stock"
+        minutes: 16
+        kind: project
+        outcome: "Place orders atomically and idempotently"
+        requires: [S57-L05]
+      - id: S57-L07
+        title: "I06 Real-Time Chat Server: rooms and presence"
+        minutes: 15
+        kind: project
+        outcome: "Manage rooms over WebSockets"
+        requires: [S57-L06]
+      - id: S57-L08
+        title: "I06 Real-Time Chat Server: history and scaling out"
+        minutes: 14
+        kind: project
+        outcome: "Share messages between processes with Redis"
+        requires: [S57-L07]

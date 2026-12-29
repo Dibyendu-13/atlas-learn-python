@@ -1,0 +1,425 @@
+id: "4"
+order: 4
+title: "Data Structures and Algorithms"
+goal: "Solve interview-style problems by recognizing patterns and proving costs."
+sections:
+  - id: S31
+    title: "Big O, Arrays and Window Techniques"
+    outcome: "Estimate cost and solve sequence problems in linear time"
+    requires: [S20]
+    covers: ["4.1", "4.2", "4.13", "4.14"]
+    lectures:
+      - id: S31-L01
+        title: "Big O: how work grows"
+        minutes: 10
+        kind: concept
+        outcome: "Classify code by growth rate"
+        requires: [S20]
+      - id: S31-L02
+        title: "Counting operations in real code"
+        minutes: 10
+        kind: live-coding
+        outcome: "Derive time and space cost from a function"
+        requires: [S31-L01]
+      - id: S31-L03
+        title: "How Python lists work underneath"
+        minutes: 9
+        kind: concept
+        outcome: "Explain amortized append and costly insert"
+        requires: [S31-L02]
+      - id: S31-L04
+        title: "String building and other hidden costs"
+        minutes: 7
+        kind: live-coding
+        outcome: "Spot accidental quadratic code"
+        requires: [S31-L03]
+      - id: S31-L05
+        title: "Two pointers: opposite ends and same direction"
+        minutes: 11
+        kind: live-coding
+        outcome: "Replace a nested loop with two pointers"
+        requires: [S31-L04]
+      - id: S31-L06
+        title: "Sliding window: fixed size"
+        minutes: 9
+        kind: live-coding
+        outcome: "Reuse work between adjacent windows"
+        requires: [S31-L05]
+      - id: S31-L07
+        title: "Sliding window: variable size"
+        minutes: 11
+        kind: live-coding
+        outcome: "Grow and shrink a window under a condition"
+        requires: [S31-L06]
+      - id: S31-L08
+        title: "Challenge walkthrough: arrays and strings"
+        minutes: 15
+        kind: challenge
+        outcome: "Solve challenges CH01, CH04 and CH07 aloud"
+        requires: [S31-L07]
+      - id: S31-L09
+        title: "Challenge walkthrough: pointers and windows"
+        minutes: 16
+        kind: challenge
+        outcome: "Solve challenges CH11, CH14 and CH16 aloud"
+        requires: [S31-L08]
+  - id: S32
+    title: "Linked Lists, Stacks and Queues"
+    outcome: "Build and use linear structures beyond the list"
+    requires: [S31]
+    covers: ["4.3", "4.4"]
+    lectures:
+      - id: S32-L01
+        title: "Linked lists: nodes and references"
+        minutes: 10
+        kind: live-coding
+        outcome: "Build and traverse a singly linked list"
+        requires: [S31]
+      - id: S32-L02
+        title: "Inserting, deleting and reversing"
+        minutes: 12
+        kind: live-coding
+        outcome: "Reverse a list while tracking every reference"
+        requires: [S32-L01]
+      - id: S32-L03
+        title: "Fast and slow pointers"
+        minutes: 9
+        kind: live-coding
+        outcome: "Detect a cycle in constant space"
+        requires: [S32-L02]
+      - id: S32-L04
+        title: "Stacks: last in, first out"
+        minutes: 9
+        kind: live-coding
+        outcome: "Match brackets with a stack"
+        requires: [S32-L03]
+      - id: S32-L05
+        title: "Queues and deque"
+        minutes: 8
+        kind: live-coding
+        outcome: "Choose deque over list for a queue"
+        requires: [S32-L04]
+      - id: S32-L06
+        title: "Monotonic stacks"
+        minutes: 10
+        kind: live-coding
+        outcome: "Find the next greater element in linear time"
+        requires: [S32-L05]
+      - id: S32-L07
+        title: "M13 Expression Calculator: two stacks"
+        minutes: 15
+        kind: project
+        outcome: "Evaluate arithmetic text without eval"
+        requires: [S32-L06]
+      - id: S32-L08
+        title: "Challenge walkthrough: linear structures"
+        minutes: 15
+        kind: challenge
+        outcome: "Solve challenges CH19, CH22 and CH26 aloud"
+        requires: [S32-L07]
+  - id: S33
+    title: "Hash Maps and Recursion"
+    outcome: "Trade memory for speed and solve problems by self-reference"
+    requires: [S32]
+    covers: ["4.5", "4.6"]
+    lectures:
+      - id: S33-L01
+        title: "Hash maps from the inside"
+        minutes: 11
+        kind: live-coding
+        outcome: "Build a small hash map with collision handling"
+        requires: [S32]
+      - id: S33-L02
+        title: "Hash map patterns: complement, group, count"
+        minutes: 10
+        kind: live-coding
+        outcome: "Replace a search with a lookup"
+        requires: [S33-L01]
+      - id: S33-L03
+        title: "Recursion: trusting the smaller problem"
+        minutes: 10
+        kind: live-coding
+        outcome: "Write a base case and a recursive case"
+        requires: [S33-L02]
+      - id: S33-L04
+        title: "The call stack, drawn frame by frame"
+        minutes: 9
+        kind: concept
+        outcome: "Trace recursive calls and their returns"
+        requires: [S33-L03]
+      - id: S33-L05
+        title: "Recursion or iteration?"
+        minutes: 7
+        kind: live-coding
+        outcome: "Convert between forms and respect the recursion limit"
+        requires: [S33-L04]
+      - id: S33-L06
+        title: "M14 LRU Cache: dictionary plus linked list"
+        minutes: 15
+        kind: project
+        outcome: "Combine two structures for constant-time operations"
+        requires: [S33-L05]
+      - id: S33-L07
+        title: "Challenge walkthrough: hashing and recursion"
+        minutes: 15
+        kind: challenge
+        outcome: "Solve challenges CH28, CH31 and CH35 aloud"
+        requires: [S33-L06]
+  - id: S34
+    title: "Searching and Sorting"
+    outcome: "Explain, implement and choose searching and sorting algorithms"
+    requires: [S33]
+    covers: ["4.7", "4.8"]
+    lectures:
+      - id: S34-L01
+        title: "Linear and binary search"
+        minutes: 10
+        kind: live-coding
+        outcome: "Implement binary search with correct boundaries"
+        requires: [S33]
+      - id: S34-L02
+        title: "Binary search on the answer"
+        minutes: 10
+        kind: live-coding
+        outcome: "Search a range of possible answers"
+        requires: [S34-L01]
+      - id: S34-L03
+        title: "Simple sorts: bubble, selection, insertion"
+        minutes: 10
+        kind: live-coding
+        outcome: "Compare quadratic sorts and their best cases"
+        requires: [S34-L02]
+      - id: S34-L04
+        title: "Merge sort"
+        minutes: 11
+        kind: live-coding
+        outcome: "Implement divide and conquer"
+        requires: [S34-L03]
+      - id: S34-L05
+        title: "Quicksort and partitioning"
+        minutes: 11
+        kind: live-coding
+        outcome: "Partition in place and avoid the worst case"
+        requires: [S34-L04]
+      - id: S34-L06
+        title: "How Python sorts, and why stability matters"
+        minutes: 7
+        kind: concept
+        outcome: "Use stable sorting for multi-key order"
+        requires: [S34-L05]
+      - id: S34-L07
+        title: "Challenge walkthrough: search and sort"
+        minutes: 14
+        kind: challenge
+        outcome: "Solve challenges CH38, CH41 and CH44 aloud"
+        requires: [S34-L06]
+  - id: S35
+    title: "Trees, Heaps and Priority Queues"
+    outcome: "Work with hierarchical data"
+    requires: [S34]
+    covers: ["4.9", "4.10"]
+    lectures:
+      - id: S35-L01
+        title: "Binary trees and vocabulary"
+        minutes: 8
+        kind: concept
+        outcome: "Describe a tree by depth, height and balance"
+        requires: [S34]
+      - id: S35-L02
+        title: "Traversals: preorder, inorder, postorder"
+        minutes: 11
+        kind: live-coding
+        outcome: "Traverse a tree recursively and with a stack"
+        requires: [S35-L01]
+      - id: S35-L03
+        title: "Level-order traversal"
+        minutes: 8
+        kind: live-coding
+        outcome: "Visit a tree by level with a queue"
+        requires: [S35-L02]
+      - id: S35-L04
+        title: "Binary search trees"
+        minutes: 11
+        kind: live-coding
+        outcome: "Insert, find and delete in a search tree"
+        requires: [S35-L03]
+      - id: S35-L05
+        title: "Heaps and heapq"
+        minutes: 10
+        kind: live-coding
+        outcome: "Keep the smallest item ready with a heap"
+        requires: [S35-L04]
+      - id: S35-L06
+        title: "Priority queues and top-k problems"
+        minutes: 10
+        kind: live-coding
+        outcome: "Solve top-k without full sorting"
+        requires: [S35-L05]
+      - id: S35-L07
+        title: "Challenge walkthrough: trees and heaps"
+        minutes: 16
+        kind: challenge
+        outcome: "Solve challenges CH47, CH50 and CH54 aloud"
+        requires: [S35-L06]
+  - id: S36
+    title: "Graphs: BFS and DFS"
+    outcome: "Model connections and explore them systematically"
+    requires: [S35]
+    covers: ["4.11", "4.12"]
+    lectures:
+      - id: S36-L01
+        title: "Graphs all around you"
+        minutes: 8
+        kind: concept
+        outcome: "Represent a graph as an adjacency list"
+        requires: [S35]
+      - id: S36-L02
+        title: "Breadth-first search and shortest paths"
+        minutes: 11
+        kind: live-coding
+        outcome: "Find the fewest steps between nodes"
+        requires: [S36-L01]
+      - id: S36-L03
+        title: "Depth-first search and connected components"
+        minutes: 10
+        kind: live-coding
+        outcome: "Count regions in a grid or graph"
+        requires: [S36-L02]
+      - id: S36-L04
+        title: "Topological sort"
+        minutes: 10
+        kind: live-coding
+        outcome: "Order tasks by their dependencies"
+        requires: [S36-L03]
+      - id: S36-L05
+        title: "Dijkstra's algorithm"
+        minutes: 12
+        kind: live-coding
+        outcome: "Find cheapest paths using a priority queue"
+        requires: [S36-L04]
+      - id: S36-L06
+        title: "M15 Maze Solver: watch BFS and DFS explore"
+        minutes: 15
+        kind: project
+        outcome: "Compare search strategies visually"
+        requires: [S36-L05]
+      - id: S36-L07
+        title: "Challenge walkthrough: graphs"
+        minutes: 15
+        kind: challenge
+        outcome: "Solve challenges CH57, CH60 and CH61 aloud"
+        requires: [S36-L06]
+  - id: S37
+    title: "Backtracking and Greedy Algorithms"
+    outcome: "Explore choices systematically and know when local choices suffice"
+    requires: [S36]
+    covers: ["4.15", "4.16"]
+    lectures:
+      - id: S37-L01
+        title: "Backtracking: choose, explore, un-choose"
+        minutes: 11
+        kind: live-coding
+        outcome: "Generate subsets and permutations"
+        requires: [S36]
+      - id: S37-L02
+        title: "Pruning: skipping hopeless branches"
+        minutes: 10
+        kind: live-coding
+        outcome: "Reduce a search space with constraints"
+        requires: [S37-L01]
+      - id: S37-L03
+        title: "Greedy choices and when they fail"
+        minutes: 10
+        kind: live-coding
+        outcome: "Find a counterexample to a greedy idea"
+        requires: [S37-L02]
+      - id: S37-L04
+        title: "Interval problems"
+        minutes: 10
+        kind: live-coding
+        outcome: "Merge and schedule intervals"
+        requires: [S37-L03]
+      - id: S37-L05
+        title: "Challenge walkthrough: backtracking and greedy"
+        minutes: 16
+        kind: challenge
+        outcome: "Solve challenges CH64, CH67 and CH69 aloud"
+        requires: [S37-L04]
+  - id: S38
+    title: "Dynamic Programming"
+    outcome: "Turn exponential recursion into efficient tables"
+    requires: [S37]
+    covers: ["4.17"]
+    lectures:
+      - id: S38-L01
+        title: "Overlapping subproblems: seeing the waste"
+        minutes: 9
+        kind: concept
+        outcome: "Spot repeated work in a recursion tree"
+        requires: [S37]
+      - id: S38-L02
+        title: "Memoization: top-down"
+        minutes: 10
+        kind: live-coding
+        outcome: "Cache a recursive solution"
+        requires: [S38-L01]
+      - id: S38-L03
+        title: "Tabulation: bottom-up"
+        minutes: 10
+        kind: live-coding
+        outcome: "Rebuild the same solution as a table"
+        requires: [S38-L02]
+      - id: S38-L04
+        title: "Defining the state and the transition"
+        minutes: 10
+        kind: live-coding
+        outcome: "Derive a recurrence from a problem statement"
+        requires: [S38-L03]
+      - id: S38-L05
+        title: "Two-dimensional problems"
+        minutes: 12
+        kind: live-coding
+        outcome: "Solve grid and two-string problems"
+        requires: [S38-L04]
+      - id: S38-L06
+        title: "Knapsack and coin problems"
+        minutes: 11
+        kind: live-coding
+        outcome: "Recognize the take-or-skip pattern"
+        requires: [S38-L05]
+      - id: S38-L07
+        title: "Challenge walkthrough: dynamic programming"
+        minutes: 16
+        kind: challenge
+        outcome: "Solve challenges CH72, CH75 and CH76 aloud"
+        requires: [S38-L06]
+  - id: S39
+    title: "Interview Problem-Solving Strategy"
+    outcome: "Perform calmly under interview conditions"
+    requires: [S38]
+    covers: ["4.18"]
+    lectures:
+      - id: S39-L01
+        title: "A six-step framework for any problem"
+        minutes: 9
+        kind: concept
+        outcome: "Move from question to tested solution in order"
+        requires: [S38]
+      - id: S39-L02
+        title: "Recognizing the pattern"
+        minutes: 10
+        kind: concept
+        outcome: "Map problem clues to candidate techniques"
+        requires: [S39-L01]
+      - id: S39-L03
+        title: "Thinking aloud and handling hints"
+        minutes: 7
+        kind: concept
+        outcome: "Explain reasoning while coding"
+        requires: [S39-L02]
+      - id: S39-L04
+        title: "Mock interview: an unseen problem from start to finish"
+        minutes: 16
+        kind: challenge
+        outcome: "Apply the framework to challenge CH78"
+        requires: [S39-L03]

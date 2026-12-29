@@ -1,0 +1,467 @@
+id: "3"
+order: 3
+title: "Advanced Python"
+goal: "Understand how Python works inside and design software that survives change."
+sections:
+  - id: S21
+    title: "The Object Model and Memory"
+    outcome: "Explain what happens in memory when Python code runs"
+    requires: [S20]
+    covers: ["3.1", "3.2", "3.3", "3.4"]
+    lectures:
+      - id: S21-L01
+        title: "Everything is an object: identity, type, value"
+        minutes: 9
+        kind: live-coding
+        outcome: "Distinguish is from == with evidence"
+        requires: [S20]
+      - id: S21-L02
+        title: "Mutable and immutable objects revisited"
+        minutes: 8
+        kind: live-coding
+        outcome: "Predict which operations change an object in place"
+        requires: [S21-L01]
+      - id: S21-L03
+        title: "How arguments are really passed"
+        minutes: 9
+        kind: live-coding
+        outcome: "Explain call-by-sharing with a memory diagram"
+        requires: [S21-L02]
+      - id: S21-L04
+        title: "Reference counting"
+        minutes: 9
+        kind: live-coding
+        outcome: "Track an object's lifetime by its references"
+        requires: [S21-L03]
+      - id: S21-L05
+        title: "Garbage collection and reference cycles"
+        minutes: 10
+        kind: live-coding
+        outcome: "Create a cycle and watch the collector free it"
+        requires: [S21-L04]
+      - id: S21-L06
+        title: "Shallow and deep copies"
+        minutes: 10
+        kind: live-coding
+        outcome: "Choose the correct copy for nested data"
+        requires: [S21-L05]
+      - id: S21-L07
+        title: "Weak references and caches"
+        minutes: 7
+        kind: live-coding
+        outcome: "Cache objects without keeping them alive"
+        requires: [S21-L06]
+      - id: S21-L08
+        title: "Bytecode: reading dis output"
+        minutes: 10
+        kind: live-coding
+        outcome: "Relate source lines to interpreter instructions"
+        requires: [S21-L07]
+  - id: S22
+    title: "Magic Methods and Context Managers"
+    outcome: "Make your objects behave like built-in ones"
+    requires: [S21]
+    covers: ["3.5", "3.6"]
+    lectures:
+      - id: S22-L01
+        title: "How len, + and == find your code"
+        minutes: 8
+        kind: live-coding
+        outcome: "Map operators and built-ins to special methods"
+        requires: [S21]
+      - id: S22-L02
+        title: "Operator overloading: a Money type"
+        minutes: 11
+        kind: live-coding
+        outcome: "Implement arithmetic that refuses invalid mixes"
+        requires: [S22-L01]
+      - id: S22-L03
+        title: "Equality, ordering and hashing"
+        minutes: 10
+        kind: live-coding
+        outcome: "Keep __eq__ and __hash__ consistent"
+        requires: [S22-L02]
+      - id: S22-L04
+        title: "Container methods: behaving like a list"
+        minutes: 9
+        kind: live-coding
+        outcome: "Support indexing, iteration and membership"
+        requires: [S22-L03]
+      - id: S22-L05
+        title: "Context managers with __enter__ and __exit__"
+        minutes: 10
+        kind: live-coding
+        outcome: "Guarantee clean-up even when code fails"
+        requires: [S22-L04]
+      - id: S22-L06
+        title: "contextlib: context managers from generators"
+        minutes: 8
+        kind: live-coding
+        outcome: "Write a context manager as a generator"
+        requires: [S22-L05]
+  - id: S23
+    title: "Descriptors and Metaclasses"
+    outcome: "Understand the machinery behind properties, ORMs and frameworks"
+    requires: [S22]
+    covers: ["3.7", "3.8"]
+    lectures:
+      - id: S23-L01
+        title: "Attribute lookup in full detail"
+        minutes: 10
+        kind: live-coding
+        outcome: "Trace attribute lookup through instance, class and parents"
+        requires: [S22]
+      - id: S23-L02
+        title: "Descriptors: how property works"
+        minutes: 11
+        kind: live-coding
+        outcome: "Write a reusable validating attribute"
+        requires: [S23-L01]
+      - id: S23-L03
+        title: "__init_subclass__: the simpler tool"
+        minutes: 8
+        kind: live-coding
+        outcome: "Register subclasses without a metaclass"
+        requires: [S23-L02]
+      - id: S23-L04
+        title: "Metaclasses: classes that build classes"
+        minutes: 11
+        kind: live-coding
+        outcome: "Explain what a metaclass controls"
+        requires: [S23-L03]
+      - id: S23-L05
+        title: "Should you use a metaclass?"
+        minutes: 6
+        kind: concept
+        outcome: "Choose the least powerful tool that works"
+        requires: [S23-L04]
+  - id: S24
+    title: "Advanced Typing and Functional Programming"
+    outcome: "Write reusable typed code and compose small functions"
+    requires: [S23]
+    covers: ["3.9", "3.10"]
+    lectures:
+      - id: S24-L01
+        title: "Generic functions and classes"
+        minutes: 10
+        kind: live-coding
+        outcome: "Write a generic with type parameter syntax"
+        requires: [S23]
+      - id: S24-L02
+        title: "Protocols: typed duck typing"
+        minutes: 10
+        kind: live-coding
+        outcome: "Describe behavior without inheritance"
+        requires: [S24-L01]
+      - id: S24-L03
+        title: "TypedDict, Literal and Annotated"
+        minutes: 9
+        kind: live-coding
+        outcome: "Type structured dictionaries precisely"
+        requires: [S24-L02]
+      - id: S24-L04
+        title: "Typing decorators with ParamSpec"
+        minutes: 10
+        kind: live-coding
+        outcome: "Keep a wrapped function's signature"
+        requires: [S24-L03]
+      - id: S24-L05
+        title: "Pure functions and immutability"
+        minutes: 8
+        kind: live-coding
+        outcome: "Separate calculation from side effects"
+        requires: [S24-L04]
+      - id: S24-L06
+        title: "partial, cache and singledispatch"
+        minutes: 10
+        kind: live-coding
+        outcome: "Apply the main functools features"
+        requires: [S24-L05]
+      - id: S24-L07
+        title: "Composing pipelines of functions"
+        minutes: 8
+        kind: live-coding
+        outcome: "Build a data pipeline from small functions"
+        requires: [S24-L06]
+  - id: S25
+    title: "Threads, Processes and the GIL"
+    outcome: "Choose the right concurrency model and avoid race conditions"
+    requires: [S24]
+    covers: ["3.11", "3.13"]
+    lectures:
+      - id: S25-L01
+        title: "Concurrency and parallelism: the kitchen analogy"
+        minutes: 7
+        kind: concept
+        outcome: "Classify work as CPU-bound or I/O-bound"
+        requires: [S24]
+      - id: S25-L02
+        title: "Threads for waiting"
+        minutes: 10
+        kind: live-coding
+        outcome: "Speed up I/O with a thread pool"
+        requires: [S25-L01]
+      - id: S25-L03
+        title: "Race conditions and locks"
+        minutes: 11
+        kind: live-coding
+        outcome: "Reproduce a race and fix it"
+        requires: [S25-L02]
+      - id: S25-L04
+        title: "Queues: sharing work safely"
+        minutes: 9
+        kind: live-coding
+        outcome: "Coordinate workers with a queue"
+        requires: [S25-L03]
+      - id: S25-L05
+        title: "What the Global Interpreter Lock does"
+        minutes: 9
+        kind: concept
+        outcome: "Explain which work the GIL limits"
+        requires: [S25-L04]
+      - id: S25-L06
+        title: "Processes for computing"
+        minutes: 10
+        kind: live-coding
+        outcome: "Speed up CPU-bound work with a process pool"
+        requires: [S25-L05]
+      - id: S25-L07
+        title: "Free-threaded Python: running without the GIL"
+        minutes: 10
+        kind: live-coding
+        outcome: "Compare standard and free-threaded builds by measurement"
+        requires: [S25-L06]
+      - id: S25-L08
+        title: "Choosing a concurrency model"
+        minutes: 6
+        kind: concept
+        outcome: "Defend a choice for a given workload"
+        requires: [S25-L07]
+  - id: S26
+    title: "Asynchronous Programming with asyncio"
+    outcome: "Handle many waiting tasks in one thread"
+    requires: [S25]
+    covers: ["3.12"]
+    lectures:
+      - id: S26-L01
+        title: "The event loop: one waiter, many tables"
+        minutes: 8
+        kind: concept
+        outcome: "Explain cooperative multitasking"
+        requires: [S25]
+      - id: S26-L02
+        title: "async, await and coroutines"
+        minutes: 10
+        kind: live-coding
+        outcome: "Write and run a coroutine"
+        requires: [S26-L01]
+      - id: S26-L03
+        title: "Running tasks together with TaskGroup"
+        minutes: 10
+        kind: live-coding
+        outcome: "Run tasks concurrently and handle failures"
+        requires: [S26-L02]
+      - id: S26-L04
+        title: "Timeouts and cancellation"
+        minutes: 10
+        kind: live-coding
+        outcome: "Stop slow work cleanly"
+        requires: [S26-L03]
+      - id: S26-L05
+        title: "Limiting concurrency with semaphores"
+        minutes: 8
+        kind: live-coding
+        outcome: "Protect a service from too many requests"
+        requires: [S26-L04]
+      - id: S26-L06
+        title: "Blocking the loop: the classic mistake"
+        minutes: 9
+        kind: live-coding
+        outcome: "Detect and move blocking work off the loop"
+        requires: [S26-L05]
+      - id: S26-L07
+        title: "Async iterators and context managers"
+        minutes: 9
+        kind: live-coding
+        outcome: "Use async for and async with"
+        requires: [S26-L06]
+  - id: S27
+    title: "Profiling and Performance"
+    outcome: "Make slow code faster using measurements"
+    requires: [S21, S26]
+    covers: ["3.14"]
+    lectures:
+      - id: S27-L01
+        title: "Measure first: timeit and honest benchmarks"
+        minutes: 9
+        kind: live-coding
+        outcome: "Benchmark two versions fairly"
+        requires: [S21, S26]
+      - id: S27-L02
+        title: "Finding hot spots with a profiler"
+        minutes: 11
+        kind: live-coding
+        outcome: "Locate the function that costs the most"
+        requires: [S27-L01]
+      - id: S27-L03
+        title: "Finding memory use with tracemalloc"
+        minutes: 9
+        kind: live-coding
+        outcome: "Identify what allocates memory"
+        requires: [S27-L02]
+      - id: S27-L04
+        title: "Data structures beat micro-optimization"
+        minutes: 9
+        kind: live-coding
+        outcome: "Speed up code by changing its data structure"
+        requires: [S27-L03]
+      - id: S27-L05
+        title: "Caching, laziness and doing less"
+        minutes: 8
+        kind: live-coding
+        outcome: "Remove repeated and unnecessary work"
+        requires: [S27-L04]
+      - id: S27-L06
+        title: "Case study: from 40 seconds to under one"
+        minutes: 13
+        kind: live-coding
+        outcome: "Apply measure, change, re-measure to a slow program"
+        requires: [S27-L05]
+  - id: S28
+    title: "Software Design"
+    outcome: "Structure programs so that change stays cheap"
+    requires: [S12, S24]
+    covers: ["3.15", "3.16", "3.17", "3.18"]
+    lectures:
+      - id: S28-L01
+        title: "Coupling and cohesion: why code gets hard to change"
+        minutes: 8
+        kind: concept
+        outcome: "Diagnose design problems in a sample"
+        requires: [S12, S24]
+      - id: S28-L02
+        title: "SOLID, part one: S and O"
+        minutes: 10
+        kind: live-coding
+        outcome: "Split responsibilities and add behavior by extension"
+        requires: [S28-L01]
+      - id: S28-L03
+        title: "SOLID, part two: L, I and D"
+        minutes: 11
+        kind: live-coding
+        outcome: "Fix broken substitutions and depend on abstractions"
+        requires: [S28-L02]
+      - id: S28-L04
+        title: "Dependency injection without a framework"
+        minutes: 10
+        kind: live-coding
+        outcome: "Pass dependencies in to make code testable"
+        requires: [S28-L03]
+      - id: S28-L05
+        title: "Creational patterns: factory and builder"
+        minutes: 10
+        kind: live-coding
+        outcome: "Centralize complex object creation"
+        requires: [S28-L04]
+      - id: S28-L06
+        title: "Structural patterns: adapter and facade"
+        minutes: 10
+        kind: live-coding
+        outcome: "Wrap awkward interfaces behind clear ones"
+        requires: [S28-L05]
+      - id: S28-L07
+        title: "Behavioral patterns: strategy and observer"
+        minutes: 11
+        kind: live-coding
+        outcome: "Swap algorithms and publish events"
+        requires: [S28-L06]
+      - id: S28-L08
+        title: "Clean architecture: rules inside, details outside"
+        minutes: 11
+        kind: concept
+        outcome: "Draw dependency directions for an application"
+        requires: [S28-L07]
+      - id: S28-L09
+        title: "Refactoring to clean architecture"
+        minutes: 14
+        kind: live-coding
+        outcome: "Move business rules away from storage and I/O"
+        requires: [S28-L08]
+  - id: S29
+    title: "Packaging and Publishing"
+    outcome: "Turn a project into something others can install"
+    requires: [S14, S19]
+    covers: ["3.19"]
+    lectures:
+      - id: S29-L01
+        title: "Project layout and pyproject.toml"
+        minutes: 10
+        kind: live-coding
+        outcome: "Configure a package with the src layout"
+        requires: [S14, S19]
+      - id: S29-L02
+        title: "Building wheels and source distributions"
+        minutes: 8
+        kind: live-coding
+        outcome: "Build and inspect distributable files"
+        requires: [S29-L01]
+      - id: S29-L03
+        title: "Versioning, changelogs and licenses"
+        minutes: 7
+        kind: concept
+        outcome: "Communicate changes with semantic versions"
+        requires: [S29-L02]
+      - id: S29-L04
+        title: "Publishing to TestPyPI, then PyPI"
+        minutes: 10
+        kind: live-coding
+        outcome: "Publish safely with trusted publishing"
+        requires: [S29-L03]
+  - id: S30
+    title: "Phase 3 Projects"
+    outcome: "Build and publish advanced Python tools"
+    requires: [S26, S28, S29]
+    covers: []
+    lectures:
+      - id: S30-L01
+        title: "Just enough HTTP for the next project"
+        minutes: 8
+        kind: live-coding
+        outcome: "Make a request and read its status, headers and body"
+        requires: [S26, S28, S29]
+      - id: S30-L02
+        title: "I01 Asynchronous API Client: design and first request"
+        minutes: 13
+        kind: project
+        outcome: "Design a typed async client around a local mock API"
+        requires: [S30-L01]
+      - id: S30-L03
+        title: "I01 Asynchronous API Client: retries, limits and timeouts"
+        minutes: 15
+        kind: project
+        outcome: "Make network code survive failure"
+        requires: [S30-L02]
+      - id: S30-L04
+        title: "I01 Asynchronous API Client: tests without a network"
+        minutes: 12
+        kind: project
+        outcome: "Test async code with a mock transport"
+        requires: [S30-L03]
+      - id: S30-L05
+        title: "M12 Concurrent File Processor: threads or processes?"
+        minutes: 16
+        kind: project
+        outcome: "Choose a pool by measuring real work"
+        requires: [S30-L04]
+      - id: S30-L06
+        title: "I02 Custom Package: from idea to public API"
+        minutes: 13
+        kind: project
+        outcome: "Design a small, stable public interface"
+        requires: [S30-L05]
+      - id: S30-L07
+        title: "I02 Custom Package: docs, tests and release"
+        minutes: 15
+        kind: project
+        outcome: "Release a tested, documented package"
+        requires: [S30-L06]

@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.db
+dist/
+build/
+*.egg-info/
+.DS_Store
+Thumbs.db
+.idea/
+# Raw recordings are too large for Git
+*.mov
+*.mp4
+*.wav

@@ -1,0 +1,78 @@
+- {id: CH01, section: S31, pattern: arrays, difficulty: easy, title: "Running Step Counter"}
+- {id: CH02, section: S31, pattern: arrays, difficulty: easy, title: "Shelf Gap Finder"}
+- {id: CH03, section: S31, pattern: arrays, difficulty: easy, title: "Rotate the Duty Roster"}
+- {id: CH04, section: S31, pattern: arrays, difficulty: medium, title: "Rainfall Without Today"}
+- {id: CH05, section: S31, pattern: arrays, difficulty: medium, title: "Best Day to Sell One Ticket"}
+- {id: CH06, section: S31, pattern: arrays, difficulty: medium, title: "Merge Two Seat Maps"}
+- {id: CH07, section: S31, pattern: arrays, difficulty: medium, title: "Longest Festival Streak"}
+- {id: CH08, section: S31, pattern: arrays, difficulty: medium, title: "Compress the Sensor Log"}
+- {id: CH09, section: S31, pattern: arrays, difficulty: hard, title: "First Missing Locker Number"}
+- {id: CH10, section: S31, pattern: two pointers, difficulty: easy, title: "Mirror Phrase Check"}
+- {id: CH11, section: S31, pattern: two pointers, difficulty: medium, title: "Pair of Boxes Under a Weight Limit"}
+- {id: CH12, section: S31, pattern: two pointers, difficulty: medium, title: "Partition Red and Green Tokens"}
+- {id: CH13, section: S31, pattern: two pointers, difficulty: medium, title: "Three Parcels to an Exact Weight"}
+- {id: CH14, section: S31, pattern: sliding window, difficulty: easy, title: "Busiest Three-Hour Window"}
+- {id: CH15, section: S31, pattern: sliding window, difficulty: medium, title: "Longest Playlist Without Repeats"}
+- {id: CH16, section: S31, pattern: sliding window, difficulty: medium, title: "Shortest Run of Sales to Hit Target"}
+- {id: CH17, section: S31, pattern: sliding window, difficulty: hard, title: "Smallest Page Range Covering All Topics"}
+- {id: CH18, section: S32, pattern: linked list, difficulty: easy, title: "Middle Carriage of a Train"}
+- {id: CH19, section: S32, pattern: linked list, difficulty: medium, title: "Reverse the Delivery Route"}
+- {id: CH20, section: S32, pattern: linked list, difficulty: medium, title: "Detect the Looping Playlist"}
+- {id: CH21, section: S32, pattern: linked list, difficulty: medium, title: "Remove the Nth Stop from the End"}
+- {id: CH22, section: S32, pattern: stacks and queues, difficulty: easy, title: "Balanced Recipe Brackets"}
+- {id: CH23, section: S32, pattern: stacks and queues, difficulty: medium, title: "Undo and Redo Editor"}
+- {id: CH24, section: S32, pattern: stacks and queues, difficulty: medium, title: "Days Until a Warmer Morning"}
+- {id: CH25, section: S32, pattern: stacks and queues, difficulty: medium, title: "Ticket Counter with Two Stacks"}
+- {id: CH26, section: S32, pattern: stacks and queues, difficulty: hard, title: "Widest Billboard Under the Skyline"}
+- {id: CH27, section: S33, pattern: hash maps, difficulty: easy, title: "First Unrepeated Visitor"}
+- {id: CH28, section: S33, pattern: hash maps, difficulty: easy, title: "Two Coupons, One Total"}
+- {id: CH29, section: S33, pattern: hash maps, difficulty: medium, title: "Group Words by Their Letters"}
+- {id: CH30, section: S33, pattern: hash maps, difficulty: medium, title: "Runs of Expenses That Sum to Zero"}
+- {id: CH31, section: S33, pattern: hash maps, difficulty: medium, title: "Shared Friends Report"}
+- {id: CH32, section: S33, pattern: hash maps, difficulty: hard, title: "Longest Chain of Consecutive Seats"}
+- {id: CH33, section: S33, pattern: recursion, difficulty: easy, title: "Count Files in Nested Folders"}
+- {id: CH34, section: S33, pattern: recursion, difficulty: medium, title: "Flatten the Nested Invoice"}
+- {id: CH35, section: S33, pattern: recursion, difficulty: medium, title: "Power by Halving"}
+- {id: CH36, section: S33, pattern: recursion, difficulty: medium, title: "Tower Moves Log"}
+- {id: CH37, section: S34, pattern: searching, difficulty: easy, title: "Find the Price in a Sorted Catalog"}
+- {id: CH38, section: S34, pattern: searching, difficulty: medium, title: "First and Last Visit of a Member"}
+- {id: CH39, section: S34, pattern: searching, difficulty: medium, title: "Search a Rotated Timetable"}
+- {id: CH40, section: S34, pattern: searching, difficulty: medium, title: "Slowest Reading Speed That Finishes in Time"}
+- {id: CH41, section: S34, pattern: searching, difficulty: hard, title: "Split Chapters Between Translators"}
+- {id: CH42, section: S34, pattern: sorting, difficulty: easy, title: "Sort Tickets by Priority Then Time"}
+- {id: CH43, section: S34, pattern: sorting, difficulty: medium, title: "Merge the Shift Rosters"}
+- {id: CH44, section: S34, pattern: sorting, difficulty: medium, title: "Kth Largest Donation"}
+- {id: CH45, section: S34, pattern: sorting, difficulty: hard, title: "Count Out-of-Order Pairs"}
+- {id: CH46, section: S35, pattern: trees, difficulty: easy, title: "Tallest Branch"}
+- {id: CH47, section: S35, pattern: trees, difficulty: easy, title: "Mirror a Family Tree"}
+- {id: CH48, section: S35, pattern: trees, difficulty: medium, title: "Level Averages"}
+- {id: CH49, section: S35, pattern: trees, difficulty: medium, title: "Is This Tree in Search Order?"}
+- {id: CH50, section: S35, pattern: trees, difficulty: medium, title: "Nearest Shared Manager"}
+- {id: CH51, section: S35, pattern: trees, difficulty: medium, title: "Save and Restore a Tree"}
+- {id: CH52, section: S35, pattern: trees, difficulty: hard, title: "Best Path Through a Bonus Tree"}
+- {id: CH53, section: S35, pattern: heaps, difficulty: medium, title: "K Closest Cafes"}
+- {id: CH54, section: S35, pattern: heaps, difficulty: medium, title: "Merge Sorted Log Files"}
+- {id: CH55, section: S35, pattern: heaps, difficulty: hard, title: "Live Median of Response Times"}
+- {id: CH56, section: S36, pattern: graphs, difficulty: medium, title: "Count the Islands of Light"}
+- {id: CH57, section: S36, pattern: graphs, difficulty: medium, title: "Fewest Bus Changes"}
+- {id: CH58, section: S36, pattern: graphs, difficulty: medium, title: "Spreading Software Update"}
+- {id: CH59, section: S36, pattern: graphs, difficulty: medium, title: "Course Order Planner"}
+- {id: CH60, section: S36, pattern: graphs, difficulty: hard, title: "Word Ladder with Limited Dictionary"}
+- {id: CH61, section: S36, pattern: graphs, difficulty: medium, title: "Cheapest Courier Route"}
+- {id: CH62, section: S37, pattern: backtracking, difficulty: medium, title: "All Pizza Toppings"}
+- {id: CH63, section: S37, pattern: backtracking, difficulty: medium, title: "Every Seating Order"}
+- {id: CH64, section: S37, pattern: backtracking, difficulty: medium, title: "Phone Keypad Words"}
+- {id: CH65, section: S37, pattern: backtracking, difficulty: hard, title: "Place the Quiet Tables"}
+- {id: CH66, section: S37, pattern: backtracking, difficulty: hard, title: "Mini Sudoku Solver"}
+- {id: CH67, section: S37, pattern: greedy, difficulty: easy, title: "Fewest Notes for Change, and When It Fails"}
+- {id: CH68, section: S37, pattern: greedy, difficulty: medium, title: "Most Meetings in One Room"}
+- {id: CH69, section: S37, pattern: greedy, difficulty: medium, title: "Fuel Stops Around a Loop"}
+- {id: CH70, section: S38, pattern: dynamic programming, difficulty: easy, title: "Staircase Routes"}
+- {id: CH71, section: S38, pattern: dynamic programming, difficulty: medium, title: "Best Non-Adjacent Bookings"}
+- {id: CH72, section: S38, pattern: dynamic programming, difficulty: medium, title: "Fewest Coins"}
+- {id: CH73, section: S38, pattern: dynamic programming, difficulty: medium, title: "Paths Through a Blocked Grid"}
+- {id: CH74, section: S38, pattern: dynamic programming, difficulty: medium, title: "Longest Shared Itinerary"}
+- {id: CH75, section: S38, pattern: dynamic programming, difficulty: hard, title: "Edits Between Two Names"}
+- {id: CH76, section: S38, pattern: dynamic programming, difficulty: hard, title: "Pack the Drone"}
+- {id: CH77, section: S38, pattern: dynamic programming, difficulty: medium, title: "Longest Rising Streak with Gaps"}
+- {id: CH78, section: S39, pattern: mixed, difficulty: hard, title: "Design a Meeting Room Finder"}

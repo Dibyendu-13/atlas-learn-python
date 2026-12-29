@@ -1,0 +1,83 @@
+id: "11"
+order: 12
+title: "Career Preparation"
+goal: "Present your skills honestly and plan your next step."
+sections:
+  - id: S80
+    title: "Portfolio, Resume and Finding Work"
+    outcome: "Show evidence of skill where employers and clients look"
+    requires: [S75]
+    covers: ["11.1", "11.2", "11.6", "11.7"]
+    lectures:
+      - id: S80-L01
+        title: "A GitHub profile that answers questions"
+        minutes: 9
+        kind: live-coding
+        outcome: "Select and present three strong projects"
+        requires: [S75]
+      - id: S80-L02
+        title: "Writing a Python developer resume"
+        minutes: 10
+        kind: concept
+        outcome: "Describe work with evidence instead of adjectives"
+        requires: [S80-L01]
+      - id: S80-L03
+        title: "Your first open-source contribution"
+        minutes: 10
+        kind: live-coding
+        outcome: "Find an issue and contribute respectfully"
+        requires: [S80-L02]
+      - id: S80-L04
+        title: "Freelancing: scoping, pricing and contracts"
+        minutes: 10
+        kind: concept
+        outcome: "Write a scoped proposal without income promises"
+        requires: [S80-L03]
+  - id: S81
+    title: "Interviews, System Design and Roadmaps"
+    outcome: "Prepare for interviews and choose a direction"
+    requires: [S39, S74, S80]
+    covers: ["11.3", "11.4", "11.5", "11.8"]
+    lectures:
+      - id: S81-L01
+        title: "How technical hiring works"
+        minutes: 7
+        kind: concept
+        outcome: "Plan preparation around interview stages"
+        requires: [S39, S74, S80]
+      - id: S81-L02
+        title: "Python interview questions, answered well"
+        minutes: 15
+        kind: challenge
+        outcome: "Answer language questions with depth and examples"
+        requires: [S81-L01]
+      - id: S81-L03
+        title: "Behavioral questions with true stories"
+        minutes: 8
+        kind: concept
+        outcome: "Structure honest stories from your projects"
+        requires: [S81-L02]
+      - id: S81-L04
+        title: "Backend system design: a repeatable method"
+        minutes: 12
+        kind: concept
+        outcome: "Move from requirements to a justified design"
+        requires: [S81-L03]
+      - id: S81-L05
+        title: "System design practice: a URL shortener"
+        minutes: 15
+        kind: challenge
+        outcome: "Defend trade-offs aloud"
+        requires: [S81-L04]
+      - id: S81-L06
+        title: "Three roadmaps: Python, backend and AI engineer"
+        minutes: 10
+        kind: concept
+        outcome: "Choose a direction and a 90-day plan"
+        requires: [S81-L05]
+      - id: S81-L07
+        title: "What you can do now"
+        minutes: 5
+        kind: concept
+        outcome: "Review your progress and pick your next project"
+        requires: [S81-L06]

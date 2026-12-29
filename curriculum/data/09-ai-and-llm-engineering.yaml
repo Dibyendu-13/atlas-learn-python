@@ -1,0 +1,269 @@
+id: "9"
+order: 9
+title: "AI and LLM Engineering"
+goal: "Build language-model applications that are grounded, tested and safe."
+sections:
+  - id: S64
+    title: "LLM Foundations and APIs"
+    outcome: "Call language models reliably from Python"
+    requires: [S56]
+    covers: ["9.1", "9.2", "9.3", "9.4"]
+    lectures:
+      - id: S64-L01
+        title: "How language models generate text"
+        minutes: 10
+        kind: concept
+        outcome: "Explain tokens, context and sampling"
+        requires: [S56]
+      - id: S64-L02
+        title: "What models get wrong"
+        minutes: 8
+        kind: concept
+        outcome: "Anticipate hallucination and outdated knowledge"
+        requires: [S64-L01]
+      - id: S64-L03
+        title: "A mock model first: learning without a bill"
+        minutes: 9
+        kind: live-coding
+        outcome: "Use the course's offline provider interface"
+        requires: [S64-L02]
+      - id: S64-L04
+        title: "Calling a real LLM API"
+        minutes: 10
+        kind: live-coding
+        outcome: "Send messages through a provider adapter"
+        requires: [S64-L03]
+      - id: S64-L05
+        title: "Streaming, errors and retries"
+        minutes: 10
+        kind: live-coding
+        outcome: "Handle partial output and failures"
+        requires: [S64-L04]
+      - id: S64-L06
+        title: "Prompt engineering that survives testing"
+        minutes: 12
+        kind: live-coding
+        outcome: "Improve a prompt against test cases"
+        requires: [S64-L05]
+      - id: S64-L07
+        title: "Structured outputs with Pydantic"
+        minutes: 11
+        kind: live-coding
+        outcome: "Turn text into validated objects"
+        requires: [S64-L06]
+  - id: S65
+    title: "Embeddings and RAG"
+    outcome: "Ground answers in your own documents"
+    requires: [S47, S58, S64]
+    covers: ["9.5", "9.6", "9.7", "9.8"]
+    lectures:
+      - id: S65-L01
+        title: "Embeddings: meaning as coordinates"
+        minutes: 10
+        kind: live-coding
+        outcome: "Compare texts by vector similarity"
+        requires: [S47, S58, S64]
+      - id: S65-L02
+        title: "Semantic search from scratch"
+        minutes: 10
+        kind: live-coding
+        outcome: "Rank documents with NumPy"
+        requires: [S65-L01]
+      - id: S65-L03
+        title: "Vector databases and pgvector"
+        minutes: 11
+        kind: live-coding
+        outcome: "Store and query vectors in PostgreSQL"
+        requires: [S65-L02]
+      - id: S65-L04
+        title: "M25 Semantic FAQ Search"
+        minutes: 14
+        kind: project
+        outcome: "Match questions to answers with a no-match threshold"
+        requires: [S65-L03]
+      - id: S65-L05
+        title: "RAG: retrieve, then answer"
+        minutes: 11
+        kind: live-coding
+        outcome: "Build a minimal RAG pipeline"
+        requires: [S65-L04]
+      - id: S65-L06
+        title: "Chunking documents"
+        minutes: 10
+        kind: live-coding
+        outcome: "Compare chunking strategies by measurement"
+        requires: [S65-L05]
+      - id: S65-L07
+        title: "Hybrid search and reranking"
+        minutes: 10
+        kind: live-coding
+        outcome: "Combine keyword and vector results"
+        requires: [S65-L06]
+      - id: S65-L08
+        title: "Citations and saying \"I don't know\""
+        minutes: 10
+        kind: live-coding
+        outcome: "Ground each answer in a source"
+        requires: [S65-L07]
+  - id: S66
+    title: "LangChain and LangGraph"
+    outcome: "Use orchestration frameworks with judgement"
+    requires: [S65]
+    covers: ["9.9", "9.10"]
+    lectures:
+      - id: S66-L01
+        title: "Do you need a framework?"
+        minutes: 6
+        kind: concept
+        outcome: "Weigh direct API calls against a framework"
+        requires: [S65]
+      - id: S66-L02
+        title: "LangChain essentials"
+        minutes: 11
+        kind: live-coding
+        outcome: "Compose models, prompts and retrievers"
+        requires: [S66-L01]
+      - id: S66-L03
+        title: "LangGraph: workflows as graphs"
+        minutes: 11
+        kind: live-coding
+        outcome: "Define state, nodes and edges"
+        requires: [S66-L02]
+      - id: S66-L04
+        title: "Branches, loops and checkpoints"
+        minutes: 11
+        kind: live-coding
+        outcome: "Resume a workflow after interruption"
+        requires: [S66-L03]
+      - id: S66-L05
+        title: "Human approval steps"
+        minutes: 9
+        kind: live-coding
+        outcome: "Pause a graph for a decision"
+        requires: [S66-L04]
+  - id: S67
+    title: "Tools, Agents, MCP and Memory"
+    outcome: "Let models act within limits you control"
+    requires: [S66]
+    covers: ["9.11", "9.12", "9.13", "9.14"]
+    lectures:
+      - id: S67-L01
+        title: "Tool calling: the model asks, your code acts"
+        minutes: 11
+        kind: live-coding
+        outcome: "Expose a function to a model safely"
+        requires: [S66]
+      - id: S67-L02
+        title: "The agent loop from scratch"
+        minutes: 12
+        kind: live-coding
+        outcome: "Build an agent with a step limit"
+        requires: [S67-L01]
+      - id: S67-L03
+        title: "Workflow or agent?"
+        minutes: 7
+        kind: concept
+        outcome: "Choose the simplest reliable design"
+        requires: [S67-L02]
+      - id: S67-L04
+        title: "Model Context Protocol explained"
+        minutes: 9
+        kind: concept
+        outcome: "Describe hosts, clients, servers, tools and resources"
+        requires: [S67-L03]
+      - id: S67-L05
+        title: "Building an MCP server"
+        minutes: 12
+        kind: live-coding
+        outcome: "Publish tools through MCP"
+        requires: [S67-L04]
+      - id: S67-L06
+        title: "Conversation state and long-term memory"
+        minutes: 10
+        kind: live-coding
+        outcome: "Store, trim and retrieve memory"
+        requires: [S67-L05]
+  - id: S68
+    title: "LLM Evaluation, Safety and Production"
+    outcome: "Prove quality, limit harm and control cost"
+    requires: [S67]
+    covers: ["9.15", "9.16", "9.17", "9.18"]
+    lectures:
+      - id: S68-L01
+        title: "Evaluation sets: tests for fuzzy output"
+        minutes: 11
+        kind: live-coding
+        outcome: "Build an evaluation set from real failures"
+        requires: [S67]
+      - id: S68-L02
+        title: "Automatic graders and their limits"
+        minutes: 10
+        kind: live-coding
+        outcome: "Check a model grader against human labels"
+        requires: [S68-L01]
+      - id: S68-L03
+        title: "Prompt injection: attack your own app"
+        minutes: 11
+        kind: live-coding
+        outcome: "Demonstrate direct and indirect injection"
+        requires: [S68-L02]
+      - id: S68-L04
+        title: "Guardrails and least privilege"
+        minutes: 10
+        kind: live-coding
+        outcome: "Limit damage when a model is fooled"
+        requires: [S68-L03]
+      - id: S68-L05
+        title: "Cost and latency"
+        minutes: 10
+        kind: live-coding
+        outcome: "Reduce spending by measuring tokens and caching"
+        requires: [S68-L04]
+      - id: S68-L06
+        title: "A production AI architecture"
+        minutes: 11
+        kind: concept
+        outcome: "Design an AI service with tracing and fallbacks"
+        requires: [S68-L05]
+  - id: S69
+    title: "Phase 9 Projects"
+    outcome: "Build three complete AI applications"
+    requires: [S68]
+    covers: []
+    lectures:
+      - id: S69-L01
+        title: "I08 Document Q&A: ingestion and retrieval"
+        minutes: 15
+        kind: project
+        outcome: "Index documents and measure retrieval"
+        requires: [S68]
+      - id: S69-L02
+        title: "I08 Document Q&A: cited answers and evaluation"
+        minutes: 15
+        kind: project
+        outcome: "Answer with sources and test for grounding"
+        requires: [S69-L01]
+      - id: S69-L03
+        title: "I09 Research Agent: plan, search, read"
+        minutes: 16
+        kind: project
+        outcome: "Orchestrate research over a local corpus"
+        requires: [S69-L02]
+      - id: S69-L04
+        title: "I09 Research Agent: reports you can check"
+        minutes: 13
+        kind: project
+        outcome: "Verify claims against collected sources"
+        requires: [S69-L03]
+      - id: S69-L05
+        title: "I10 Support Agent: tools and policies"
+        minutes: 16
+        kind: project
+        outcome: "Connect tools under explicit business rules"
+        requires: [S69-L04]
+      - id: S69-L06
+        title: "I10 Support Agent: escalation and evaluation"
+        minutes: 15
+        kind: project
+        outcome: "Hand over to people at the right moment"
+        requires: [S69-L05]
