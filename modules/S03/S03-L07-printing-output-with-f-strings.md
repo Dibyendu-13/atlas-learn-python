@@ -17,7 +17,7 @@ print("Our", panels, "panels made", energy, "kWh (", energy / panels, "each ).")
 Our 24 panels made 31.746 kWh ( 1.3227499999999999 each ).
 ```
 
-Two things look careless. `print` puts a space between every pair of items, so there are gaps inside the parentheses. And nobody in an entrance hall needs sixteen decimals. (You met the reason for that odd tail in the lecture on `float`.)
+Two things look careless. `print` puts a space between every pair of items, so there are gaps inside the parentheses. And nobody in an entrance hall needs sixteen decimals. (You met the reason for that odd tail in the lesson on `float`.)
 
 Joining with `+` gives control over the spaces, but every number needs `str()`, and the sentence disappears among quotes and plus signs:
 

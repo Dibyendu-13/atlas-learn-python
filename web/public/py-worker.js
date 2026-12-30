@@ -19,13 +19,46 @@ function request(path) {
   return call.getResponseHeader("X-Input") ? call : null;
 }
 
+// Every run starts clean: one program must never change what the next program sees.
 const HARNESS = `
-import linecache, sys, traceback
+import builtins, json, linecache, os, shutil, sys, traceback
+
+WORK = "/home/pyodide/work"
+KEPT = {
+    "builtins": dict(vars(builtins)),
+    "modules": dict(sys.modules),
+    "path": [WORK, *sys.path],
+    "streams": (sys.stdin, sys.stdout, sys.stderr),
+    "hook": sys.excepthook,
+    "depth": sys.getrecursionlimit(),
+    "environment": dict(os.environ),
+}
+
+def start_clean():
+    names = vars(builtins)
+    names.update(KEPT["builtins"])
+    for name in set(names) - set(KEPT["builtins"]):
+        del names[name]
+    sys.modules.update(KEPT["modules"])
+    for name in set(sys.modules) - set(KEPT["modules"]):
+        del sys.modules[name]
+    sys.path[:] = KEPT["path"]
+    sys.stdin, sys.stdout, sys.stderr = KEPT["streams"]
+    sys.excepthook = KEPT["hook"]
+    sys.settrace(None)
+    sys.setrecursionlimit(KEPT["depth"])
+    os.environ.clear()
+    os.environ.update(KEPT["environment"])
+    os.chdir("/")
+    shutil.rmtree(WORK, ignore_errors=True)
+    os.makedirs(WORK)
+    os.chdir(WORK)
+    linecache.clearcache()
 
 def run_program(source, name):
+    start_clean()
     with open(name, "w", encoding="utf-8") as file:
         file.write(source)
-    linecache.clearcache()
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(write_through=True)
     try:
@@ -35,11 +68,18 @@ def run_program(source, name):
         return True
     except BaseException as error:
         lines = traceback.format_exception(type(error), error, error.__traceback__.tb_next)
-        sys.stderr.write("".join(lines))
+        KEPT["streams"][2].write("".join(lines))
         return False
+
+def record_program(recorder, source, answers):
+    start_clean()
+    tools = {"__name__": "recorder"}
+    exec(compile(recorder, "recorder.py", "exec"), tools)
+    return json.dumps(tools["record"](source, json.loads(answers)))
 `;
 
 function answer() {
+  flush();
   if (answers) {
     if (!answers.length) return undefined;
     const text = answers.shift() + "\n";
@@ -56,6 +96,20 @@ function answer() {
   }
 }
 
+// Short output is shown at once. A program that prints without end sends larger pieces, because
+// thousands of small messages would keep the page too busy to stop it.
+const CHATTY = 5_000;
+let held = { stream: "", text: "" };
+function flush() {
+  if (held.text) self.postMessage({ type: "write", ...held });
+  held = { stream: "", text: "" };
+}
+function show(stream, text) {
+  if (held.stream !== stream) flush();
+  held = { stream, text: held.text + text };
+  if (written < CHATTY || held.text.length > 2_000) flush();
+}
+
 const send = (stream) => {
   const decoder = new TextDecoder();
   return {
@@ -63,8 +117,11 @@ const send = (stream) => {
     write(buffer) {
       written += buffer.length;
       const text = decoder.decode(buffer.slice(), { stream: true });
-      if (written <= LIMIT) self.postMessage({ type: "write", stream, text });
-      else if (written - buffer.length <= LIMIT) self.postMessage({ type: "flood" });
+      if (written <= LIMIT) show(stream, text);
+      else if (written - buffer.length <= LIMIT) {
+        flush();
+        self.postMessage({ type: "flood" });
+      }
       return buffer.length;
     },
   };
@@ -77,8 +134,12 @@ const starting = (async () => {
   python.setStdout(send("out"));
   python.setStderr(send("error"));
   python.runPython(HARNESS);
-  python.FS.writeFile("recorder.py", await (await fetch("/recorder.py")).text());
-  return python;
+  const recorder = await (await fetch("/recorder.py")).text();
+  const [runProgram, recordProgram] = ["run_program", "record_program"].map((x) => python.globals.get(x));
+  return {
+    run: runProgram,
+    record: (code, answers) => JSON.parse(recordProgram(recorder, code, JSON.stringify(answers))),
+  };
 })();
 
 starting.then(
@@ -92,16 +153,15 @@ self.onmessage = async ({ data }) => {
   answers = data.answers;
   try {
     if (data.type === "trace") {
-      python.globals.set("job", JSON.stringify([data.code, data.answers ?? []]));
-      const steps = python.runPython(
-        "import json, recorder\njson.dumps(recorder.record(*json.loads(job)))",
-      );
-      self.postMessage({ type: "done", id: data.id, ok: true, steps: JSON.parse(steps) });
+      const steps = python.record(data.code, data.answers ?? []);
+      self.postMessage({ type: "done", id: data.id, ok: true, steps });
     } else {
-      const ok = python.globals.get("run_program")(data.code, data.name);
+      const ok = python.run(data.code, data.name);
+      flush();
       self.postMessage({ type: "done", id: data.id, ok });
     }
   } catch (error) {
+    flush();
     self.postMessage({ type: "write", stream: "error", text: String(error.message ?? error) });
     self.postMessage({ type: "done", id: data.id, ok: false });
   }

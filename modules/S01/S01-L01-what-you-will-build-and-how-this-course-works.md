@@ -96,4 +96,5 @@ Choose a real situation. Say what made it difficult, the routine you used, and w
 
 ## Sources
 
+- [Which study strategies make the grade?](https://psychologicalscience.org/?p=82014), a summary of a 2013 review of ten study techniques. Testing yourself and spreading out your sessions came out best. Checked 2026-12-30.
 - Durations come from this course's own [curriculum](../../curriculum/01-python-fundamentals.md). The study-time estimate is a planning assumption, not a research finding.

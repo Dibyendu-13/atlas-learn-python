@@ -136,4 +136,5 @@ After a fixed amount of focused effort, and with evidence. Say what you tried an
 
 ## Sources
 
+- [Python tutorial: errors and exceptions](https://docs.python.org/3/tutorial/errors.html), which explains why the last line of an error message matters most. Checked 2026-12-30.
 - The time limits are practical suggestions, not research findings. Adjust them to suit you.

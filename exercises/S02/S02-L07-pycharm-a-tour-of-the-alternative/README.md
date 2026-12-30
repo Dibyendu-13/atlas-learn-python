@@ -14,7 +14,7 @@ A greenhouse has 5 benches with 14 pots on each. Three pots are broken and need 
 
 1. Work out the right answer on paper.
 2. Create a PyCharm project called `greenhouse`. (If you are staying with VS Code, use a new folder with that name.)
-3. Add a Python file, and copy in the contents of `starter.py` from this folder.
+3. Add a Python file, and copy in the contents of `starter.py` from the course files.
 4. Run it. Read the last line of the message and fix the cause.
 5. Run it again. The message has gone. Is the answer right? If not, find out why and fix that too.
 

@@ -30,6 +30,7 @@ const slug = (text: string) =>
 /** Point links written for source files at pages of this site. */
 function siteLinks(html: string): string {
   return html
+    .replaceAll("<table>", '<table tabindex="0">') // wide tables scroll, so the keyboard must reach them
     .replace(/<h([23])>(.*?)<\/h\1>/g, (_, level, text) => {
       return `<h${level} id="${slug(text)}">${text}</h${level}>`;
     })

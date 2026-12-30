@@ -2,10 +2,10 @@
 
 import dynamic from "next/dynamic";
 import { useState } from "react";
-import { trace as record } from "@/lib/python";
-import type { Segment, Trace } from "@/lib/types";
+import type { Segment } from "@/lib/types";
 import Icon from "./Icon";
 import Stepper from "./Stepper";
+import { useTrace } from "./useTrace";
 import Terminal, { StopButton, useMustAnswerFirst, useProgram } from "./Terminal";
 
 const Editor = dynamic(() => import("./Editor"), { ssr: false });
@@ -16,8 +16,7 @@ type Props = Extract<Segment, { kind: "code" }>;
 export default function CodeBlock({ code: original, html, inputs, output }: Props) {
   const [code, setCode] = useState(original);
   const [editing, setEditing] = useState(false);
-  const [trace, setTrace] = useState<Trace | null>(null);
-  const [problem, setProblem] = useState("");
+  const { trace, problem, recording, ...recorder } = useTrace();
   const [answers, setAnswers] = useState(inputs?.join("\n") ?? "");
   const program = useProgram("example.py");
   const answerFirst = useMustAnswerFirst(code);
@@ -25,24 +24,17 @@ export default function CodeBlock({ code: original, html, inputs, output }: Prop
   const supplied = () => (answers === "" ? [] : answers.split("\n"));
 
   const start = () => {
-    setTrace(null);
-    setProblem("");
+    recorder.clear();
     void program.start(code, answerFirst ? supplied() : null);
   };
-  const step = async () => {
-    setProblem("");
+  const step = () => {
     program.clear();
-    try {
-      setTrace({ code: code.split("\n"), steps: await record(code, supplied()) });
-    } catch (error) {
-      setProblem(String((error as Error).message));
-    }
+    void recorder.step(code, supplied());
   };
   const reset = () => {
     setCode(original);
     setEditing(false);
-    setTrace(null);
-    setProblem("");
+    recorder.clear();
     program.clear();
   };
 
@@ -54,15 +46,15 @@ export default function CodeBlock({ code: original, html, inputs, output }: Prop
         <div dangerouslySetInnerHTML={{ __html: html }} />
       )}
       <div className="controls">
-        {program.running ? (
+        {program.running || recording ? (
           <StopButton />
         ) : (
           <button type="button" className="primary" onClick={start}>
             <Icon name="play" /> Run
           </button>
         )}
-        <button type="button" onClick={step} disabled={program.running}>
-          Step through
+        <button type="button" onClick={step} disabled={program.running || recording}>
+          {recording ? "Recording" : "Step through"}
         </button>
         {editing || code !== original ? (
           <button type="button" onClick={reset}>

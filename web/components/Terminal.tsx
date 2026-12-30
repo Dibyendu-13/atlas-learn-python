@@ -21,25 +21,44 @@ export function useProgram(name = "main.py") {
     return () => void (alive.current = false);
   }, []);
 
-  const write = useCallback((text: string, stream: Stream) => {
+  // A program can print thousands of times a second. Draw at most once for each frame.
+  const pending = useRef<Line[]>([]);
+  const draw = useCallback(() => {
+    const fresh = pending.current;
+    if (!fresh.length) return;
+    pending.current = [];
     setLines((old) => {
-      const last = old?.at(-1);
-      if (last?.stream === stream) return [...old!.slice(0, -1), { stream, text: last.text + text }];
-      return [...(old ?? []), { text, stream }];
+      const all = [...(old ?? [])];
+      for (const line of fresh) {
+        const last = all.at(-1);
+        if (last?.stream === line.stream) all[all.length - 1] = { ...last, text: last.text + line.text };
+        else all.push(line);
+      }
+      return all;
     });
   }, []);
+  const write = useCallback(
+    (text: string, stream: Stream) => {
+      const last = pending.current.at(-1);
+      if (last?.stream === stream) last.text += text;
+      else if (pending.current.push({ text, stream }) === 1) setTimeout(draw, 16);
+    },
+    [draw],
+  );
 
   const start = useCallback(
     async (code: string, answers: string[] | null) => {
+      pending.current = [];
       setLines([]);
       setRunning(true);
       const result = await run(code, { name, answers, write, ask: () => setAsking(true) });
       if (!alive.current) return result;
+      draw();
       setAsking(false);
       setRunning(false);
       return result;
     },
-    [name, write],
+    [name, write, draw],
   );
 
   const send = useCallback(
@@ -51,7 +70,10 @@ export function useProgram(name = "main.py") {
     [write],
   );
 
-  return { lines, running, asking, start, send, clear: () => setLines(null) };
+  return { lines, running, asking, start, send, clear: () => {
+    pending.current = [];
+    setLines(null);
+  } };
 }
 
 type Props = ReturnType<typeof useProgram> & { empty?: string };

@@ -3,12 +3,13 @@
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { update, useProgress } from "@/lib/progress";
-import { check, trace as record, type Verdict } from "@/lib/python";
-import type { Task, Trace } from "@/lib/types";
+import { check, type Verdict } from "@/lib/python";
+import type { Task } from "@/lib/types";
 import { BoltHead } from "./Bolt";
 import Icon from "./Icon";
 import Segments from "./Segments";
 import Stepper from "./Stepper";
+import { useTrace } from "./useTrace";
 import Terminal, { StopButton, useMustAnswerFirst, useProgram } from "./Terminal";
 
 const Editor = dynamic(() => import("./Editor"), { ssr: false });
@@ -26,8 +27,7 @@ export function Workbench({ id, starter, task, samples }: {
   const program = useProgram();
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [checking, setChecking] = useState(false);
-  const [trace, setTrace] = useState<Trace | null>(null);
-  const [problem, setProblem] = useState("");
+  const { trace, problem, recording, ...recorder } = useTrace();
   const [answers, setAnswers] = useState(task?.checks?.cases[0]?.join("\n") ?? "");
   const supplied = () => (answers === "" ? [] : answers.split("\n"));
   const answerFirst = useMustAnswerFirst(code);
@@ -42,21 +42,16 @@ export function Workbench({ id, starter, task, samples }: {
     });
   const clear = () => {
     setVerdict(null);
-    setTrace(null);
-    setProblem("");
+    recorder.clear();
   };
   const start = () => {
     clear();
     void program.start(code, answerFirst ? supplied() : null);
   };
-  const step = async () => {
-    clear();
+  const step = () => {
+    setVerdict(null);
     program.clear();
-    try {
-      setTrace({ code: code.split("\n"), steps: await record(code, supplied()) });
-    } catch (error) {
-      setProblem(String((error as Error).message));
-    }
+    void recorder.step(code, supplied());
   };
   const grade = async () => {
     clear();
@@ -93,9 +88,11 @@ export function Workbench({ id, starter, task, samples }: {
           ))}
         </div>
       )}
-      <Editor code={code} label="Your program" onChange={save} onRun={start} />
+      <div className="slot">
+        <Editor code={code} label="Your program" onChange={save} onRun={start} />
+      </div>
       <div className="controls">
-        {program.running ? (
+        {program.running || recording ? (
           <StopButton />
         ) : (
           <button type="button" className={task?.checks ? "" : "primary"} onClick={start} disabled={checking}>
@@ -103,12 +100,12 @@ export function Workbench({ id, starter, task, samples }: {
           </button>
         )}
         {task?.checks && (
-          <button type="button" className="primary" onClick={grade} disabled={checking || program.running}>
+          <button type="button" className="primary" onClick={grade} disabled={checking || program.running || recording}>
             {checking ? "Checking" : "Check my answer"}
           </button>
         )}
-        <button type="button" onClick={step} disabled={checking || program.running}>
-          Step through
+        <button type="button" onClick={step} disabled={checking || program.running || recording}>
+          {recording ? "Recording" : "Step through"}
         </button>
         <button
           type="button"
@@ -196,6 +193,13 @@ export default function Practice({ task }: { task: Task }) {
     <div className={task.starter === null ? "practice text" : "practice"}>
       <div className="brief">
         <Segments items={task.body} />
+        <details className="files">
+          <summary>Do this on your own computer</summary>
+          <p>
+            Download the <a href="/downloads/course-files.zip" download>course files</a> and unzip
+            them. This exercise is in <code>{task.folder}</code>.
+          </p>
+        </details>
         <div className="solution">
           <button type="button" aria-expanded={shown} onClick={() => setShown(!shown)}>
             {shown ? "Hide the solution" : "Show the solution"}

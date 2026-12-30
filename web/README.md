@@ -50,3 +50,4 @@ A lesson shows a Watch tab when `public/videos/` holds its captions (`S01-L01.vt
 - `components/Bolt.tsx` draws Bolt with a live face. The other pictures of Leo and Bolt come from the video drawings: `node scripts/art.mjs` draws them again into `public/art`.
 - The theme follows the device until somebody presses the light and dark button.
 - `npm run assets` makes the small lesson pictures in `public/thumbs` from the video posters. A lesson without a video shows its first lines of code.
+- `npm test` runs unit and browser tests. `npm run audit:pages` checks 13 page types at six widths, and `npm run audit:speed` runs Lighthouse. See `../TESTING_STRATEGY.md`.

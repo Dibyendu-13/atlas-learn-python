@@ -10,6 +10,8 @@ const at = (...parts: string[]) => path.join(ROOT, ...parts);
 const read = (file: string) => readFileSync(file, "utf8");
 const list = (folder: string) => (existsSync(folder) ? readdirSync(folder).sort() : []);
 
+const withoutTitle = (text: string) => text.replace(/^# .+\n/, "");
+
 type Lecture = { id: string; title: string; minutes: number; kind: string; outcome: string };
 type Section = { id: string; title: string; outcome: string; lectures: Lecture[] };
 type Phase = { id: string; title: string; goal: string; sections: Section[] };
@@ -65,7 +67,15 @@ export function cardsFor(section: Section): SectionCards {
       code: code ? highlight(code.split("\n").slice(0, 5).join("\n"), "python").replace(' tabindex="0"', "") : null,
     };
   });
-  return { ...link, lessons };
+  return { ...link, lessons, sheet: hasSheet(section.id) };
+}
+
+const sheets = list(at("cheat-sheets")).filter((name) => /^S\d\d-/.test(name));
+export const hasSheet = (id: string) => sheets.some((name) => name.startsWith(id.toUpperCase()));
+export const sheetPages = sections.filter((x) => hasSheet(x.id) && x.lectures.some((y) => isReady(y.id)));
+export function sheetFor(id: string) {
+  const file = at("cheat-sheets", sheets.find((name) => name.startsWith(id.toUpperCase()))!);
+  return parse(withoutTitle(read(file)), file);
 }
 
 export const openLessons = () =>
@@ -83,7 +93,6 @@ function fileFor(folder: string, id: string): string {
   return at(folder, id.slice(0, 3), name);
 }
 
-const withoutTitle = (text: string) => text.replace(/^# .+\n/, "");
 
 function questionsIn(file: string): Question[] {
   return parseYaml(read(file)).questions.map((question: Question) => ({
@@ -112,6 +121,7 @@ function taskIn(exercise: string, solution: string, id: string): Task {
   };
   return {
     id,
+    folder: path.relative(ROOT, exercise).replaceAll("\\", "/"),
     title: /^# (.+)$/m.exec(text)![1],
     body: parse(withoutTitle(text), path.join(exercise, "README.md")),
     starter: spec?.start ?? (file ? read(file) : null),
@@ -154,7 +164,7 @@ function videoFor(id: string) {
     .slice(1)
     .map((cue) => cue.split("\n").filter((line) => line && !/^\d+$|-->/.test(line)).join(" "))
     .join(" ");
-  return { youtube, src: `/videos/${id}.mp4`, captions: `/videos/${id}.vtt`, poster: `/videos/${id}.jpg`, transcript };
+  return { youtube, src: `/videos/${id}.mp4`, captions: `/videos/${id}.vtt`, poster: `/thumbs/${id}`, transcript };
 }
 
 export function lessonFor(page: string) {

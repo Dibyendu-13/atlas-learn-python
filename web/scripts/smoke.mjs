@@ -2,14 +2,16 @@
 // Needs `npm run build` first, and Google Chrome (set CHROME if it is not found).
 import { spawn } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
-import { chromium } from "playwright-core";
+import * as playwright from "playwright-core";
 
 const port = 4199;
 const site = `http://localhost:${port}`;
 const server = spawn("node", ["scripts/serve.mjs"], { env: { ...process.env, PORT: port } });
 await new Promise((resolve) => server.stdout.once("data", resolve));
-const browser = await chromium.launch(
-  process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: "chrome" },
+// BROWSER=firefox or webkit (Safari's engine) needs: npx playwright install firefox webkit
+const kind = process.env.BROWSER ?? "chromium";
+const browser = await playwright[kind].launch(
+  kind !== "chromium" ? {} : process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: "chrome" },
 );
 const context = await browser.newContext({ viewport: { width: 1360, height: 900 } });
 const page = await context.newPage();
@@ -128,6 +130,29 @@ await test("an endless program can be stopped, and Python recovers", async () =>
   await bench.locator(".terminal .out", { hasText: "back again" }).waitFor({ timeout: 60_000 });
 });
 
+await test("one program cannot break the next one", async () => {
+  await write("import builtins, sys\nbuiltins.print = None\nsys.stdout = None\nopen('random.py', 'w').write('oops')");
+  await button(bench, "Run").click();
+  await button(bench, "Run").waitFor();
+  await page.waitForTimeout(500);
+  await write("import random\nprint(random.randint(3, 3), 'still works')");
+  await button(bench, "Run").click();
+  await bench.locator(".terminal .out", { hasText: "3 still works" }).waitFor({ timeout: 20_000 });
+});
+
+await test("a program cannot reach another website", async () => {
+  await write("from pyodide.http import open_url\nprint(open_url('https://pypi.org/pypi/pip/json').read()[:20])");
+  await button(bench, "Run").click();
+  await bench.locator(".terminal .error", { hasText: "NetworkError" }).waitFor({ timeout: 20_000 });
+  errors.length = 0; // the browser reports the refusal, as it should
+});
+
+await test("a line that never ends stops being recorded", async () => {
+  await write("x = 10 ** 10 ** 8");
+  await button(bench, "Step through").click();
+  await bench.getByText("takes too long").waitFor({ timeout: 40_000 });
+});
+
 await test("too much output is cut off", async () => {
   await write("while True:\n    print('spam')");
   await button(bench, "Run").click();
@@ -177,7 +202,42 @@ await test("a missed question appears in Review and leaves when it is answered",
   await page.goto(`${site}/review/`);
   await page.getByLabel("The room temperature").click();
   await button(page, "Finish").click();
-  await page.getByText("Nothing to review").waitFor();
+  await page.getByText("Nothing to review today").waitFor();
+  // Two days later it is back. A separate visitor, because the clock stays changed.
+  const later = await browser.newContext({ storageState: await context.storageState() });
+  const other = await later.newPage();
+  await other.clock.setFixedTime(Date.now() + 2 * 86_400_000);
+  await other.goto(`${site}/review/`);
+  await other.getByLabel("The room temperature").waitFor();
+  await later.close();
+});
+
+await test("progress can be saved, deleted and restored", async () => {
+  await page.goto(`${site}/learn/s01-l03/`);
+  await page.getByRole("tab", { name: "Read" }).click();
+  await page.getByLabel("Your notes").fill("Python glues other tools together.");
+  await page.goto(`${site}/progress/`);
+  await page.getByText("Python glues other tools together.").waitFor();
+  const [saved] = await Promise.all([page.waitForEvent("download"), button(page, "Save a copy").click()]);
+  const file = await saved.path();
+  page.once("dialog", (dialog) => dialog.accept());
+  await button(page, "Delete everything").click();
+  await page.getByText("Everything has been deleted").waitFor();
+  expect(!(await page.getByText("Python glues").count()), "the note is still there");
+  await page.locator("input[type=file]").setInputFiles(file);
+  await page.getByText("Python glues other tools together.").waitFor();
+  await page.locator("input[type=file]").setInputFiles({ name: "x.json", mimeType: "application/json", buffer: Buffer.from("[1]") });
+  await page.getByText("not a saved copy").waitFor();
+});
+
+await test("the course files hold what the lessons mention", async () => {
+  const { unzipSync } = await import("fflate");
+  const answer = await page.request.get(`${site}/downloads/course-files.zip`);
+  const names = Object.keys(unzipSync(new Uint8Array(await answer.body())));
+  for (const wanted of ["exercises/S02/S02-L05-the-terminal-five-commands-you-need/hunt/harbor/clue.py", "source-code/S02/", "solutions/S02/assessment-setup/README.md"]) {
+    expect(names.some((x) => x.startsWith(`course-files/${wanted}`)), `no ${wanted}`);
+  }
+  expect(!names.some((x) => /checks\.yaml|test_/.test(x)), "internal files are included");
 });
 
 await test("a finished quiz is remembered after a reload", async () => {
@@ -217,6 +277,20 @@ await test("a lesson opens with its video, which plays with captions", async () 
     return new Promise((done) => setTimeout(() => done(v.textTracks[0].cues?.length ?? 0), 800));
   });
   expect(cues > 10, "the captions did not load");
+});
+
+await test("every page except Home has a way back", async () => {
+  for (const path of ["course/", "playground/", "review/", "progress/", "cheat-sheets/s02/", "learn/s02-l04/", "learn/s02-quiz/", "no-such-page/"]) {
+    await page.goto(`${site}/${path}`);
+    expect(await page.locator("main .back").isVisible(), `${path} has no way back`);
+  }
+  await page.goto(`${site}/learn/s02-l04/`);
+  await page.getByLabel("Next lesson").click();
+  await page.waitForURL(/s02-l05/);
+  await page.getByLabel("Previous lesson").click();
+  await page.waitForURL(/s02-l04/);
+  await page.locator("main .back").click();
+  await page.waitForURL(/course\/#s02$/);
 });
 
 await test("slides move with the buttons", async () => {

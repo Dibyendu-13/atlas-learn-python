@@ -36,8 +36,14 @@ Rewrite this request so that a stranger could answer it. Invent sensible details
 
 ## Hints
 
-<details><summary>Hint 1</summary>
+<details><summary>Hint 1: the wrong part of line 4</summary>
 
 Work out `coffees * price` and `coffees * delivery` separately. How many deliveries are there?
+
+</details>
+
+<details><summary>Hint 2: the stretch</summary>
+
+A stranger needs three things: the code, what you expected, and what you got. Copy the exact error message, because "an error" could be any of hundreds.
 
 </details>

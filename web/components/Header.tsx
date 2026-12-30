@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useProgress } from "@/lib/progress";
+import { dueNow } from "@/lib/schedule";
 import { BoltHead } from "./Bolt";
 import Icon from "./Icon";
 import ThemeButton from "./Theme";
@@ -12,7 +13,8 @@ type Entry = { page: string; title: string; section: string; outcome: string; te
 
 export default function Header() {
   const path = usePathname();
-  const missed = Object.keys(useProgress().missed).length;
+  const { review } = useProgress();
+  const missed = dueNow(review, Date.now()).length;
   const dialog = useRef<HTMLDialogElement>(null);
   const [mac, setMac] = useState(false);
   useEffect(() => {
@@ -43,10 +45,10 @@ export default function Header() {
         {link("/playground/", "Playground")}
         {link("/review/", "Review", missed)}
       </nav>
-      <button type="button" className="find" onClick={() => dialog.current?.showModal()} aria-label="Search">
+      <button type="button" className="find" onClick={() => dialog.current?.showModal()}>
         <Icon name="search" />
         <span>Search lessons</span>
-        <kbd>{mac ? "⌘ K" : "Ctrl K"}</kbd>
+        <kbd aria-hidden="true">{mac ? "⌘ K" : "Ctrl K"}</kbd>
       </button>
       <ThemeButton />
       <dialog
@@ -66,6 +68,7 @@ function Search({ close }: { close: () => void }) {
   const [query, setQuery] = useState("");
   const [failed, setFailed] = useState(false);
   const [at, setAt] = useState(0);
+  const [eager, setEager] = useState(false);
   const load = () => {
     if (entries.length) return;
     fetch("/data/search.json")
@@ -94,13 +97,21 @@ function Search({ close }: { close: () => void }) {
       .slice(0, 8);
   }, [entries, query]);
 
+  const open = () => {
+    setEager(false);
+    router.push(`/learn/${(found[at] ?? found[0]).entry.page}/`);
+    close();
+  };
+  useEffect(() => {
+    if (eager && found.length) open();
+  });
+
   return (
     <form
       onSubmit={(event) => {
         event.preventDefault();
-        if (!found.length) return;
-        router.push(`/learn/${(found[at] ?? found[0]).entry.page}/`);
-        close();
+        if (found.length) open();
+        else if (!entries.length) setEager(true); // open it as soon as the list arrives
       }}
     >
       <label htmlFor="search">Search the lessons</label>

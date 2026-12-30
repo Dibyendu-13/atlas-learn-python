@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Back from "@/components/Back";
 import { BoltHead } from "@/components/Bolt";
 import CodeBlock from "@/components/CodeBlock";
+import Icon from "@/components/Icon";
 import { Outline, Tabs } from "@/components/Lesson";
 import Practice from "@/components/Practice";
+import { Notes } from "@/components/ProgressPage";
 import Quiz from "@/components/Quiz";
 import Segments from "@/components/Segments";
 import Slides from "@/components/Slides";
@@ -56,6 +59,31 @@ function Contents({ items }: { items: Segment[] }) {
   );
 }
 
+/** The way back to the section, the place in it, and the lessons on either side. */
+function Trail({ page }: { page: string }) {
+  const at = pages.indexOf(page);
+  const section = sectionOf(page);
+  const here = pages.filter((x) => x.startsWith(section.id.toLowerCase()));
+  const side = (id: string | undefined, label: string, icon: "earlier" | "later") =>
+    id ? (
+      <Link className="round" href={`/learn/${id}/`} aria-label={label}>
+        <Icon name={icon} />
+      </Link>
+    ) : (
+      <span className="round" aria-hidden="true" />
+    );
+  return (
+    <div className="trail">
+      <Back href={`/course/#${section.id.toLowerCase()}`}>All lessons</Back>
+      <span className="place">
+        {side(pages[at - 1], "Previous lesson", "earlier")}
+        <span>{here.indexOf(page) + 1} of {here.length}</span>
+        {side(pages[at + 1], "Next lesson", "later")}
+      </span>
+    </div>
+  );
+}
+
 /** Links to the lessons on either side. */
 function Around({ page }: { page: string }) {
   const at = pages.indexOf(page);
@@ -91,9 +119,9 @@ export default async function Page({ params }: Props) {
     content: (
       <div className="watch">
         {video.youtube ? (
-          <YouTube id={video.youtube} poster={video.poster} title={lecture.title} />
+          <YouTube id={video.youtube} poster={video.poster} title={lecture.title} first />
         ) : (
-          <video controls preload="metadata" playsInline poster={video.poster} src={video.src}>
+          <video controls preload="metadata" playsInline poster={`${video.poster}-large.webp`} src={video.src}>
             <track kind="captions" src={video.captions} srcLang="en" label="English" />
           </video>
         )}
@@ -112,7 +140,7 @@ export default async function Page({ params }: Props) {
     ...(watch ? [watch] : []),
     {
       key: "learn",
-      label: watch ? "Read" : "Learn",
+      label: "Read",
       content: (
         <div className="reading">
         <article className="lesson">
@@ -123,6 +151,7 @@ export default async function Page({ params }: Props) {
               <CodeBlock {...demo} />
             </>
           )}
+          <Notes id={lecture.id} />
           <Next href="#practice" bolt="Reading is the start. Now you write it.">Practice this</Next>
         </article>
         <Contents items={lesson} />
@@ -155,6 +184,7 @@ export default async function Page({ params }: Props) {
     <div className="learn">
       <Outline section={linksFor(section)} here={lecture.id} />
       <div className="body">
+        <Trail page={page} />
         <h1>{lecture.title}</h1>
         <p className="outcome">After this lesson you can {lecture.outcome[0].toLowerCase() + lecture.outcome.slice(1)}.</p>
         <Tabs id={lecture.id} tabs={tabs} />
@@ -193,6 +223,7 @@ function Assessment({ page }: { page: string }) {
     <div className="learn">
       <Outline section={linksFor(section)} here={id} />
       <div className="body">
+        <Trail page={page} />
         <h1>{section.title}: assessment</h1>
         <Tabs id={id} tabs={tabs} />
         <Around page={page} />

@@ -1,13 +1,30 @@
-import "@fontsource-variable/anek-latin/wdth.css";
-import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
-import "@fontsource-variable/atkinson-hyperlegible-mono/wght.css";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { BoltHead } from "@/components/Bolt";
 import Header from "@/components/Header";
 import { themeScript } from "@/components/Theme";
+
+// Next.js also makes matching fallback fonts from these, so text does not jump when they arrive.
+const display = localFont({
+  src: "../node_modules/@fontsource-variable/anek-latin/files/anek-latin-latin-wght-normal.woff2",
+  weight: "100 800",
+  variable: "--font-display",
+});
+const sans = localFont({
+  src: "../node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2",
+  weight: "200 800",
+  variable: "--font-sans",
+});
+const mono = localFont({
+  src: "../node_modules/@fontsource-variable/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-wght-normal.woff2",
+  weight: "200 800",
+  variable: "--font-mono",
+  adjustFontFallback: false,
+  fallback: ["ui-monospace", "monospace"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.URL ?? "http://localhost:4173"),
@@ -24,7 +41,7 @@ export const viewport: Viewport = {
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
@@ -39,13 +56,16 @@ export default function Layout({ children }: { children: ReactNode }) {
             <BoltHead mood="happy" />
             <p>
               <strong>Python Developer Bootcamp</strong>
-              Your progress is saved in this browser only. Python runs on your own device, so your
+              Your progress is saved in this browser only, so{" "}
+              <Link href="/progress/">keep a copy</Link>. Python runs on your own device, so your
               code is never sent anywhere.
             </p>
             <nav aria-label="Footer">
               <Link href="/course/">Course</Link>
               <Link href="/playground/">Playground</Link>
               <Link href="/review/">Review</Link>
+              <Link href="/progress/">Your progress</Link>
+              <a href="/downloads/course-files.zip" download>Course files</a>
             </nav>
           </div>
         </footer>

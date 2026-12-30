@@ -31,6 +31,7 @@ export type Checks = {
 };
 export type Task = {
   id: string;
+  folder: string; // where it is in the course files
   title: string;
   body: Segment[];
   starter: string | null;
@@ -47,4 +48,4 @@ export type SectionLink = {
   quiz: boolean;
 };
 export type LessonCard = { id: string; title: string; minutes: number; thumb: string | null; code: string | null };
-export type SectionCards = Omit<SectionLink, "lessons"> & { lessons: LessonCard[] };
+export type SectionCards = Omit<SectionLink, "lessons"> & { lessons: LessonCard[]; sheet: boolean };

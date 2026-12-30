@@ -12,7 +12,7 @@ Answer without opening VS Code:
 
 A bicycle shop rents a bicycle for 6 an hour, plus a helmet for 3. The helmet is paid for **once**, however long the rental lasts. A customer rents both for 4 hours, so the bill should be 27.
 
-The file `starter.py` in this folder runs without any error and shows a different number.
+The program in `starter.py` runs without any error and shows a different number.
 
 1. Copy `starter.py` into your `python-course` folder and open it in VS Code.
 2. Check the interpreter, then run the file. Write down what it shows.

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Back from "@/components/Back";
 import { Workbench } from "@/components/Practice";
 
 export const metadata: Metadata = {
@@ -49,6 +50,7 @@ print("You found it!")
 export default function Playground() {
   return (
     <div className="playground">
+      <Back href="/">Home</Back>
       <header>
         <h1>Playground</h1>
         <p>

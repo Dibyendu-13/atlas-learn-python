@@ -21,8 +21,14 @@ Think of one repetitive task in your own life or work. Describe its input, its p
 
 ## Hints
 
-<details><summary>Hint 1</summary>
+<details><summary>Hint 1: two questions</summary>
 
 Ask two questions each time. How often will this happen? Where must the code run?
+
+</details>
+
+<details><summary>Hint 2: situations 2 and 5</summary>
+
+A web page runs inside a visitor's browser, and a smoke detector runs on a tiny chip. Does either place normally have Python in it?
 
 </details>

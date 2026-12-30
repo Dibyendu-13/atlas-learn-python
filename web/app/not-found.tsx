@@ -1,8 +1,10 @@
+import Back from "@/components/Back";
 import Link from "next/link";
 
 export default function NotFound() {
   return (
     <div className="page">
+      <Back href="/">Home</Back>
       <div className="empty">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/art/leo-shrug.webp" alt="" width={560} height={792} />

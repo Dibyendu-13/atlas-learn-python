@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { recordAnswer, useProgress } from "@/lib/progress";
+import { dueNow, nextDue } from "@/lib/schedule";
 import type { Question } from "@/lib/types";
 import { QuestionCard } from "./Quiz";
 
@@ -23,7 +24,7 @@ export default function Review() {
   useEffect(() => {
     if (quizzes && !queue) {
       setQueue(
-        Object.keys(progress.missed).filter((key) => {
+        dueNow(progress.review, Date.now()).filter((key) => {
           const [id, index] = key.split(":");
           return quizzes[id]?.questions[Number(index)];
         }),
@@ -32,20 +33,29 @@ export default function Review() {
   }, [quizzes, queue, progress]);
 
   if (failed) return <p className="problem">The questions did not load. Check your connection.</p>;
-  if (!quizzes || !queue) return <p className="hint">Loading your questions.</p>;
-  if (!queue.length) {
+  if (!quizzes || !queue?.length) {
+    const next = nextDue(progress.review, Date.now());
+    const waiting = Object.keys(progress.review).length;
+    const day = next && new Date(next).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
     return (
       <div className="empty">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/art/leo-wave.webp" alt="" width={482} height={792} />
-        <div>
-        <p>
-          Nothing to review. When you miss a quiz question it appears here, and it stays until you
-          answer it correctly.
-        </p>
-        <p>
-          <Link className="button primary" href="/course/">Choose a lesson</Link>
-        </p>
+        <img src="/art/leo-wave.webp" alt="" width={482} height={792} fetchPriority="high" />
+        <div aria-live="polite">
+          <p>
+            {!quizzes || !queue
+              ? "Looking for questions that are ready."
+              : day
+                ? `Nothing to review today. ${waiting === 1 ? "1 question comes" : `${waiting} questions come`} back from ${day}.`
+                : "Nothing to review. When you miss a quiz question, it waits for you here."}
+          </p>
+          <p>
+            A question you miss returns after 1, 3, 7 and 21 days. Recalling something after a
+            gap fixes it in memory better than reading it again.
+          </p>
+          <p>
+            <Link className="button primary" href="/course/">Choose a lesson</Link>
+          </p>
         </div>
       </div>
     );

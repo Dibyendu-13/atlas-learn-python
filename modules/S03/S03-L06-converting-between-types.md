@@ -19,7 +19,7 @@ print(morning + afternoon)
 
 The museum did not have twelve thousand visitors. Both values are strings, and `+` between two strings joins them end to end. No error appeared, because joining text is a perfectly reasonable thing to ask for. Python did what the *types* said, not what the museum meant.
 
-Text that looks like numbers is common. It comes from files, web pages, forms and, two lectures from now, the keyboard.
+Text that looks like numbers is common. It comes from files, web pages, forms and, two lessons from now, the keyboard.
 
 ## The idea
 
@@ -69,7 +69,7 @@ print("Visitors today: " + str(total))
 Visitors today: 222
 ```
 
-The last line goes the other way. `+` can join text to text or add a number to a number, but it will not mix them. `str(total)` makes a text version for the join. You could also write `print("Visitors today:", total)`, because `print` converts everything it shows. The next lecture gives you a tidier tool for this.
+The last line goes the other way. `+` can join text to text or add a number to a number, but it will not mix them. `str(total)` makes a text version for the join. You could also write `print("Visitors today:", total)`, because `print` converts everything it shows. The next lesson gives you a tidier tool for this.
 
 ### From float to int: information can disappear
 

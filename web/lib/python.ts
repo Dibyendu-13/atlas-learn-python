@@ -20,6 +20,7 @@ let job: Job | null = null;
 let count = 0;
 let failure = "";
 let ready = false;
+const TRACE_LIMIT = 10_000;
 const watchers = new Set<() => void>();
 
 export const engine = {
@@ -136,10 +137,16 @@ export const run = (
 
 export async function trace(code: string, answers: string[]): Promise<Step[]> {
   let problem = "";
+  await loaded();
+  const timer = setTimeout(
+    () => stop("Stopped: one of the lines takes too long to step through."),
+    TRACE_LIMIT,
+  );
   const result = await submit(
     { type: "trace", code, answers },
-    { write: (text) => (problem += text) },
+    { write: (text, stream) => void (stream !== "typed" && (problem += text)) },
   );
+  clearTimeout(timer);
   if (!result.steps) throw new Error(problem || "The program could not be recorded.");
   return result.steps;
 }

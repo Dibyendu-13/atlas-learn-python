@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Back from "@/components/Back";
 import { CourseTop, SectionList } from "@/components/Home";
 import { cardsFor, hours, minutesIn, phases } from "@/lib/content";
 
@@ -22,6 +23,7 @@ export default function Course() {
     <div className="course">
       <div className="masthead">
         <div className="wrap">
+          <Back href="/">Home</Back>
           <h1>Course</h1>
           <CourseTop lessons={now.flatMap((x) => x.open.flatMap((section) => section.lessons))} />
         </div>

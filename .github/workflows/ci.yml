@@ -1,0 +1,43 @@
+# Checks only. Nothing here deploys or publishes.
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  course:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.14", "3.15"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --python ${{ matrix.python }}
+      - run: uv run tools/bootcamp.py render all
+      - run: uv run tools/bootcamp.py validate
+      - run: for s in $(ls modules | grep '^S'); do uv run tools/bootcamp.py check $s; done
+      - run: uv run pytest
+      - run: uv run ruff check .
+      - run: uv run --with pyright pyright tools/bootcamp.py tools/content_audit.py tools/recorder.py tools/render.py tools/visuals.py
+      - run: uvx pip-audit
+  website:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run typecheck
+      - run: npm run test:unit
+      - run: npm run build
+      - run: npx playwright-core install --with-deps firefox webkit
+      - run: npm run test:browser
+      - run: BROWSER=firefox npm run test:browser
+      - run: BROWSER=webkit npm run test:browser
+      - run: npm run audit:pages
+      - run: npm run audit:speed

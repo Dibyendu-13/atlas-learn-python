@@ -51,3 +51,15 @@ uv run pytest                           # test the tool itself
 | `cheat-sheets/` | Quick reference for each section |
 | `publishing/` | Product pages, promotional scripts and messages |
 | `templates/`, `tools/`, `tests/` | Lecture template, production tool and its tests |
+
+## Platform documents
+
+| Read | For |
+|---|---|
+| `PLATFORM_AUDIT.md`, `QUALITY_SCORECARD.md` | What exists, and how good it is |
+| `IMPROVEMENT_BACKLOG.md`, `RELEASE_CHECKLIST.md` | What to do next, and what blocks release |
+| `PLATFORM_ARCHITECTURE.md`, `DESIGN_SYSTEM.md`, `TESTING_STRATEGY.md` | How it is built, looks and is tested |
+| `PEDAGOGICAL_STANDARD.md`, `CONTENT_QUALITY_STANDARD.md` | What every lesson must do, with measurements |
+| `SECURITY_AUDIT.md`, `ACCESSIBILITY_AUDIT.md`, `PERFORMANCE_REPORT.md`, `VISUAL_AUDIT.md` | Evidence by area |
+| `STUDENT_JOURNEY.md`, `ANALYTICS_STRATEGY.md` | Learners, and what could be measured |
+

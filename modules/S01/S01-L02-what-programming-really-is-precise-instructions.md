@@ -126,4 +126,5 @@ What "best" means (total spent, number of orders, most recent order?), over what
 
 ## Sources
 
+- [Python tutorial: an informal introduction](https://docs.python.org/3/tutorial/introduction.html), with more small programs that calculate and print. Checked 2026-12-30.
 - The examples were run on Python 3.14 when this lesson was validated. General definitions follow common computer-science usage.

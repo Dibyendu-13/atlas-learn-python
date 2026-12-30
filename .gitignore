@@ -29,6 +29,7 @@ web/out/
 web/public/pyodide/
 web/public/data/
 web/public/thumbs/
+web/public/downloads/
 web/public/recorder.py
 web/next-env.d.ts
 *.tsbuildinfo

@@ -31,7 +31,7 @@ Rules:
 - Python must work out 23 and 13. Do not type those two numbers.
 - Run each line at the prompt and check it before you type the next.
 
-The file `starter.py` in this folder has the first line and notes for the rest. Copy lines from it if you like, or type them.
+The file `starter.py` has the first line and notes for the rest. Copy lines from it if you like, or type them.
 
 ## Stretch
 

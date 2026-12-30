@@ -559,7 +559,8 @@ def check_grading(exercise: Path, answer: Path) -> list[str]:
     solution = (answer / "solution.py").read_text(encoding="utf-8")
 
     def results(source: str) -> list:
-        found = [bool(re.search(r["pattern"], source, re.M)) for r in spec.get("require", [])]
+        rules = spec.get("require", [])
+        found: list[object] = [bool(re.search(r["pattern"], source, re.M)) for r in rules]
         for variant in spec.get("replace") or [{}]:
             program = source
             for old, new in variant.items():

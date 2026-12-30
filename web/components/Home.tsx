@@ -97,6 +97,15 @@ export function SectionList({ sections }: { sections: SectionCards[] }) {
           {lessons.map((lesson) => (
             <Card key={lesson.id} lesson={lesson} done={passed(progress, lesson.id)} next={lesson.id === next} />
           ))}
+          {section.sheet && (
+            <li className="exam">
+              <Link href={`/cheat-sheets/${section.id.toLowerCase()}/`} className="card">
+                <Icon name="learn" />
+                <strong>Cheat sheet</strong>
+                <small>The whole section on one page you can print</small>
+              </Link>
+            </li>
+          )}
           {section.quiz && (
             <li className="exam">
               <Link href={`/learn/${section.id.toLowerCase()}-quiz/`} className="card">

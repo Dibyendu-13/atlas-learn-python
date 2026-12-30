@@ -9,6 +9,7 @@ Read this first when resuming work. Update it at the end of every session.
 - **Next action:** Batch B, starting with S04, then S05 to S10, the six Phase 1 projects and the Phase 1 examination.
 - **Explainer videos come first.** The owner approved the style and English narration on 2026-12-29. Every topic gets a short animated story with Leo and Bolt. Sections 1 and 2 are done (13 videos). Next: S03, then new sections with a video for each lesson. Read `videos/README.md` first.
 - **Videos will be hosted on YouTube.** The owner created the channel @PythonDeveloperBootcamp on 2026-12-29. Titles, descriptions and the artwork source are in `videos/youtube`. Videos 01 to 10 were published as Unlisted on 2026-12-30, with titles, descriptions, tags, "not made for kids", "Yes, AI was used", and two Unlisted playlists. The owner approved this. IDs: S01-L01 Unzv8YsvEWE, S01-L02 l2IzKPh2c-I, S01-L03 vThKc9Ly6tM, S01-L04 5mrAi4i-FQs, S01-L05 gAIJj4PpQoI, S02-L01 2rYphJuscfY, S02-L02 wM6Q4fcqzaw, S02-L03 xcK4-qXpFvw, S02-L04 nPelHXAh_vs, S02-L05 0kRAhjFA80w. Still to upload: 11 to 13 (S02-L06 to L08). The owner still has to add the custom thumbnails and the .srt subtitles. All ten are in `web/content/youtube.json` and were seen playing embedded in a page on another site. Lessons without an address there play the site's own copy. Keep videos Unlisted or Public, because private ones do not play on other sites.
+- **Quality work:** read `IMPROVEMENT_BACKLOG.md` for open issues and `TESTING_STRATEGY.md` for every check. After a change to the website run `npm test` and `npm run audit:pages` in `web/`.
 - **Website:** `web/` is a separate site for Netlify (Next.js static export with Pyodide). It reads lessons marked `complete` straight from this repository, so new sections appear at the next build. It has not been deployed. Only the owner decides when to publish.
 - **Each coded exercise needs `checks.yaml`** beside `starter.py` when its output can be graded. The format is described in `check_grading` in `tools/bootcamp.py`, which proves that the solution passes and the starter does not.
 
@@ -18,7 +19,7 @@ Read this first when resuming work. Update it at the end of every session.
 2. Run `uv run tools/bootcamp.py validate` and `uv run pytest`. Both should pass before you change anything.
 3. Open `site/index.html` and read one S01 lecture to see the expected quality. If `site/` is missing, run `uv run tools/bootcamp.py render all`.
 4. Follow "Steps for each section" in `COURSE_PLAN.md`, starting at the next action above.
-5. After finishing a section, run `npm run build` and `npm test` in `web/`.
+5. After finishing a section, run `uv run tools/content_audit.py --write`, then `npm run build` and `npm test` in `web/`.
 6. Do not publish, upload or push anything.
 
 When several writers work in parallel, give each one its own lectures and `templates/WRITER_BRIEF.md`. Only one person or agent edits the plan files, `tools/`, `status.yaml` or commits.
@@ -133,3 +134,4 @@ Statuses come from `curriculum/data/status.yaml`. `complete` means that automate
 | 2026-12-30 | YouTube support | Lessons can play YouTube videos (`web/content/youtube.json`). `input()` now waits with a service worker instead of shared memory, so the site no longer needs the cross-origin headers. Checked in Chrome only. |
 | 2026-12-30 | Section 2 videos | S02-L01 to L08 made, with windows, terminals and furniture in `videos/kit/tools.js`. Upload files are in `youtube-uploads` beside the project. |
 | 2026-12-30 | Website redesign | New design built around Leo and Bolt on every page, light and dark themes, a home page where Bolt says what a program prints, lesson pictures, a two-pane playground. Removed old development headers that blocked YouTube in `npm run dev`. All browser tests pass, and an axe audit of ten pages found no problems at two sizes in both themes. Checked in Chrome only. |
+| 2026-12-30 | Platform audit | Baseline 62, now 76 of 100 (`QUALITY_SCORECARD.md`). 25 issues in `IMPROVEMENT_BACKLOG.md`, 13 fixed: worker isolation and clean runs, recording limit, course files, spaced review, saved progress, notes, cheat sheets, a way back on every page, layout shift, Firefox. Tests now run in Chrome, Firefox and WebKit. |
