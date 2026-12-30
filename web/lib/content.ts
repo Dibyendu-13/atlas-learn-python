@@ -4,7 +4,7 @@ import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { highlight, inline, parse, toHtml } from "./markdown";
 import type { KeyInfo } from "./keyboard";
-import type { Checks, Question, SectionCards, SectionLink, Slide, Task } from "./types";
+import type { Checks, Line, Question, SectionCards, SectionLink, Slide, Task } from "./types";
 
 const ROOT = path.resolve(process.cwd(), "..");
 const at = (...parts: string[]) => path.join(ROOT, ...parts);
@@ -178,6 +178,22 @@ function slidesIn(id: string): Slide[] {
   );
 }
 
+/** Captions come in short pieces. Join them into sentences, each with its starting time. */
+function sentences(captions: string): Line[] {
+  const lines: Line[] = [];
+  let open = false;
+  for (const cue of captions.split(/\n\n+/)) {
+    const time = /(\d+):(\d+):([\d.]+) -->/.exec(cue);
+    if (!time) continue;
+    const at = +time[1] * 3600 + +time[2] * 60 + +time[3];
+    const text = cue.split("\n").filter((line) => line && !/^\d+$|-->/.test(line)).join(" ");
+    if (open) lines[lines.length - 1].text += ` ${text}`;
+    else lines.push({ at, text });
+    open = !/[.!?:]["”’')]*$/.test(text);
+  }
+  return lines;
+}
+
 /** The explainer video for a lesson: on YouTube when it is listed, otherwise our own file. */
 function videoFor(id: string) {
   const file = path.join(process.cwd(), "public/videos", `${id}.mp4`);
@@ -186,12 +202,8 @@ function videoFor(id: string) {
   if (youtube === undefined) throw new Error(`content/youtube.json: ${id} is not a YouTube address`);
   if (!youtube && !existsSync(file)) return null;
   const captions = read(file.replace(".mp4", ".vtt"));
-  const transcript = captions
-    .split(/\n\n+/)
-    .slice(1)
-    .map((cue) => cue.split("\n").filter((line) => line && !/^\d+$|-->/.test(line)).join(" "))
-    .join(" ");
-  return { youtube, src: `/videos/${id}.mp4`, captions: `/videos/${id}.vtt`, poster: `/thumbs/${id}`, transcript };
+  const lines = sentences(captions);
+  return { youtube, src: `/videos/${id}.mp4`, captions: `/videos/${id}.vtt`, poster: `/thumbs/${id}`, lines };
 }
 
 export function lessonFor(page: string) {

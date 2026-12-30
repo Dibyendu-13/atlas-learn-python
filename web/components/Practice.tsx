@@ -187,6 +187,30 @@ function Result({ verdict }: { verdict: Verdict }) {
   );
 }
 
+/** For exercises that are done in words or on the learner's own computer. */
+function Answer({ id }: { id: string }) {
+  const { code, practice } = useProgress();
+  const text = code[id] ?? "";
+  const write = (value: string) =>
+    update((old) => {
+      const { [id]: _, ...others } = old.code;
+      return { ...old, code: value ? { ...others, [id]: value } : others };
+    });
+  return (
+    <div className="answer">
+      <label htmlFor={`answer-${id}`}>Your answer</label>
+      <textarea id={`answer-${id}`} value={text} onChange={(event) => write(event.target.value)} placeholder="Write here. It saves as you type." />
+      <div className="controls" role="status">
+        {practice[id] ? (
+          <span className="done"><Icon name="tick" /> You marked this as done</span>
+        ) : (
+          <button type="button" onClick={() => recordSolved(id)}>I have done this exercise</button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function Practice({ task }: { task: Task }) {
   const [shown, setShown] = useState(false);
   return (
@@ -208,7 +232,7 @@ export default function Practice({ task }: { task: Task }) {
           {shown && <Segments items={task.answer} />}
         </div>
       </div>
-      {task.starter !== null && <Workbench id={task.id} starter={task.starter} task={task} />}
+      {task.starter !== null ? <Workbench id={task.id} starter={task.starter} task={task} /> : <Answer id={task.id} />}
     </div>
   );
 }

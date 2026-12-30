@@ -11,7 +11,8 @@ import Quiz from "@/components/Quiz";
 import Segments from "@/components/Segments";
 import Slides from "@/components/Slides";
 import { assessmentFor, lessonFor, openSections, pages, sectionOf } from "@/lib/content";
-import YouTube from "@/components/YouTube";
+import Contents from "@/components/Contents";
+import Film from "@/components/Film";
 
 import type { Segment } from "@/lib/types";
 
@@ -40,24 +41,12 @@ function Next({ href, bolt, children }: { href: string; bolt: string; children: 
   );
 }
 
-function Contents({ items }: { items: Segment[] }) {
-  const heads = items.flatMap((item) =>
-    item.kind === "html" ? [...item.html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)] : [],
+const headsIn = (items: Segment[]) =>
+  items.flatMap((item) =>
+    item.kind === "html"
+      ? [...item.html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map(([, id, title]) => ({ id, title }))
+      : [],
   );
-  if (heads.length < 2) return null;
-  return (
-    <nav className="contents" aria-label="On this page">
-      <h2>On this page</h2>
-      <ul>
-        {heads.map(([, id, title]) => (
-          <li key={id}>
-            <a href={`#${id}`} dangerouslySetInnerHTML={{ __html: title }} />
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
 
 /** The way back to the section, the place in it, and the lessons on either side. */
 function Trail({ page }: { page: string }) {
@@ -117,23 +106,12 @@ export default async function Page({ params }: Props) {
     key: "watch",
     label: "Watch",
     content: (
-      <div className="watch">
-        {video.youtube ? (
-          <YouTube id={video.youtube} poster={video.poster} title={lecture.title} first />
-        ) : (
-          <video controls preload="metadata" playsInline poster={`${video.poster}-large.webp`} src={video.src}>
-            <track kind="captions" src={video.captions} srcLang="en" label="English" />
-          </video>
-        )}
+      <Film {...video} title={lecture.title}>
         <p className="actions">
           <a className="button primary" href="#learn">Read the lesson</a>
           <a className="button" href="#practice">Practice this</a>
         </p>
-        <details>
-          <summary>Transcript</summary>
-          <p>{video.transcript}</p>
-        </details>
-      </div>
+      </Film>
     ),
   };
   const tabs = [
@@ -154,15 +132,14 @@ export default async function Page({ params }: Props) {
           <Notes id={lecture.id} />
           <Next href="#practice" bolt="Reading is the start. Now you write it.">Practice this</Next>
         </article>
-        <Contents items={lesson} />
+        <Contents heads={headsIn(lesson)} />
         </div>
       ),
     },
     { key: "slides", label: "Slides", content: (
-        <>
-          <Slides slides={slides} title={lecture.title} />
+        <Slides slides={slides} title={lecture.title}>
           <Next href="#practice" bolt="That was the last idea. Your turn.">Practice this</Next>
-        </>
+        </Slides>
       ) },
     { key: "practice", label: "Practice", content: (
         <>

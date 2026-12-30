@@ -286,6 +286,31 @@ await test("a lesson opens with its video, which plays with captions", async () 
   expect(cues > 10, "the captions did not load");
 });
 
+await test("a line of the transcript starts the film there", async () => {
+  await page.goto(`${site}/learn/s01-l02/`);
+  const line = page.locator(".transcript li").nth(6).getByRole("button");
+  await line.click();
+  expect((await line.getAttribute("aria-current")) === "true", "the line is not marked");
+  const address = await page.locator(".watch iframe").getAttribute("src");
+  expect(/[?&]start=[1-9]/.test(address), `the film starts at the beginning: ${address}`);
+});
+
+await test("an exercise without code keeps its answer and can be marked as done", async () => {
+  await page.goto(`${site}/learn/s01-l02/#practice`);
+  await page.getByLabel("Your answer").fill("1. Fill the kettle.");
+  await button(page, "I have done this exercise").click();
+  await page.reload();
+  await page.getByText("You marked this as done").waitFor();
+  expect((await page.getByLabel("Your answer").inputValue()) === "1. Fill the kettle.", "the answer is gone");
+});
+
+await test("the quiz panel follows the answers", async () => {
+  await page.goto(`${site}/learn/s01-l04/#quiz`);
+  await page.locator(".quiz fieldset").first().locator("label").first().click();
+  await page.getByRole("heading", { name: /^1 of \d+ answered$/ }).waitFor();
+  await page.getByRole("button", { name: /^Question 1, (not )?correct$/ }).waitFor();
+});
+
 await test("every page except Home has a way back", async () => {
   for (const path of ["course/", "playground/", "review/", "progress/", "cheat-sheets/s02/", "learn/s02-l04/", "learn/s02-quiz/", "no-such-page/"]) {
     await page.goto(`${site}/${path}`);
@@ -304,6 +329,9 @@ await test("slides move with the buttons", async () => {
   await page.goto(`${site}/learn/s03-l02/#slides`);
   await button(page, "Next slide").click();
   await page.getByText("Slide 2 of").waitFor();
+  expect(!(await page.getByText("That was the last idea").isVisible()), "the ending shows too early");
+  while (await button(page, "Next slide").isEnabled()) await button(page, "Next slide").click();
+  await page.getByText("That was the last idea").waitFor();
 });
 
 await test("every page loads, fits a phone, and has only working links", async () => {

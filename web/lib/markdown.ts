@@ -55,6 +55,11 @@ export function readTrace(file: string): Trace {
 }
 
 let figures = 0;
+/** The drawings were made in earlier colours. On the site they wear the Atlas ones. */
+const ATLAS: Record<string, string> = {
+  "#0F1724": "#16181c", "#182235": "#24272d", "#33425C": "#3a3e46", "#F4F7FB": "#f5f3ee", "#A9B6C9": "#a5a7ae",
+  "#5AA9E6": "#b8a7f9", "#FFD343": "#c8f56b", "#5FD38D": "#8fd3f4", "#FF7B7B": "#ff8f8f",
+};
 function readFigure(file: string): string {
   // Several drawings share a page, so their internal IDs must differ.
   const key = `f${++figures}`;
@@ -63,7 +68,8 @@ function readFigure(file: string): string {
     .replace('aria-labelledby="t d"', `aria-labelledby="${key}t ${key}d"`)
     .replaceAll("url(#head)", `url(#${key}head)`)
     .replace(/font-family="[^"]*(mono|Consolas)[^"]*"/gi, 'class="mono"')
-    .replace(/ font-family="[^"]*"/g, "");
+    .replace(/ font-family="[^"]*"/g, "")
+    .replace(/#[0-9A-F]{6}/gi, (colour) => ATLAS[colour.toUpperCase()] ?? colour);
 }
 
 /** Split a document into ordinary text and the parts that learners can use. */

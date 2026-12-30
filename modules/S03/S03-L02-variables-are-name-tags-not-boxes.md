@@ -104,7 +104,7 @@ Step through the pay program with one more line at the end. Before each step, sa
 
 [Step through the pay calculation](../../diagrams/S03/S03-L02-V2.html)
 
-Yellow marks the name that has moved. At the line that changes `hourly_rate`, notice that `pay` does not light up. It changes only when the program assigns to `pay` again.
+The highlight marks the name that has moved. At the line that changes `hourly_rate`, notice that `pay` does not light up. It changes only when the program assigns to `pay` again.
 
 ## Common mistakes
 

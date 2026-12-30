@@ -3,6 +3,7 @@
 import { type ReactNode, useState } from "react";
 import { PASS, recordAnswer, recordScore, useProgress } from "@/lib/progress";
 import { BoltHead } from "./Bolt";
+import Icon from "./Icon";
 import type { Question } from "@/lib/types";
 
 const Html = ({ html }: { html: string }) => <span dangerouslySetInnerHTML={{ __html: html }} />;
@@ -114,6 +115,36 @@ export default function Quiz({ id, questions, exam, children }: {
 
   return (
     <div className="quiz" id={`${id}-top`}>
+      <aside className="tracker">
+        <h2>{answered} of {questions.length} answered</h2>
+        <ol>
+          {questions.map((question, index) => {
+            const given = index in choices;
+            const shown = given && (!exam || submitted);
+            const right = shown && question.options[choices[index]].correct;
+            const state = !given ? "open" : !shown ? "given" : right ? "right" : "wrong";
+            const words = { open: "not answered", given: "answered", right: "correct", wrong: "not correct" }[state];
+            return (
+              <li key={index}>
+                <button
+                  type="button"
+                  className={state}
+                  aria-label={`Question ${index + 1}, ${words}`}
+                  onClick={() => {
+                    const card = document.getElementsByName(`${id}-${index}`)[0]?.closest("fieldset");
+                    card?.scrollIntoView();
+                    card?.querySelector<HTMLInputElement>("input:enabled")?.focus({ preventScroll: true });
+                  }}
+                >
+                  {right ? <Icon name="tick" /> : index + 1}
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="hint">{exam ? `You need ${PASS}% to pass.` : "Each answer explains itself."}</p>
+      </aside>
+      <div className="questions">
       {exam && result}
       {questions.map((question, index) => (
         <QuestionCard
@@ -135,6 +166,7 @@ export default function Quiz({ id, questions, exam, children }: {
           {left > 0 && <span className="status">{left} still to answer</span>}
         </div>
       )}
+      </div>
     </div>
   );
 }

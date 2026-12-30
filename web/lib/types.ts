@@ -40,6 +40,8 @@ export type Task = {
   checks: Checks | null;
 };
 export type LessonLink = { id: string; title: string; minutes: number; ready: boolean };
+/** A sentence of a film and the second at which it starts. */
+export type Line = { at: number; text: string };
 export type SectionLink = {
   id: string;
   title: string;
