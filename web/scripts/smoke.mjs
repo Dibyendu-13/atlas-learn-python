@@ -47,6 +47,27 @@ const source = (folder, id) => {
   return `${base}/${name}`;
 };
 
+await test("Bolt says what a program prints, asks questions and explains a mistake", async () => {
+  await page.goto(site);
+  const bubble = page.locator(".bubble");
+  await button(page, "Count down").click();
+  await bubble.getByText("Lift off!").waitFor({ timeout: 60_000 });
+  await button(page, "Make a mistake").click();
+  await bubble.getByText("NameError").waitFor({ timeout: 20_000 });
+  await button(page, "Ask me").click();
+  await bubble.getByLabel("Answer Bolt").fill("Asha");
+  await page.keyboard.press("Enter");
+  await bubble.getByText("Nice to meet you, Asha").waitFor({ timeout: 20_000 });
+});
+
+await test("the light and dark choice is remembered", async () => {
+  const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+  await page.getByLabel("Switch between light and dark").click();
+  const chosen = await theme();
+  await page.reload();
+  expect(chosen && (await theme()) === chosen, "the theme changed after a reload");
+});
+
 await test("the home page steps through its program", async () => {
   await page.goto(site);
   for (let i = 0; i < 4; i++) await button(page, "Next step").click();

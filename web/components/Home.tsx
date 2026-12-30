@@ -2,58 +2,107 @@
 
 import Link from "next/link";
 import { passed, useProgress } from "@/lib/progress";
-import type { SectionLink } from "@/lib/types";
+import type { LessonCard, SectionCards } from "@/lib/types";
+import Icon from "./Icon";
 
 /** Offers the first lesson to newcomers and the last one opened to everybody else. */
-export function Continue({ titles, first }: { titles: Record<string, string>; first: string }) {
+export function Continue({ titles, first, minutes }: {
+  titles: Record<string, string>;
+  first: string;
+  minutes: number;
+}) {
   const { last } = useProgress();
   const target = last && titles[last] ? last : null;
   return (
     <p className="actions">
-      <Link className="button primary" href={`/learn/${(target ?? first).toLowerCase()}/`}>
-        {target ? `Continue: ${titles[target]}` : "Start the first lesson"}
+      <Link className="button primary big" href={`/learn/${(target ?? first).toLowerCase()}/`}>
+        {target ? `Continue: ${titles[target]}` : `Start lesson 1, ${minutes} minutes`}
       </Link>
-      <Link className="button" href="/playground/">
-        Open the playground
+      <Link className="button big" href="/course/">
+        See all lessons
       </Link>
     </p>
   );
 }
 
-export function SectionList({ sections }: { sections: SectionLink[] }) {
+/** How far the learner is, and the one lesson to open next. */
+export function CourseTop({ lessons }: { lessons: LessonCard[] }) {
   const progress = useProgress();
+  const done = lessons.filter((x) => passed(progress, x.id)).length;
+  const next = lessons.find((x) => !passed(progress, x.id));
+  return (
+    <div className="course-top">
+      <div>
+        <p>
+          <strong>{done}</strong> of {lessons.length} open lessons finished
+        </p>
+        <progress max={lessons.length} value={done} aria-label="Lessons finished" />
+      </div>
+      {next ? (
+        <Link className="button primary big" href={`/learn/${next.id.toLowerCase()}/`}>
+          {done ? "Continue" : "Start"}: {next.title}
+        </Link>
+      ) : (
+        <p>You have finished every open lesson. New ones are on the way.</p>
+      )}
+    </div>
+  );
+}
+
+function Card({ lesson, done, next }: { lesson: LessonCard; done: boolean; next: boolean }) {
+  return (
+    <li>
+      <Link href={`/learn/${lesson.id.toLowerCase()}/`} className={done ? "card finished" : "card"}>
+        <span className="picture">
+          {lesson.thumb ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={lesson.thumb} alt="" width={640} height={360} loading="lazy" />
+          ) : (
+            <span className="night" dangerouslySetInnerHTML={{ __html: lesson.code ?? "" }} />
+          )}
+          {done && (
+            <span className="stamp">
+              <Icon name="tick" />
+            </span>
+          )}
+        </span>
+        <strong>{lesson.title}</strong>
+        <small>
+          {done ? "Done" : `${lesson.minutes} min`}
+          {next && <mark>Up next</mark>}
+        </small>
+      </Link>
+    </li>
+  );
+}
+
+export function SectionList({ sections }: { sections: SectionCards[] }) {
+  const progress = useProgress();
+  const next = sections.flatMap((x) => x.lessons).find((x) => !passed(progress, x.id))?.id;
   return sections.map((section) => {
-    const lessons = section.lessons.filter((lesson) => lesson.ready);
+    const { lessons } = section;
     const done = lessons.filter((lesson) => passed(progress, lesson.id)).length;
+    const tested = passed(progress, `${section.id}-quiz`);
     return (
-      <section key={section.id} className="section">
-        <div>
+      <section key={section.id} className="section" id={section.id.toLowerCase()}>
+        <header>
           <h3>{section.title}</h3>
           <p>{section.outcome}.</p>
+          <progress max={lessons.length} value={done} aria-hidden="true" />
           <p className="hint">
-            {done === lessons.length
-              ? "All lessons done"
-              : `${done} of ${lessons.length} lessons done`}
+            {done === lessons.length ? "All lessons done" : `${done} of ${lessons.length} lessons done`}
           </p>
-        </div>
+        </header>
         <ol>
           {lessons.map((lesson) => (
-            <li key={lesson.id}>
-              <Link href={`/learn/${lesson.id.toLowerCase()}/`}>
-                <span>{lesson.title}</span>
-                {passed(progress, lesson.id) ? (
-                  <span className="done">Done</span>
-                ) : (
-                  <span className="hint">{lesson.minutes} min</span>
-                )}
-              </Link>
-            </li>
+            <Card key={lesson.id} lesson={lesson} done={passed(progress, lesson.id)} next={lesson.id === next} />
           ))}
           {section.quiz && (
-            <li>
-              <Link href={`/learn/${section.id.toLowerCase()}-quiz/`}>
-                <span>Section assessment</span>
-                {passed(progress, `${section.id}-quiz`) && <span className="done">Done</span>}
+            <li className="exam">
+              <Link href={`/learn/${section.id.toLowerCase()}-quiz/`} className="card">
+                <Icon name={tested ? "tick" : "quiz"} />
+                <strong>Section assessment</strong>
+                <small>{tested ? "Passed" : "Test yourself on the whole section"}</small>
               </Link>
             </li>
           )}

@@ -1,44 +1,74 @@
 import type { Metadata } from "next";
-import { SectionList } from "@/components/Home";
-import { hours, linksFor, minutesIn, phases } from "@/lib/content";
+import { CourseTop, SectionList } from "@/components/Home";
+import { cardsFor, hours, minutesIn, phases } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Course",
   description: "Every section of the course, with the lessons that are open now.",
 };
 
+const name = (phase: (typeof phases)[number]) =>
+  phase.id === "C" ? phase.title : `Phase ${phase.id}: ${phase.title}`;
+
 export default function Course() {
+  const all = phases.map((phase) => ({
+    phase,
+    open: phase.sections.map(cardsFor).filter((section) => section.lessons.length),
+  }));
+  const now = all.filter((x) => x.open.length);
+  const waiting = (phase: (typeof phases)[number], open: { id: string }[]) =>
+    phase.sections.filter((section) => !open.some((x) => x.id === section.id));
   return (
-    <div className="page course">
-      <h1>Course</h1>
-      {phases.map((phase) => {
-        const sections = phase.sections.map(linksFor);
-        const open = sections.filter((section) => section.lessons.some((x) => x.ready));
-        const later = sections.filter((section) => !open.includes(section));
-        return (
+    <div className="course">
+      <div className="masthead">
+        <div className="wrap">
+          <h1>Course</h1>
+          <CourseTop lessons={now.flatMap((x) => x.open.flatMap((section) => section.lessons))} />
+        </div>
+      </div>
+      <div className="wrap">
+        {now.map(({ phase, open }) => (
           <section key={phase.id} className="phase">
-            <h2>{phase.id === "C" ? phase.title : `Phase ${phase.id}: ${phase.title}`}</h2>
-            <p>
-              {phase.goal} The slides take about {hours(minutesIn(phase))}.
-            </p>
+            <h2>{name(phase)}</h2>
+            <p>{phase.goal}</p>
             <SectionList sections={open} />
-            {later.length > 0 && (
-              <details>
+            <div className="coming">
+              <h3>Next in this phase</h3>
+              <ul>
+                {waiting(phase, open).map((section) => (
+                  <li key={section.id}>
+                    {section.title}
+                    <small>{section.lectures.length} lessons</small>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ))}
+        <section className="phase later">
+          <h2>Later phases</h2>
+          <p>These are planned in full and open as they are finished. Open one to see its sections.</p>
+          {all
+            .filter((x) => !x.open.length)
+            .map(({ phase }) => (
+              <details key={phase.id}>
                 <summary>
-                  {later.length === 1 ? "1 section" : `${later.length} sections`} being written
+                  <span>{name(phase)}</span>
+                  <small>{hours(minutesIn(phase))}</small>
                 </summary>
+                <p>{phase.goal}</p>
                 <ul>
-                  {later.map((section) => (
+                  {phase.sections.map((section) => (
                     <li key={section.id}>
-                      {section.title}: {section.lessons.length} lessons
+                      {section.title}
+                      <small>{section.lectures.length} lessons</small>
                     </li>
                   ))}
                 </ul>
               </details>
-            )}
-          </section>
-        );
-      })}
+            ))}
+        </section>
+      </div>
     </div>
   );
 }

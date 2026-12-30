@@ -43,3 +43,10 @@ A lesson shows a Watch tab when `public/videos/` holds its captions (`S01-L01.vt
 | `components/Stepper.tsx` | Name tags tied to objects, one step at a time |
 | `components/Practice.tsx` | Editor and grading |
 | `content/hero.json` | The recorded program on the home page |
+
+## Design
+
+- The site is Leo and Bolt's world. Colors are at the top of `app/globals.css`. Paper is where people write, and `.night` is Bolt's screen, where the computer answers.
+- `components/Bolt.tsx` draws Bolt with a live face. The other pictures of Leo and Bolt come from the video drawings: `node scripts/art.mjs` draws them again into `public/art`.
+- The theme follows the device until somebody presses the light and dark button.
+- `npm run assets` makes the small lesson pictures in `public/thumbs` from the video posters. A lesson without a video shows its first lines of code.

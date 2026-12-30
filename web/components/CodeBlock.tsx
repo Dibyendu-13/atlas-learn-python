@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import { trace as record } from "@/lib/python";
 import type { Segment, Trace } from "@/lib/types";
+import Icon from "./Icon";
 import Stepper from "./Stepper";
 import Terminal, { StopButton, useMustAnswerFirst, useProgram } from "./Terminal";
 
@@ -46,7 +47,7 @@ export default function CodeBlock({ code: original, html, inputs, output }: Prop
   };
 
   return (
-    <div className="program">
+    <div className="program night">
       {editing ? (
         <Editor code={code} label="Edit this program" onChange={setCode} onRun={start} />
       ) : (
@@ -57,7 +58,7 @@ export default function CodeBlock({ code: original, html, inputs, output }: Prop
           <StopButton />
         ) : (
           <button type="button" className="primary" onClick={start}>
-            Run
+            <Icon name="play" /> Run
           </button>
         )}
         <button type="button" onClick={step} disabled={program.running}>

@@ -2,6 +2,7 @@
 
 import { type ReactNode, useState } from "react";
 import { PASS, recordAnswer, recordScore, useProgress } from "@/lib/progress";
+import { BoltHead } from "./Bolt";
 import type { Question } from "@/lib/types";
 
 const Html = ({ html }: { html: string }) => <span dangerouslySetInnerHTML={{ __html: html }} />;
@@ -80,11 +81,12 @@ export default function Quiz({ id, questions, exam, children }: {
     document.getElementById(`${id}-top`)?.scrollIntoView();
   };
 
-  return (
-    <div className="quiz" id={`${id}-top`}>
+  // An exam opens its result at the top. A lesson quiz shows it after the last answer.
+  const result = (
       <div role="status">
         {finished ? (
           <div className={score >= PASS ? "verdict right" : "verdict wrong"}>
+            <BoltHead mood={score >= PASS ? "happy" : "puzzled"} />
             <p>
               You got {correct(choices)} of {questions.length} right.{" "}
               {score >= PASS
@@ -108,6 +110,11 @@ export default function Quiz({ id, questions, exam, children }: {
           best !== undefined && <p className="hint">Your best score so far is {best}%.</p>
         )}
       </div>
+  );
+
+  return (
+    <div className="quiz" id={`${id}-top`}>
+      {exam && result}
       {questions.map((question, index) => (
         <QuestionCard
           key={index}
@@ -119,6 +126,7 @@ export default function Quiz({ id, questions, exam, children }: {
           onChoose={(option) => choose(index, option)}
         />
       ))}
+      {!exam && result}
       {exam && !submitted && (
         <div className="controls">
           <button type="button" className="primary" disabled={left > 0} onClick={submit}>

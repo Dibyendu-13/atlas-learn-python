@@ -9,7 +9,7 @@ export default function Segments({ items, still }: { items: Segment[]; still?: b
       return <div className="prose" key={index} dangerouslySetInnerHTML={{ __html: item.html }} />;
     }
     if (item.kind === "figure") {
-      return <figure key={index} dangerouslySetInnerHTML={{ __html: item.svg }} />;
+      return <figure className="night" tabIndex={0} key={index} dangerouslySetInnerHTML={{ __html: item.svg }} />;
     }
     if (item.kind === "demo") return <Stepper key={index} trace={item.trace} title={item.title} />;
     if (item.kind === "details") {
@@ -22,7 +22,7 @@ export default function Segments({ items, still }: { items: Segment[]; still?: b
     }
     if (!still) return <CodeBlock key={index} {...item} />;
     return (
-      <div key={index} className="program">
+      <div key={index} className="program night">
         <div dangerouslySetInnerHTML={{ __html: item.html }} />
         {item.output !== null && <pre className="expected">{item.output}</pre>}
       </div>

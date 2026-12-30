@@ -46,3 +46,5 @@ export type SectionLink = {
   lessons: LessonLink[];
   quiz: boolean;
 };
+export type LessonCard = { id: string; title: string; minutes: number; thumb: string | null; code: string | null };
+export type SectionCards = Omit<SectionLink, "lessons"> & { lessons: LessonCard[] };

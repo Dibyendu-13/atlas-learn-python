@@ -35,14 +35,18 @@ export default function Review() {
   if (!quizzes || !queue) return <p className="hint">Loading your questions.</p>;
   if (!queue.length) {
     return (
-      <div className="prose">
+      <div className="empty">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/art/leo-wave.webp" alt="" width={482} height={792} />
+        <div>
         <p>
           Nothing to review. When you miss a quiz question it appears here, and it stays until you
           answer it correctly.
         </p>
         <p>
-          <Link href="/course/">Choose a lesson</Link>
+          <Link className="button primary" href="/course/">Choose a lesson</Link>
         </p>
+        </div>
       </div>
     );
   }

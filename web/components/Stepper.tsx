@@ -66,7 +66,11 @@ function Frame({ label, names, before, showLabel }: {
   );
 }
 
-export default function Stepper({ trace, title }: { trace: Trace; title?: string }) {
+export default function Stepper({ trace, title, onEnd }: {
+  trace: Trace;
+  title?: string;
+  onEnd?: (finished: boolean) => void;
+}) {
   const [at, setAt] = useState(0);
   const [playing, setPlaying] = useState(false);
   const code = useRef<HTMLOListElement>(null);
@@ -91,6 +95,8 @@ export default function Stepper({ trace, title }: { trace: Trace; title?: string
     if (line && box) box.scrollTop = line.offsetTop - box.clientHeight / 2;
   }, [at]);
 
+  useEffect(() => onEnd?.(at === last), [at, last, onEnd]);
+
   const spoken = useMemo(() => {
     if (at === last) return failed ? step.note : "The program has finished.";
     return `Line ${step.line} is about to run.`;
@@ -102,7 +108,7 @@ export default function Stepper({ trace, title }: { trace: Trace; title?: string
   };
   return (
     <section
-      className="stepper"
+      className="stepper night"
       aria-label={title ?? "Step through the program"}
       tabIndex={-1}
       onKeyDown={(event) => {
@@ -162,6 +168,7 @@ export default function Stepper({ trace, title }: { trace: Trace; title?: string
         <span className={failed ? "status error" : "status"} role="status">
           {spoken}
         </span>
+        <progress max={last} value={at} aria-hidden="true" />
       </div>
     </section>
   );

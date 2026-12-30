@@ -5,13 +5,22 @@ import { useState } from "react";
 import { update, useProgress } from "@/lib/progress";
 import { check, trace as record, type Verdict } from "@/lib/python";
 import type { Task, Trace } from "@/lib/types";
+import { BoltHead } from "./Bolt";
+import Icon from "./Icon";
 import Segments from "./Segments";
 import Stepper from "./Stepper";
 import Terminal, { StopButton, useMustAnswerFirst, useProgram } from "./Terminal";
 
 const Editor = dynamic(() => import("./Editor"), { ssr: false });
 
-export function Workbench({ id, starter, task }: { id: string; starter: string; task?: Task }) {
+export type Sample = { label: string; code: string };
+
+export function Workbench({ id, starter, task, samples }: {
+  id: string;
+  starter: string;
+  task?: Task;
+  samples?: Sample[];
+}) {
   const progress = useProgress();
   const code = progress.code[id] ?? starter;
   const program = useProgram();
@@ -60,14 +69,37 @@ export function Workbench({ id, starter, task }: { id: string; starter: string; 
   };
 
   return (
-    <div className="workbench">
+    <div className="workbench night">
+      <div className="write">
+      {samples && (
+        <div className="samples" role="group" aria-label="Programs to start from">
+          {samples.map((sample) => (
+            <button
+              key={sample.label}
+              type="button"
+              className="quiet"
+              aria-pressed={code === sample.code}
+              disabled={program.running}
+              onClick={() => {
+                const own = code !== starter && !samples.some((x) => x.code === code);
+                if (own && !confirm("Replace your code with this program?")) return;
+                save(sample.code);
+                clear();
+                program.clear();
+              }}
+            >
+              {sample.label}
+            </button>
+          ))}
+        </div>
+      )}
       <Editor code={code} label="Your program" onChange={save} onRun={start} />
       <div className="controls">
         {program.running ? (
           <StopButton />
         ) : (
           <button type="button" className={task?.checks ? "" : "primary"} onClick={start} disabled={checking}>
-            Run
+            <Icon name="play" /> Run
           </button>
         )}
         {task?.checks && (
@@ -98,20 +130,29 @@ export function Workbench({ id, starter, task }: { id: string; starter: string; 
           <textarea value={answers} rows={3} onChange={(event) => setAnswers(event.target.value)} />
         </label>
       )}
+      </div>
+      <div className="result">
       <div aria-live="polite">
         {problem && <p className="problem">{problem}</p>}
         {verdict && <Result verdict={verdict} />}
       </div>
       {trace && <Stepper key={trace.steps.length + code} trace={trace} />}
       {!trace && !verdict && <Terminal {...program} empty="Run your program to see its output here." />}
+      </div>
     </div>
   );
 }
 
 function Result({ verdict }: { verdict: Verdict }) {
-  if (verdict.ok) return <p className="verdict right">{verdict.message}</p>;
+  if (verdict.ok) return (
+      <div className="verdict right">
+        <BoltHead mood="happy" />
+        <p>{verdict.message}</p>
+      </div>
+    );
   return (
     <div className="verdict wrong">
+      <BoltHead mood="puzzled" />
       <p>{verdict.message}</p>
       {!!verdict.answers?.length && (
         <p className="hint">

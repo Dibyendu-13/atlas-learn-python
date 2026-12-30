@@ -1,5 +1,6 @@
 // Copy the files that run Python in the browser into public/.
-import { cpSync, mkdirSync, readFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
+import sharp from "sharp";
 
 const source = "node_modules/pyodide";
 const { version } = JSON.parse(readFileSync(`${source}/package.json`, "utf8"));
@@ -16,3 +17,12 @@ for (const file of [
 }
 cpSync("../tools/recorder.py", "public/recorder.py");
 console.log(`Python for the browser: Pyodide ${version}`);
+
+// Small pictures for the lesson lists.
+mkdirSync("public/thumbs", { recursive: true });
+for (const name of readdirSync("public/videos").filter((x) => x.endsWith(".jpg"))) {
+  const from = `public/videos/${name}`;
+  const to = `public/thumbs/${name.replace(".jpg", ".webp")}`;
+  if (existsSync(to) && statSync(to).mtimeMs > statSync(from).mtimeMs) continue;
+  await sharp(from).resize(640).webp({ quality: 80 }).toFile(to);
+}

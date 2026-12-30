@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { highlight, inline, parse, toHtml } from "./markdown";
-import type { Checks, Question, SectionLink, Slide, Task } from "./types";
+import type { Checks, Question, SectionCards, SectionLink, Slide, Task } from "./types";
 
 const ROOT = path.resolve(process.cwd(), "..");
 const at = (...parts: string[]) => path.join(ROOT, ...parts);
@@ -50,6 +50,26 @@ export function linksFor(section: Section): SectionLink {
     })),
   };
 }
+
+/** Open lessons with a picture: the film's poster, or the first lines of code in the lesson. */
+export function cardsFor(section: Section): SectionCards {
+  const link = linksFor(section);
+  const lessons = section.lectures.filter((x) => isReady(x.id)).map(({ id, title, minutes }) => {
+    const film = existsSync(path.join(process.cwd(), "public/videos", `${id}.jpg`));
+    const code = film ? null : /^```python\b.*\n([\s\S]*?)^```/m.exec(read(fileFor("modules", id)))?.[1];
+    return {
+      id,
+      title,
+      minutes,
+      thumb: film ? `/thumbs/${id}.webp` : null,
+      code: code ? highlight(code.split("\n").slice(0, 5).join("\n"), "python").replace(' tabindex="0"', "") : null,
+    };
+  });
+  return { ...link, lessons };
+}
+
+export const openLessons = () =>
+  sections.flatMap((section) => section.lectures).filter((x) => isReady(x.id));
 
 /** Every page under /learn/ in teaching order: lessons, then the section assessment. */
 export const pages: string[] = sections.flatMap((section) => [

@@ -16,6 +16,7 @@ export default function YouTube({ id, poster, title }: { id: string; poster: str
   }
   return (
     <iframe
+      className="film-frame"
       src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`}
       title={title}
       allow="autoplay; encrypted-media; picture-in-picture; fullscreen"

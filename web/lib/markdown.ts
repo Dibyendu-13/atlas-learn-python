@@ -12,9 +12,7 @@ const highlighter = await createHighlighter({
 
 export function highlight(code: string, language: string): string {
   const known = highlighter.getLoadedLanguages().includes(language) ? language : "text";
-  return highlighter
-    .codeToHtml(code.replace(/\n$/, ""), { lang: known, theme: "course" })
-    .replace(' tabindex="0"', "");
+  return highlighter.codeToHtml(code.replace(/\n$/, ""), { lang: known, theme: "course" });
 }
 
 const md = new MarkdownIt("commonmark", {

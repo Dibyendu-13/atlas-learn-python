@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BoltHead } from "@/components/Bolt";
 import CodeBlock from "@/components/CodeBlock";
 import { Outline, Tabs } from "@/components/Lesson";
 import Practice from "@/components/Practice";
@@ -8,6 +9,8 @@ import Segments from "@/components/Segments";
 import Slides from "@/components/Slides";
 import { assessmentFor, lessonFor, linksFor, pages, sectionOf } from "@/lib/content";
 import YouTube from "@/components/YouTube";
+
+import type { Segment } from "@/lib/types";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -21,6 +24,50 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return lecture
     ? { title: lecture.title, description: `${lecture.outcome}. A lesson in ${section.title}.` }
     : { title: `${section.title}: assessment`, description: `Test yourself on ${section.title}.` };
+}
+
+/** Bolt offers the next part of the lesson. */
+function Next({ href, bolt, children }: { href: string; bolt: string; children: string }) {
+  return (
+    <p className="next">
+      <BoltHead mood="happy" />
+      <span>{bolt}</span>
+      <a className="button primary" href={href}>{children}</a>
+    </p>
+  );
+}
+
+function Contents({ items }: { items: Segment[] }) {
+  const heads = items.flatMap((item) =>
+    item.kind === "html" ? [...item.html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)] : [],
+  );
+  if (heads.length < 2) return null;
+  return (
+    <nav className="contents" aria-label="On this page">
+      <h2>On this page</h2>
+      <ul>
+        {heads.map(([, id, title]) => (
+          <li key={id}>
+            <a href={`#${id}`} dangerouslySetInnerHTML={{ __html: title }} />
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+/** Links to the lessons on either side. */
+function Around({ page }: { page: string }) {
+  const at = pages.indexOf(page);
+  const title = (id: string) =>
+    sectionOf(id).lectures.find((x) => x.id === id.toUpperCase())?.title ?? `${sectionOf(id).title}: assessment`;
+  const [before, after] = [pages[at - 1], pages[at + 1]];
+  return (
+    <nav className="around" aria-label="Other lessons">
+      {before ? <Link href={`/learn/${before}/`}><small>Previous</small>{title(before)}</Link> : <span />}
+      {after && <Link href={`/learn/${after}/`}><small>Next</small>{title(after)}</Link>}
+    </nav>
+  );
 }
 
 function Onward({ page }: { page: string }) {
@@ -67,6 +114,7 @@ export default async function Page({ params }: Props) {
       key: "learn",
       label: watch ? "Read" : "Learn",
       content: (
+        <div className="reading">
         <article className="lesson">
           <Segments items={lesson} />
           {demo && (
@@ -75,16 +123,24 @@ export default async function Page({ params }: Props) {
               <CodeBlock {...demo} />
             </>
           )}
-          <p className="actions">
-            <a className="button primary" href="#practice">
-              Practice this
-            </a>
-          </p>
+          <Next href="#practice" bolt="Reading is the start. Now you write it.">Practice this</Next>
         </article>
+        <Contents items={lesson} />
+        </div>
       ),
     },
-    { key: "slides", label: "Slides", content: <Slides slides={slides} title={lecture.title} /> },
-    { key: "practice", label: "Practice", content: <Practice task={task} /> },
+    { key: "slides", label: "Slides", content: (
+        <>
+          <Slides slides={slides} title={lecture.title} />
+          <Next href="#practice" bolt="That was the last idea. Your turn.">Practice this</Next>
+        </>
+      ) },
+    { key: "practice", label: "Practice", content: (
+        <>
+          <Practice task={task} />
+          <Next href="#quiz" bolt="Ready to check what you remember?">Take the quiz</Next>
+        </>
+      ) },
     {
       key: "quiz",
       label: "Quiz",
@@ -100,7 +156,9 @@ export default async function Page({ params }: Props) {
       <Outline section={linksFor(section)} here={lecture.id} />
       <div className="body">
         <h1>{lecture.title}</h1>
+        <p className="outcome">After this lesson you can {lecture.outcome[0].toLowerCase() + lecture.outcome.slice(1)}.</p>
         <Tabs id={lecture.id} tabs={tabs} />
+        <Around page={page} />
       </div>
     </div>
   );
@@ -137,6 +195,7 @@ function Assessment({ page }: { page: string }) {
       <div className="body">
         <h1>{section.title}: assessment</h1>
         <Tabs id={id} tabs={tabs} />
+        <Around page={page} />
       </div>
     </div>
   );

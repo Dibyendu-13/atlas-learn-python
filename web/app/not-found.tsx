@@ -3,13 +3,19 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div className="page">
-      <h1>This page does not exist</h1>
-      <p>The lesson may have moved, or it may still be in production.</p>
-      <p className="actions">
-        <Link className="button primary" href="/course/">
-          See every lesson
-        </Link>
-      </p>
+      <div className="empty">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/art/leo-shrug.webp" alt="" width={560} height={792} />
+        <div>
+          <h1>This page does not exist</h1>
+          <p>The address may have a typing mistake, or the lesson may still be in production.</p>
+          <p className="actions">
+            <Link className="button primary" href="/course/">
+              See every lesson
+            </Link>
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

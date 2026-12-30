@@ -3,6 +3,8 @@
 import { type FormEvent, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { canAsk, engine, reply, run, stop, type Stream } from "@/lib/python";
 
+import { BoltHead } from "./Bolt";
+
 export type Line = { text: string; stream: Stream };
 
 export const useEngine = () =>
@@ -65,7 +67,12 @@ export default function Terminal({ lines, running, asking, send, empty }: Props)
     screen.current?.scrollTo({ top: screen.current.scrollHeight });
   }, [lines, asking]);
 
-  if (!lines) return empty ? <div className="terminal quiet">{empty}</div> : null;
+  if (!lines) return empty ? (
+    <div className="terminal quiet">
+      <BoltHead />
+      {empty}
+    </div>
+  ) : null;
   const submit = (event: FormEvent) => {
     event.preventDefault();
     send(field.current!.value);

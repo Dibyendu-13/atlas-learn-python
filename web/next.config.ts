@@ -10,20 +10,6 @@ const config: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   env: { NEXT_PUBLIC_PYODIDE: pyodide },
-  // Published headers live in public/_headers. These are the same ones for local development.
-  ...(production
-    ? {}
-    : {
-        headers: async () => [
-          {
-            source: "/:path*",
-            headers: [
-              { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
-              { key: "Cross-Origin-Embedder-Policy", value: "require-corp" },
-            ],
-          },
-        ],
-      }),
 };
 
 export default config;
