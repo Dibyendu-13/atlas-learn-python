@@ -3,6 +3,7 @@
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import type { createKeyboard } from "@/lib/keyboard3d";
 import { engine, run, stop, warmUp } from "@/lib/python";
+import { hasWebGL } from "@/lib/webgl";
 import { isDark } from "./Theme";
 
 type Entry = { code: string; text: string; ok: boolean };
@@ -84,6 +85,7 @@ export default function Typewriter({ children }: { children: ReactNode }) {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const start = async () => {
       try {
+        if (!hasWebGL()) throw new Error("no WebGL");
         const { createKeyboard } = await import("@/lib/keyboard3d");
         await document.fonts.ready;
         if (left || !canvas.current) return;

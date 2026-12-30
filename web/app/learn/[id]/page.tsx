@@ -10,7 +10,7 @@ import { Notes } from "@/components/ProgressPage";
 import Quiz from "@/components/Quiz";
 import Segments from "@/components/Segments";
 import Slides from "@/components/Slides";
-import { assessmentFor, lessonFor, linksFor, pages, sectionOf } from "@/lib/content";
+import { assessmentFor, lessonFor, openSections, pages, sectionOf } from "@/lib/content";
 import YouTube from "@/components/YouTube";
 
 import type { Segment } from "@/lib/types";
@@ -182,7 +182,7 @@ export default async function Page({ params }: Props) {
   ];
   return (
     <div className="learn">
-      <Outline section={linksFor(section)} here={lecture.id} />
+      <Outline sections={openSections()} here={lecture.id} />
       <div className="body">
         <Trail page={page} />
         <h1>{lecture.title}</h1>
@@ -221,7 +221,7 @@ function Assessment({ page }: { page: string }) {
   ];
   return (
     <div className="learn">
-      <Outline section={linksFor(section)} here={id} />
+      <Outline sections={openSections()} here={id} />
       <div className="body">
         <Trail page={page} />
         <h1>{section.title}: assessment</h1>

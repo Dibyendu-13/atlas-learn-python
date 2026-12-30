@@ -7,39 +7,63 @@ import { warmUp } from "@/lib/python";
 import type { SectionLink } from "@/lib/types";
 import Icon, { type IconName } from "./Icon";
 
-export function Outline({ section, here }: { section: SectionLink; here: string }) {
+/** The whole open course beside the page. `here` is the lesson on show, or null on the course page. */
+export function Outline({ sections, here }: { sections: SectionLink[]; here: string | null }) {
   const progress = useProgress();
   const [open, setOpen] = useState(false);
-  const ready = section.lessons.filter((x) => x.ready);
-  const done = ready.filter((x) => passed(progress, x.id)).length;
-  const row = (id: string, title: string) => (
-    <li key={id}>
-      <Link href={`/learn/${id.toLowerCase()}/`} aria-current={id === here ? "page" : undefined}>
-        <span className={passed(progress, id) ? "dot finished" : "dot"}>
-          {passed(progress, id) && <Icon name="tick" />}
-        </span>
-        <span>{title}</span>
-        {passed(progress, id) && <span className="sr">Done</span>}
-      </Link>
-    </li>
-  );
+  const panel = useRef<HTMLDivElement>(null);
+  const lessons = sections.flatMap((section) => section.lessons.filter((x) => x.ready));
+  const count = (list: { id: string }[]) => list.filter((x) => passed(progress, x.id)).length;
+  const next = lessons.find((x) => !passed(progress, x.id))?.id;
+  useEffect(() => {
+    // Bring the current lesson into view inside the sidebar, without moving the page.
+    const row = panel.current?.querySelector<HTMLElement>("[aria-current]");
+    if (row && panel.current) panel.current.scrollTop = row.offsetTop - panel.current.clientHeight / 2;
+  }, [here]);
+  const row = (id: string, title: string) => {
+    const done = passed(progress, id);
+    return (
+      <li key={id}>
+        <Link href={`/learn/${id.toLowerCase()}/`} aria-current={id === here ? "page" : undefined} onClick={() => setOpen(false)}>
+          <span className={done ? "dot finished" : "dot"}>{done && <Icon name="tick" />}</span>
+          <span>
+            {title}
+            {id === next && id !== here && <small>Up next</small>}
+          </span>
+          {done && <span className="sr">Done</span>}
+        </Link>
+      </li>
+    );
+  };
   return (
-    <nav className="outline" aria-label={section.title}>
+    <nav className="outline" aria-label="Course lessons">
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {open ? "Hide the lessons" : "Lessons in this section"}
+        {open ? "Hide the lessons" : "All lessons"}
       </button>
-      <div className={open ? "open" : ""}>
-        <h2>
-          <Link href={`/course/#${section.id.toLowerCase()}`}>{section.title}</Link>
-        </h2>
-        <progress max={ready.length} value={done} aria-hidden="true" />
-        <p className="hint">
-          {done} of {ready.length} lessons done
+      <div ref={panel} className={open ? "open" : ""}>
+        <p className="tally">
+          <span>{count(lessons)} of {lessons.length} lessons done</span>
+          <progress max={lessons.length} value={count(lessons)} aria-hidden="true" />
         </p>
-        <ol>
-          {ready.map((x) => row(x.id, x.title))}
-          {section.quiz && row(`${section.id}-quiz`, "Section assessment")}
-        </ol>
+        {sections.map((section) => {
+          const ready = section.lessons.filter((x) => x.ready);
+          return (
+            <details key={section.id} open={!here || here.startsWith(section.id)}>
+              <summary>
+                <Icon name="later" />
+                <span>{section.title}</span>
+                <small aria-label={`${count(ready)} of ${ready.length} done`}>{count(ready)}/{ready.length}</small>
+              </summary>
+              <ol>
+                {ready.map((x) => row(x.id, x.title))}
+                {section.quiz && row(`${section.id}-quiz`, "Section assessment")}
+              </ol>
+            </details>
+          );
+        })}
+        <p className="after">
+          <Link href="/course/#later" onClick={() => setOpen(false)}>Later phases</Link>
+        </p>
       </div>
     </nav>
   );

@@ -6,6 +6,7 @@ import type { KeyInfo } from "@/lib/keyboard";
 import { dayKey, passed, useProgress } from "@/lib/progress";
 import { dueNow } from "@/lib/schedule";
 import type { createScene } from "@/lib/scene";
+import { hasWebGL } from "@/lib/webgl";
 import Icon from "./Icon";
 import { isDark } from "./Theme";
 
@@ -35,7 +36,7 @@ export default function Dashboard({ keys }: { keys: KeyInfo[] }) {
   useEffect(() => {
     let left = false;
     // The 3D code is large, so it arrives after the page.
-    import("@/lib/scene")
+    (hasWebGL() ? import("@/lib/scene") : Promise.reject(new Error("no WebGL")))
       .then(async (module) => {
         await document.fonts.ready;
         if (left) return;

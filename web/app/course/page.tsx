@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Back from "@/components/Back";
 import { CourseTop, SectionList } from "@/components/Home";
-import { cardsFor, hours, minutesIn, phases } from "@/lib/content";
+import { Outline } from "@/components/Lesson";
+import { cardsFor, hours, minutesIn, openSections, phases } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Course",
@@ -21,6 +22,8 @@ export default function Course() {
     phase.sections.filter((section) => !open.some((x) => x.id === section.id));
   return (
     <div className="course">
+      <Outline sections={openSections()} here={null} />
+      <div className="main">
       <div className="masthead">
         <div className="wrap">
           <Back href="/">Home</Back>
@@ -47,7 +50,7 @@ export default function Course() {
             </div>
           </section>
         ))}
-        <section className="phase later">
+        <section className="phase later" id="later">
           <h2>Later phases</h2>
           <p>These are planned in full and open as they are finished. Open one to see its sections.</p>
           {all
@@ -70,6 +73,7 @@ export default function Course() {
               </details>
             ))}
         </section>
+      </div>
       </div>
     </div>
   );

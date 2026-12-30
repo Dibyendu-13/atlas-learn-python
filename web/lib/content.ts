@@ -56,6 +56,10 @@ export function linksFor(section: Section): SectionLink {
 }
 
 /** Open lessons with a picture: the film's poster, or the first lines of code in the lesson. */
+/** Every section with at least one open lesson, for the sidebar. */
+export const openSections = () =>
+  sections.map(linksFor).filter((section) => section.lessons.some((x) => x.ready));
+
 export function cardsFor(section: Section): SectionCards {
   const link = linksFor(section);
   const lessons = section.lectures.filter((x) => isReady(x.id)).map(({ id, title, minutes }) => {
