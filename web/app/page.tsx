@@ -30,12 +30,12 @@ export default function Home() {
       <section className="hero">
         <div className="wrap">
           <div className="pitch">
-            <h1>Learn Python by telling a robot what to do</h1>
+            <h1>Start Python today, even if you have never coded</h1>
             <p>
-              Bolt says whatever your program prints. Change the words, press Run, and you have
-              written your first Python.
+              Watch a short cartoon, then write real programs right here. There is nothing to
+              install. Try it now: change Bolt’s words and press Run.
             </p>
-            <Continue titles={titles} first={lessons[0].id} minutes={lessons[0].minutes} />
+            <Continue titles={titles} first={lessons[0].id} />
           </div>
           <TellBolt samples={samples} />
         </div>
@@ -122,7 +122,7 @@ export default function Home() {
           <div>
             <h2>You need a browser and nothing else</h2>
             <p>No installation, no account and no experience.</p>
-            <Continue titles={titles} first={lessons[0].id} minutes={lessons[0].minutes} />
+            <Continue titles={titles} first={lessons[0].id} />
           </div>
         </div>
       </section>

@@ -6,17 +6,16 @@ import type { LessonCard, SectionCards } from "@/lib/types";
 import Icon from "./Icon";
 
 /** Offers the first lesson to newcomers and the last one opened to everybody else. */
-export function Continue({ titles, first, minutes }: {
+export function Continue({ titles, first }: {
   titles: Record<string, string>;
   first: string;
-  minutes: number;
 }) {
   const { last } = useProgress();
   const target = last && titles[last] ? last : null;
   return (
     <p className="actions">
       <Link className="button primary big" href={`/learn/${(target ?? first).toLowerCase()}/`}>
-        {target ? `Continue: ${titles[target]}` : `Start lesson 1, ${minutes} minutes`}
+        {target ? `Continue: ${titles[target]}` : "Start the first lesson"}
       </Link>
       <Link className="button big" href="/course/">
         See all lessons
