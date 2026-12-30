@@ -2,16 +2,15 @@
 
 import Icon from "./Icon";
 
-/** Runs before the page is painted, so a saved theme never flashes. */
-export const themeScript = `try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}`;
+/** Runs before the page is painted, so the theme never flashes. Dark is the theme until somebody chooses. */
+export const themeScript = `var t="dark";try{t=localStorage.getItem("theme")||t}catch(e){}document.documentElement.dataset.theme=t`;
+
+export const isDark = () => document.documentElement.dataset.theme !== "light";
 
 export default function ThemeButton() {
   const swap = () => {
     const root = document.documentElement;
-    const dark = root.dataset.theme
-      ? root.dataset.theme === "dark"
-      : matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = dark ? "light" : "dark";
+    root.dataset.theme = isDark() ? "light" : "dark";
     try {
       localStorage.setItem("theme", root.dataset.theme);
     } catch {

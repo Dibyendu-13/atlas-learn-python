@@ -46,6 +46,7 @@ for (const theme of ["light", "dark"]) {
     page.on("console", (line) => {
       if (line.type() === "error" && !line.text().includes("404")) problems.push(`${here}: ${line.text().slice(0, 200)}`);
     });
+    await page.addInitScript((theme) => location.protocol !== "about:" && localStorage.setItem("theme", theme), theme);
     await page.addInitScript(() => {
       window.shift = 0;
       new PerformanceObserver((list) => {

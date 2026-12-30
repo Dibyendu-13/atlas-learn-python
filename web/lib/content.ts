@@ -34,6 +34,7 @@ export function sectionOf(id: string): Section {
 }
 
 export const hours = (minutes: number) =>
+  minutes < 60 ? `${minutes} min` :
   `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, "0")} min`;
 export const minutesIn = (phase: Phase) =>
   phase.sections.flatMap((s) => s.lectures).reduce((sum, x) => sum + x.minutes, 0);

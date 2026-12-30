@@ -49,17 +49,24 @@ const source = (folder, id) => {
   return `${base}/${name}`;
 };
 
-await test("Bolt says what a program prints, asks questions and explains a mistake", async () => {
+await test("the landing page runs what a visitor types, and remembers it", async () => {
   await page.goto(site);
-  const bubble = page.locator(".bubble");
-  await button(page, "Count down").click();
-  await bubble.getByText("Lift off!").waitFor({ timeout: 60_000 });
-  await button(page, "Make a mistake").click();
-  await bubble.getByText("NameError").waitFor({ timeout: 20_000 });
-  await button(page, "Ask me").click();
-  await bubble.getByLabel("Answer Bolt").fill("Asha");
+  const line = page.getByLabel("A line of Python");
+  const log = page.locator(".log");
+  await line.fill("price = 21");
   await page.keyboard.press("Enter");
-  await bubble.getByText("Nice to meet you, Asha").waitFor({ timeout: 20_000 });
+  await log.getByText("price = 21").waitFor({ timeout: 60_000 });
+  await line.fill("price * 2");
+  await page.keyboard.press("Enter");
+  await log.locator(".out", { hasText: "42" }).waitFor({ timeout: 20_000 });
+  await button(page, "1 / 0").click();
+  await log.locator(".error", { hasText: "ZeroDivisionError: division by zero" }).waitFor({ timeout: 20_000 });
+  expect(!(await line.inputValue()), "the line was not cleared");
+});
+
+await test("another film can be chosen", async () => {
+  await button(page, "Why Python, and where it is used").click();
+  await page.getByLabel("Play video: Why Python, and where it is used").waitFor();
 });
 
 await test("the light and dark choice is remembered", async () => {

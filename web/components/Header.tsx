@@ -5,7 +5,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useProgress } from "@/lib/progress";
 import { dueNow } from "@/lib/schedule";
-import { BoltHead } from "./Bolt";
 import Icon from "./Icon";
 import ThemeButton from "./Theme";
 
@@ -36,9 +35,12 @@ export default function Header() {
   );
   return (
     <header className="top">
-      <Link href="/" className="brand" aria-label="Python Developer Bootcamp, home">
-        <BoltHead />
-        <span>Python Developer Bootcamp</span>
+      <Link href="/" className="brand" aria-label="Atlas, home">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" />
+          <path d="M9 9.5l7 6.5-7 6.5M18 23h6" />
+        </svg>
+        <span>Atlas</span>
       </Link>
       <nav aria-label="Main">
         {link("/course/", "Course")}
