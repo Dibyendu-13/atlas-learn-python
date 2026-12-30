@@ -332,6 +332,17 @@ await test("a review question has room to be read", async () => {
   expect(box.width > 300, `the question is ${box.width}px wide`);
 });
 
+await test("a lesson fills a very large window", async () => {
+  const size = page.viewportSize();
+  await page.setViewportSize({ width: 2880, height: 1620 });
+  await page.goto(`${site}/learn/s01-l01/`);
+  const right = await page.locator(".watch").evaluate((x) => x.getBoundingClientRect().right);
+  const foot = await page.locator("footer").evaluate((x) => x.getBoundingClientRect().bottom);
+  await page.setViewportSize(size);
+  expect(right > 2600, `the lesson ends at ${right}px`);
+  expect(foot >= 1619, `the page ends at ${foot}px`);
+});
+
 await test("every page except Home has a way back", async () => {
   for (const path of ["course/", "playground/", "review/", "progress/", "cheat-sheets/s02/", "learn/s02-l04/", "learn/s02-quiz/", "no-such-page/"]) {
     await page.goto(`${site}/${path}`);

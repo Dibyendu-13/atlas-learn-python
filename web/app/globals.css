@@ -40,8 +40,10 @@
 }
 
 * { box-sizing: border-box; }
+/* On very large windows everything grows a little, so that the page does not sit small in a corner. */
+@media (min-width: 120rem) { html { font-size: clamp(16px, 100vw / 120, 20px); } }
 html { scroll-padding-top: 8.5rem; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.125rem/1.6 var(--sans); }
+body { display: flex; flex-direction: column; min-height: 100dvh; margin: 0; background: var(--ground); color: var(--ink); font: 400 1.125rem/1.6 var(--sans); }
 h1, h2, h3 { font-family: var(--display); font-weight: 650; line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; }
 h1 { font-size: clamp(2.1rem, 4vw, 3.1rem); margin: 0 0 0.75rem; }
 h2 { font-size: clamp(1.7rem, 2.6vw, 2.1rem); margin: 3rem 0 0.75rem; }
@@ -108,10 +110,13 @@ button .icon { width: 1.1em; height: 1.1em; }
 [data-theme="dark"] button.round .icon:first-child { display: none; }
 [data-theme="dark"] .round .icon:last-child { display: block; }
 
+main { flex: 1 0 auto; }
+main:has(> .learn, > .course) { display: grid; grid-template-columns: minmax(0, 1fr); }
+main:has(> .learn, > .course) + footer { margin-top: 0; }
 footer { margin-top: 6rem; }
-footer > div { max-width: 90rem; margin: 0 auto; padding: 2.5rem var(--side); display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+footer > div { padding: 2.5rem var(--side); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; align-items: center; }
 footer .bolt-head { width: 3.75rem; }
-footer p { flex: 1 1 24rem; max-width: 62ch; margin: 0; color: var(--soft); font-size: 1rem; }
+footer p { flex: 0 1 auto; max-width: 62ch; margin: 0; color: var(--soft); font-size: 1rem; }
 footer strong { display: block; color: var(--ink); font: 650 1.2rem/1.5 var(--display); }
 footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 footer a { color: var(--ink); }
@@ -309,8 +314,9 @@ main:has(.landing) + footer { margin-top: 0; }
 
 /* Lesson page */
 .learn, .course { display: grid; grid-template-columns: 20rem minmax(0, 1fr); }
-.course > .main { min-width: 0; }
-.learn > .body { --side: clamp(1rem, 3vw, 2.75rem); padding: 1rem var(--side) 0; min-width: 0; max-width: 96rem; }
+.course > .main { --side: max(clamp(1rem, 3vw, 2.75rem), (100vw - 20rem - 112rem) / 2); min-width: 0; padding-bottom: 4rem; }
+.course .wrap { max-width: none; }
+.learn > .body { --side: max(clamp(1rem, 3vw, 2.75rem), (100vw - 20rem - 112rem) / 2); padding: 1rem var(--side) 4rem; min-width: 0; }
 .learn h1 { margin-bottom: 0.35rem; font-size: clamp(1.8rem, 2.9vw, 2.6rem); }
 .outcome { color: var(--soft); margin-bottom: 0.75rem; }
 .outline { border-right: 1px solid var(--line); background: var(--wash); font-size: 1rem; line-height: 1.35; }
@@ -344,16 +350,16 @@ main:has(.landing) + footer { margin-top: 0; }
 .tabs button:hover { border-color: var(--ink); }
 .tabs button:focus-visible { outline-offset: -3px; }
 .tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
-.reading { display: grid; grid-template-columns: minmax(0, 46rem) minmax(0, 15rem); gap: 4rem; }
+.reading { display: grid; grid-template-columns: minmax(0, 50rem) 15rem; justify-content: space-between; gap: 4rem; }
 .contents { position: sticky; top: 9rem; align-self: start; font-size: 1rem; line-height: 1.35; }
 .contents h2 { font-size: 1.1rem; margin: 0 0 0.5rem; }
 .contents ul { list-style: none; margin: 0; padding: 0; }
 .contents a { display: block; padding: 0.35rem 0; color: var(--soft); text-decoration: none; }
 .contents a[aria-current] { color: var(--ink); font-weight: 600; }
 .contents a:hover { color: var(--ink); }
-.lesson, .questions { max-width: 46rem; }
+.lesson, .questions { max-width: 50rem; }
 .quiz { max-width: 46rem; }
-.quiz:has(> .tracker) { display: grid; grid-template-columns: minmax(0, 46rem) 14rem; gap: 4rem; max-width: none; }
+.quiz:has(> .tracker) { display: grid; grid-template-columns: minmax(0, 50rem) 15rem; justify-content: space-between; gap: 4rem; max-width: none; }
 .tracker { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--bar) + 5.5rem); align-self: start; }
 .questions { grid-column: 1; grid-row: 1; min-width: 0; }
 .tracker h2 { font-size: 1.1rem; margin: 0 0 0.75rem; }
@@ -382,7 +388,7 @@ details[open] > summary { margin-bottom: 0.9rem; }
 .next { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 3rem 0 0; font-size: 1.125rem; font-weight: 600; }
 .next .bolt-head { width: 3.75rem; }
 .next .button { margin-left: auto; }
-.lesson .next { max-width: 46rem; }
+.lesson .next { max-width: none; }
 .deck .next { margin-top: 1.5rem; }
 .around { display: flex; justify-content: space-between; gap: 2rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .around a { color: var(--ink); font-weight: 650; text-decoration: none; max-width: 45%; }
@@ -448,7 +454,7 @@ details[open] > summary { margin-bottom: 0.9rem; }
 .stepper progress { flex: 1 1 5rem; max-width: 9rem; margin-left: auto; height: 0.4rem; --bar-fill: var(--yellow); }
 
 /* Film */
-.watch { display: grid; grid-template-columns: minmax(0, 1fr) clamp(16rem, 21vw, 24rem); gap: 1.75rem; }
+.watch { max-width: max(60rem, (100dvh - 18rem) * 1.78 + 26rem); display: grid; grid-template-columns: minmax(0, 1fr) clamp(16rem, 21vw, 24rem); gap: 1.75rem; }
 .transcript { position: relative; min-height: 0; }
 .transcript h2, .speech h2 { margin: 0; padding-bottom: 0.7rem; font-size: 1.1rem; border-bottom: 1px solid var(--line); }
 /* As tall as the film beside it, whatever its length */
