@@ -212,6 +212,7 @@ export function createKeyboard(
   let before = 0;
   let visible = true;
   let gone = false;
+  let yaw = 0;
   let narrow = false; // phones and tablets, where the keyboard has a place of its own
 
   const wake = () => {
@@ -267,10 +268,19 @@ export function createKeyboard(
     now.x += (aim.x - now.x) * ease;
     now.y += (aim.y - now.y) * ease;
     if (Math.abs(aim.x - now.x) + Math.abs(aim.y - now.y) > 0.002) busy = true;
-    board.rotation.set(now.y * 0.025, (narrow ? 0 : -0.2) + now.x * 0.06, narrow ? 0 : 0.015);
+    board.rotation.set(now.y * 0.025, yaw + now.x * 0.06, yaw * -0.075);
     renderer.render(scene, camera);
     if (busy) frame = requestAnimationFrame(draw);
   }
+
+  board.updateMatrixWorld(true);
+  const size = new THREE.Box3();
+  board.traverse((part) => {
+    if (part instanceof THREE.Mesh && (part.material === metal || keys.some((key) => key.cap === part))) size.expandByObject(part);
+  });
+  const corners = [size.min, size.max].flatMap((x) =>
+    [size.min, size.max].flatMap((y) => [size.min, size.max].map((z) => new THREE.Vector3(x.x, y.y, z.z))),
+  );
 
   function resize() {
     const { clientWidth: width, clientHeight: height } = canvas;
@@ -279,20 +289,26 @@ export function createKeyboard(
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     narrow = width < 1024;
-    const half = Math.tan((camera.fov * Math.PI) / 360);
-    // Wide: the keyboard runs past the edges, like something on a desk. Narrow: all of it is visible.
-    const across = narrow ? 16.4 : Math.max(16.4, 7.2 * camera.aspect);
-    const away = across / 2 / (half * camera.aspect) + 2;
-    const slope = narrow ? 0.98 : 0.62;
-    camera.position.set(0, Math.sin(slope) * away, Math.cos(slope) * away);
-    camera.lookAt(0, 0, 0);
-    // On a wide screen the words are above, so the keyboard sits low and runs off the bottom edge.
-    // On a short window it moves down further, to stay clear of them.
-    const words = canvas.parentElement?.querySelector<HTMLElement>(".say");
-    const end = words ? words.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top : 0;
-    const down = Math.max(height * 0.235, end + 24 + (0.124 * width * 16.4) / across - height / 2);
-    if (narrow) camera.clearViewOffset();
-    else camera.setViewOffset(width, height, 0, -down, width, height);
+    // Go as close as possible with the whole keyboard still in view.
+    const slope = narrow ? 0.98 : 0.52;
+    // Turned a little to the side, but straighter where there is less height, so that it can be larger.
+    yaw = narrow ? 0 : -0.2 + 0.17 * Math.min(1, Math.max(0, (camera.aspect - 3.2) / 1.2));
+    board.rotation.set(0, yaw, yaw * -0.075);
+    board.updateMatrixWorld(true);
+    camera.clearViewOffset();
+    let away = 40;
+    let [left, right, low, high] = [0, 0, 0, 0];
+    for (let round = 0; round < 6; round++) {
+      camera.position.set(0, Math.sin(slope) * away, Math.cos(slope) * away);
+      camera.lookAt(0, 0, 0);
+      camera.updateProjectionMatrix();
+      camera.updateMatrixWorld(true);
+      const seen = corners.map((corner) => corner.clone().applyMatrix4(board.matrixWorld).project(camera));
+      [left, right] = [Math.min(...seen.map((x) => x.x)), Math.max(...seen.map((x) => x.x))];
+      [low, high] = [Math.min(...seen.map((x) => x.y)), Math.max(...seen.map((x) => x.y))];
+      away *= Math.max((right - left) / 1.9, (high - low) / 1.86);
+    }
+    camera.setViewOffset(width, height, ((left + right) / 4) * width, (-(low + high) / 4) * height, width, height);
     camera.updateProjectionMatrix();
     wake();
   }

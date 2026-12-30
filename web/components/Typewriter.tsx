@@ -127,9 +127,6 @@ export default function Typewriter({ children }: { children: ReactNode }) {
   };
   return (
     <section className="typewriter">
-      {/* The same view as a picture: at once, and on devices that cannot show the 3D one. */}
-      <div className="still" aria-hidden="true" />
-      <canvas ref={canvas} aria-hidden="true" />
       <div className="wrap">
         {children}
         <div className="prompt night">
@@ -171,6 +168,11 @@ export default function Typewriter({ children }: { children: ReactNode }) {
             ))}
           </div>
         </div>
+      </div>
+      <div className="desk" aria-hidden="true">
+        {/* The same view as a picture: at once, and on devices that cannot show the 3D one. */}
+        <div className="still" />
+        <canvas ref={canvas} />
       </div>
     </section>
   );

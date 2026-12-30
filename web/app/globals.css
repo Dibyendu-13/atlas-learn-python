@@ -163,16 +163,15 @@ dialog li span { display: block; color: var(--soft); font-size: 1rem; }
 
 /* Landing page */
 .landing { overflow: clip; }
-.typewriter { position: relative; min-height: min(calc(100dvh - var(--bar)), 66rem); }
+.typewriter { display: flex; flex-direction: column; min-height: min(calc(100dvh - var(--bar)), 66rem); }
+.desk { position: relative; flex: 1; min-height: 17rem; margin-top: 0.75rem; }
 .typewriter canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; touch-action: pan-y; }
 .typewriter canvas.ready { opacity: 1; }
-.typewriter > .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 33rem); gap: clamp(2rem, 5vw, 6rem); align-items: start; padding-block: clamp(2.5rem, 6vh, 4.5rem) 0; pointer-events: none; }
-.typewriter .button, .prompt { pointer-events: auto; }
-.typewriter .button:not(.primary) { background: var(--ground); }
-.still { position: absolute; left: 1%; top: max(73.5%, 26.5rem + 12.4vw); width: 95.9%; aspect-ratio: 2072 / 706; transform: translateY(-42%); background: url("/art/keyboard-dark.webp") center / 100% 100%; transition: opacity 0.6s; pointer-events: none; }
+.typewriter > .wrap { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 33rem); gap: clamp(2rem, 5vw, 6rem); align-items: start; padding-block: clamp(2rem, 5vh, 4.5rem) 0; }
+.still { position: absolute; inset: 3.5% 2.5%; background: url("/art/keyboard-dark.webp") center / contain no-repeat; transition: opacity 0.6s; pointer-events: none; }
 [data-theme="light"] .still { background-image: url("/art/keyboard-light.webp"); }
 .still:has(+ .ready) { opacity: 0; }
-.say h1 { font-size: clamp(3rem, 6.4vw, 6.25rem); font-weight: 600; line-height: 0.94; letter-spacing: -0.045em; margin-bottom: 1.5rem; }
+.say h1 { font-size: clamp(3rem, min(6.4vw, 11.5vh), 6.25rem); font-weight: 600; line-height: 0.94; letter-spacing: -0.045em; margin-bottom: 1.5rem; }
 .say p { font-size: clamp(1.125rem, 1.4vw, 1.3rem); max-width: 34ch; color: var(--soft); }
 .say .actions { max-width: none; margin-top: 1.75rem; }
 .prompt { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font: 400 1rem/1.6 var(--mono); }
@@ -545,10 +544,7 @@ details[open] > summary { margin-bottom: 0.9rem; }
   .top { gap: 0.25rem; }
   .typewriter > .wrap, .cinema, .inside > .wrap, .check, .learn, .practice { grid-template-columns: minmax(0, 1fr); }
   .typewriter { min-height: 0; }
-  .typewriter canvas { position: relative; order: 2; display: block; height: min(44vw, 28rem); }
-  .typewriter { display: flex; flex-direction: column; }
-  .still { top: auto; bottom: 2rem; transform: none; }
-  .typewriter > .wrap { width: 100%; }
+  .desk { flex: none; min-height: 0; height: min(44vw, 28rem); }
   .open-now li, .planned { grid-template-columns: minmax(0, 1fr); }
   .practice > .workbench { position: static; max-height: none; }
   .outline > button { display: flex; width: 100%; border: 0; border-radius: 0; min-height: 3rem; }
