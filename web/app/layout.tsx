@@ -30,6 +30,8 @@ export const metadata: Metadata = {
   title: { default: "Atlas: learn Python by writing it", template: "%s | Atlas" },
   description:
     "Learn Python from zero in your browser. Watch a short cartoon, run every example, step through it line by line, and get your exercises checked.",
+  openGraph: { siteName: "Atlas", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = {
   themeColor: "#0c0d0f",
