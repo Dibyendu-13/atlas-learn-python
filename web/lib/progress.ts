@@ -9,11 +9,12 @@ export type Progress = {
   review: Record<string, Card>; // "S03-L02:1" is the second question of that quiz
   code: Record<string, string>;
   notes: Record<string, string>;
+  days: Record<string, number>; // "2026-12-30": answers given and exercises solved that day
   last: string | null;
 };
 
 const KEY = "python-bootcamp";
-export const empty: Progress = { quiz: {}, practice: {}, review: {}, code: {}, notes: {}, last: null };
+export const empty: Progress = { quiz: {}, practice: {}, review: {}, code: {}, notes: {}, days: {}, last: null };
 let current: Progress | null = null;
 const listeners = new Set<() => void>();
 
@@ -40,6 +41,7 @@ export function clean(raw: unknown): Progress {
     review,
     code: pick(raw.code, isText),
     notes: pick(raw.notes, isText),
+    days: pick(raw.days, (x): x is number => typeof x === "number" && x > 0),
     last: isText(raw.last) ? raw.last : null,
   };
 }
@@ -82,11 +84,21 @@ export const useProgress = () => useSyncExternalStore(subscribe, load, () => emp
 export const PASS = 70;
 export const passed = (progress: Progress, id: string) => (progress.quiz[id] ?? 0) >= PASS;
 
+/** The learner's own date, so that late evening counts as today. */
+export const dayKey = (when = new Date()) =>
+  `${when.getFullYear()}-${String(when.getMonth() + 1).padStart(2, "0")}-${String(when.getDate()).padStart(2, "0")}`;
+const counted = (progress: Progress): Progress => ({
+  ...progress,
+  days: { ...progress.days, [dayKey()]: (progress.days[dayKey()] ?? 0) + 1 },
+});
+export const recordSolved = (id: string) =>
+  update((old) => counted({ ...old, practice: { ...old.practice, [id]: true } }));
+
 export function recordAnswer(quiz: string, question: number, right: boolean) {
   update((progress) => {
     const { [`${quiz}:${question}`]: card, ...others } = progress.review;
     const next = schedule(card, right, Date.now());
-    return { ...progress, review: next ? { ...others, [`${quiz}:${question}`]: next } : others };
+    return counted({ ...progress, review: next ? { ...others, [`${quiz}:${question}`]: next } : others });
   });
 }
 
@@ -99,6 +111,8 @@ export const recordScore = (quiz: string, score: number) =>
 /** Put a saved copy together with what is here, keeping the better result of each. */
 export function merge(mine: Progress, saved: Progress): Progress {
   const quiz = { ...mine.quiz };
+  const days = { ...saved.days };
+  for (const [day, count] of Object.entries(mine.days)) days[day] = Math.max(count, days[day] ?? 0);
   for (const [id, score] of Object.entries(saved.quiz)) quiz[id] = Math.max(score, quiz[id] ?? 0);
   return {
     quiz,
@@ -106,6 +120,7 @@ export function merge(mine: Progress, saved: Progress): Progress {
     review: { ...saved.review, ...mine.review },
     code: { ...saved.code, ...mine.code },
     notes: { ...saved.notes, ...mine.notes },
+    days,
     last: mine.last ?? saved.last,
   };
 }

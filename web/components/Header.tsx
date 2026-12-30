@@ -17,6 +17,7 @@ export default function Header() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [mac, setMac] = useState(false);
   useEffect(() => {
+    document.documentElement.dataset.live = ""; // hides the message about blocked scripts
     setMac(/Mac|iPhone|iPad/.test(navigator.platform));
     const open = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key === "k") {
@@ -43,6 +44,7 @@ export default function Header() {
         <span>Atlas</span>
       </Link>
       <nav aria-label="Main">
+        {link("/dashboard/", "Dashboard")}
         {link("/course/", "Course")}
         {link("/playground/", "Playground")}
         {link("/review/", "Review", missed)}

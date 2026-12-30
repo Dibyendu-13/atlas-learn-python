@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useState } from "react";
-import { update, useProgress } from "@/lib/progress";
+import { recordSolved, update, useProgress } from "@/lib/progress";
 import { check, type Verdict } from "@/lib/python";
 import type { Task } from "@/lib/types";
 import { BoltHead } from "./Bolt";
@@ -60,7 +60,7 @@ export function Workbench({ id, starter, task, samples }: {
     const result = await check(code, task!.solution!, task!.checks!);
     setChecking(false);
     setVerdict(result);
-    if (result.ok) update((old) => ({ ...old, practice: { ...old.practice, [id]: true } }));
+    if (result.ok) recordSolved(id);
   };
 
   return (

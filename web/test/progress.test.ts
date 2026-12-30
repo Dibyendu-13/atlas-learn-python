@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clean, empty, merge, passed } from "../lib/progress";
+import { clean, dayKey, empty, merge, passed } from "../lib/progress";
 
 describe("clean", () => {
   it("survives anything", () => {
@@ -28,4 +28,10 @@ describe("merge", () => {
 it("passes at 70", () => {
   expect(passed({ ...empty, quiz: { a: 70 } }, "a")).toBe(true);
   expect(passed({ ...empty, quiz: { a: 69 } }, "a")).toBe(false);
+});
+
+it("counts work by the learner's own date", () => {
+  expect(dayKey(new Date(2026, 0, 5, 23, 59))).toBe("2026-01-05");
+  const [mine, saved] = [{ ...empty, days: { a: 2 } }, { ...empty, days: { a: 5, b: 1 } }];
+  expect(merge(mine, saved).days).toEqual({ a: 5, b: 1 });
 });

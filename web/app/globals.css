@@ -116,6 +116,11 @@ footer strong { display: block; color: var(--ink); font: 650 1.2rem/1.5 var(--di
 footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 footer a { color: var(--ink); }
 
+/* Appears after some seconds if the page never came alive */
+.blocked { display: none; margin: 0; padding: 0.9rem var(--side); background: var(--lime); color: var(--obsidian); }
+:root:not([data-live]) .blocked { display: block; height: 0; padding-block: 0; overflow: hidden; animation: tell 0s 5s forwards; }
+@keyframes tell { to { height: auto; padding-block: 0.9rem; } }
+
 /* The way back */
 .back { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; margin: 0 0 0.5rem -0.75rem; padding: 0.3rem 0.9rem 0.3rem 0.75rem; border-radius: 10px; color: var(--ink); font-weight: 650; line-height: 1.25; text-decoration: none; }
 .back:hover { background: var(--wash); }
@@ -163,6 +168,10 @@ dialog li span { display: block; color: var(--soft); font-size: 1rem; }
 .typewriter canvas.ready { opacity: 1; }
 .typewriter > .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 33rem); gap: clamp(2rem, 5vw, 6rem); align-items: start; padding-block: clamp(2.5rem, 6vh, 4.5rem) 0; pointer-events: none; }
 .typewriter .button, .prompt { pointer-events: auto; }
+.typewriter .button:not(.primary) { background: var(--ground); }
+.still { position: absolute; left: 1%; top: max(73.5%, 26.5rem + 12.4vw); width: 95.9%; aspect-ratio: 2072 / 706; transform: translateY(-42%); background: url("/art/keyboard-dark.webp") center / 100% 100%; transition: opacity 0.6s; pointer-events: none; }
+[data-theme="light"] .still { background-image: url("/art/keyboard-light.webp"); }
+.still:has(+ .ready) { opacity: 0; }
 .say h1 { font-size: clamp(3rem, 6.4vw, 6.25rem); font-weight: 600; line-height: 0.94; letter-spacing: -0.045em; margin-bottom: 1.5rem; }
 .say p { font-size: clamp(1.125rem, 1.4vw, 1.3rem); max-width: 34ch; color: var(--soft); }
 .say .actions { max-width: none; margin-top: 1.75rem; }
@@ -256,6 +265,40 @@ main:has(.landing) + footer { margin-top: 0; }
 .later summary span { font: 650 1.3rem/1.3 var(--display); }
 .later summary small { float: right; font-weight: 400; }
 .later summary { padding: 0.25rem 0; }
+
+/* Dashboard: the keyboard fills the first screen, and the words sit in its corners */
+.stage { position: relative; height: calc(100dvh - var(--bar)); min-height: 38rem; max-height: 58rem; overflow: hidden; border-bottom: 1px solid var(--line); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; opacity: 0; transition: opacity 0.5s; }
+.stage.ready canvas { opacity: 1; }
+.stage > header { position: absolute; left: var(--side); top: 2.5rem; max-width: 48rem; pointer-events: none; }
+.stage h1 { font-size: clamp(2.4rem, 4.2vw, 4rem); font-weight: 600; letter-spacing: -0.04em; line-height: 0.98; margin-bottom: 1rem; }
+.stage > header p { font-size: 1.2rem; max-width: 60ch; color: var(--soft); }
+.chosen { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.1rem var(--side); background: var(--ground); border-top: 1px solid var(--line); }
+.chosen h2 { font-size: 1.5rem; font-weight: 500; line-height: 1.15; margin: 0.2rem 0 0.25rem; }
+.chosen p { margin: 0; font-size: 1rem; }
+.chosen .controls { flex: none; flex-wrap: nowrap; }
+.chosen .button { min-width: 11rem; }
+.chosen .round { border-color: var(--line); }
+.chosen .round .icon:last-child, [data-theme="dark"] .chosen .round .icon:first-child { display: block; }
+.flat { position: absolute; left: var(--side); top: 45%; }
+.record { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 4.5rem clamp(2rem, 5vw, 6rem); padding-top: 4rem; }
+.record h2 { font-size: 1.75rem; font-weight: 500; margin: 0 0 1rem; }
+.record table { width: 100%; border-collapse: collapse; }
+.record thead th { font: 400 1rem var(--sans); color: var(--soft); }
+.record th, .record td { text-align: left; padding: 1rem 1.5rem 1rem 0; border-bottom: 1px solid var(--line); }
+.record tbody th { font: 500 1.2rem/1.3 var(--display); }
+.record tbody a { color: var(--ink); text-decoration-color: transparent; }
+.record tbody a:hover { text-decoration-color: var(--orange); }
+.record td progress { height: 0.3rem; margin-top: 0.4rem; min-width: 7rem; }
+.week { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; margin: 0; padding: 0; }
+.week li { display: grid; grid-template-rows: 10rem auto; text-align: center; }
+.week i { align-self: end; min-height: 2px; background: var(--orange); border-radius: 3px 3px 0 0; }
+.week li small { border-top: 1px solid var(--line); padding-top: 0.4rem; font-size: 0.95rem; color: var(--soft); }
+.rest { grid-column: 1 / -1; }
+.rest ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0 3rem; }
+.rest li { padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.rest li a { display: block; color: var(--ink); font: 500 1.3rem var(--display); }
+.rest li span { color: var(--soft); }
 
 /* Lesson page */
 .learn { display: grid; grid-template-columns: 18.5rem minmax(0, 1fr); }
@@ -485,6 +528,16 @@ details[open] > summary { margin-bottom: 0.9rem; }
   .practice { gap: 2rem; }
 }
 @media (max-width: 64rem) {
+  .stage { height: auto; min-height: 0; max-height: none; display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem var(--side); }
+  .stage > header, .chosen, .stage canvas { position: static; }
+  .stage > header { max-width: none; }
+  .stage > header p { margin: 0; }
+  .stage canvas { height: min(52vh, 30rem); margin-inline: calc(-1 * var(--side)); width: calc(100% + 2 * var(--side)); }
+  .stage canvas { order: 1; }
+  .chosen { order: 2; display: block; padding: 1.1rem 0 0; }
+  .chosen .controls { margin-top: 1rem; }
+  .chosen .button { flex: 1; }
+  .record { grid-template-columns: minmax(0, 1fr); }
   .find kbd { display: none; }
   .find span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .find { border-color: transparent; padding: 0; width: 2.75rem; }
@@ -494,6 +547,7 @@ details[open] > summary { margin-bottom: 0.9rem; }
   .typewriter { min-height: 0; }
   .typewriter canvas { position: relative; order: 2; display: block; height: min(44vw, 28rem); }
   .typewriter { display: flex; flex-direction: column; }
+  .still { top: auto; bottom: 2rem; transform: none; }
   .typewriter > .wrap { width: 100%; }
   .open-now li, .planned { grid-template-columns: minmax(0, 1fr); }
   .practice > .workbench { position: static; max-height: none; }
@@ -509,6 +563,9 @@ details[open] > summary { margin-bottom: 0.9rem; }
   .playground .result { border-left: 0; border-top: 1px solid var(--line); min-height: 14rem; }
 }
 @media (max-width: 44rem) {
+  .top nav a[href="/review/"] { display: none; } /* the dashboard links to it */
+  .record th, .record td { padding-right: 0.75rem; }
+  .record td progress { min-width: 0; }
   :root { --bar: 58px; }
   .brand span { display: none; }
   .top nav { margin: 0 auto 0 0.4rem; }
@@ -539,5 +596,5 @@ details[open] > summary { margin-bottom: 0.9rem; }
   .top nav a { padding: 0 0.35rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  *:not(.blocked), *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }

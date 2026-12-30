@@ -16,6 +16,7 @@ const browser = await chromium.launch(process.env.CHROME ? { executablePath: pro
 const axe = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
 const pages = {
   home: "/",
+  dashboard: "/dashboard/",
   course: "/course/",
   watch: "/learn/s01-l02/",
   read: "/learn/s03-l02/",

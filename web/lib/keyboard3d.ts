@@ -287,8 +287,12 @@ export function createKeyboard(
     camera.position.set(0, Math.sin(slope) * away, Math.cos(slope) * away);
     camera.lookAt(0, 0, 0);
     // On a wide screen the words are above, so the keyboard sits low and runs off the bottom edge.
+    // On a short window it moves down further, to stay clear of them.
+    const words = canvas.parentElement?.querySelector<HTMLElement>(".say");
+    const end = words ? words.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top : 0;
+    const down = Math.max(height * 0.235, end + 24 + (0.124 * width * 16.4) / across - height / 2);
     if (narrow) camera.clearViewOffset();
-    else camera.setViewOffset(width, height, 0, -height * 0.235, width, height);
+    else camera.setViewOffset(width, height, 0, -down, width, height);
     camera.updateProjectionMatrix();
     wake();
   }

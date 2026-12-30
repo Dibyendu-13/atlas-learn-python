@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { highlight, inline, parse, toHtml } from "./markdown";
+import type { KeyInfo } from "./keyboard";
 import type { Checks, Question, SectionCards, SectionLink, Slide, Task } from "./types";
 
 const ROOT = path.resolve(process.cwd(), "..");
@@ -81,6 +82,27 @@ export function sheetFor(id: string) {
 
 export const openLessons = () =>
   sections.flatMap((section) => section.lectures).filter((x) => isReady(x.id));
+
+/** Open lessons as keys, each section ending with a wide key for its assessment. */
+export const openKeys = (): KeyInfo[] =>
+  sections.flatMap((section) => {
+    const about = { section: section.id, sectionTitle: section.title };
+    const lessons = section.lectures.filter((x) => isReady(x.id));
+    const page = `${section.id.toLowerCase()}-quiz`;
+    return [
+      ...lessons.map((x, at) => ({
+        ...about,
+        id: x.id,
+        title: x.title,
+        legend: String(at + 1),
+        minutes: x.minutes,
+        href: `/learn/${x.id.toLowerCase()}/`,
+      })),
+      ...(pages.includes(page)
+        ? [{ ...about, id: `${section.id}-quiz`, title: "Section assessment", legend: "Quiz", minutes: 20, href: `/learn/${page}/` }]
+        : []),
+    ];
+  });
 
 /** Every page under /learn/ in teaching order: lessons, then the section assessment. */
 export const pages: string[] = sections.flatMap((section) => [

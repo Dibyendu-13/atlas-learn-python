@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
@@ -46,6 +46,11 @@ export default function Layout({ children }: { children: ReactNode }) {
           Skip to the content
         </a>
         <Header />
+        <p className="blocked">
+          <strong>The scripts on this page did not start, so buttons and the editor will not work.</strong>{" "}
+          Reload first. If this message returns, allow JavaScript for this address in your browser&apos;s
+          site settings, or pause any script blocker.
+        </p>
         <main id="main">{children}</main>
         <footer className="night">
           <div>
