@@ -52,7 +52,7 @@ export default function Course() {
         ))}
         <section className="phase later" id="later">
           <h2>Later phases</h2>
-          <p>These are planned in full and open as they are finished. Open one to see its sections.</p>
+          <p>Planned in full, and added as they are finished. Choose a phase to see what it covers.</p>
           {all
             .filter((x) => !x.open.length)
             .map(({ phase }) => (

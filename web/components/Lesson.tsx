@@ -7,20 +7,28 @@ import { warmUp } from "@/lib/python";
 import type { SectionLink } from "@/lib/types";
 import Icon, { type IconName } from "./Icon";
 
-/** The whole open course beside the page. `here` is the lesson on show, or null on the course page. */
+/**
+ * The open course beside the page. `here` is the lesson on show, or null on the course page.
+ * One section shows only the lesson the learner is at. Pressing a section lists all of it.
+ */
 export function Outline({ sections, here }: { sections: SectionLink[]; here: string | null }) {
   const progress = useProgress();
-  const [open, setOpen] = useState(false);
-  const panel = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false); // on phones the whole outline folds away
+  const [listed, setListed] = useState<string | null>(null);
   const lessons = sections.flatMap((section) => section.lessons.filter((x) => x.ready));
   const count = (list: { id: string }[]) => list.filter((x) => passed(progress, x.id)).length;
+  const rowsOf = (section: SectionLink) => [
+    ...section.lessons.filter((x) => x.ready),
+    ...(section.quiz ? [{ id: `${section.id}-quiz`, title: "Section assessment" }] : []),
+  ];
+  const rows = sections.flatMap(rowsOf);
+  const last = rows.find((x) => x.id === progress.last)?.id;
   const next = lessons.find((x) => !passed(progress, x.id))?.id;
-  useEffect(() => {
-    // Bring the current lesson into view inside the sidebar, without moving the page.
-    const row = panel.current?.querySelector<HTMLElement>("[aria-current]");
-    if (row && panel.current) panel.current.scrollTop = row.offsetTop - panel.current.clientHeight / 2;
-  }, [here]);
-  const row = (id: string, title: string) => {
+  // The lesson on show, else the one opened last, else the first one still to do.
+  const at = here ?? (last && !passed(progress, last) ? last : (next ?? last ?? rows[0]?.id));
+  const note = (id: string) =>
+    id === here ? null : id === last && id === at ? "Continue" : id === next ? "Up next" : null;
+  const row = ({ id, title }: { id: string; title: string }) => {
     const done = passed(progress, id);
     return (
       <li key={id}>
@@ -28,7 +36,7 @@ export function Outline({ sections, here }: { sections: SectionLink[]; here: str
           <span className={done ? "dot finished" : "dot"}>{done && <Icon name="tick" />}</span>
           <span>
             {title}
-            {id === next && id !== here && <small>Up next</small>}
+            {note(id) && <small>{note(id)}</small>}
           </span>
           {done && <span className="sr">Done</span>}
         </Link>
@@ -40,30 +48,32 @@ export function Outline({ sections, here }: { sections: SectionLink[]; here: str
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
         {open ? "Hide the lessons" : "All lessons"}
       </button>
-      <div ref={panel} className={open ? "open" : ""}>
+      <div className={open ? "open" : ""}>
         <p className="tally">
           <span>{count(lessons)} of {lessons.length} lessons done</span>
           <progress max={lessons.length} value={count(lessons)} aria-hidden="true" />
         </p>
         {sections.map((section) => {
+          const all = rowsOf(section);
           const ready = section.lessons.filter((x) => x.ready);
+          const full = listed === section.id;
+          const shown = full ? all : all.filter((x) => x.id === at);
           return (
-            <details key={section.id} open={!here || here.startsWith(section.id)}>
-              <summary>
-                <Icon name="later" />
-                <span>{section.title}</span>
-                <small aria-label={`${count(ready)} of ${ready.length} done`}>{count(ready)}/{ready.length}</small>
-              </summary>
-              <ol>
-                {ready.map((x) => row(x.id, x.title))}
-                {section.quiz && row(`${section.id}-quiz`, "Section assessment")}
-              </ol>
-            </details>
+            <section key={section.id}>
+              <h2>
+                <button type="button" aria-expanded={full} onClick={() => setListed(full ? null : section.id)}>
+                  <Icon name="later" />
+                  <span>{section.title}</span>
+                  <small aria-label={`${count(ready)} of ${ready.length} done`}>{count(ready)}/{ready.length}</small>
+                </button>
+              </h2>
+              {shown.length > 0 && <ol>{shown.map(row)}</ol>}
+            </section>
           );
         })}
-        <p className="after">
-          <Link href="/course/#later" onClick={() => setOpen(false)}>Later phases</Link>
-        </p>
+        <Link className="after" href="/course/#later" onClick={() => setOpen(false)}>
+          Later phases <Icon name="later" />
+        </Link>
       </div>
     </nav>
   );

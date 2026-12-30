@@ -28,7 +28,8 @@ export function Continue({ titles, first }: {
 export function CourseTop({ lessons }: { lessons: LessonCard[] }) {
   const progress = useProgress();
   const done = lessons.filter((x) => passed(progress, x.id)).length;
-  const next = lessons.find((x) => !passed(progress, x.id));
+  // An unfinished lesson that was opened last comes first, as in the sidebar.
+  const next = lessons.find((x) => x.id === progress.last && !passed(progress, x.id)) ?? lessons.find((x) => !passed(progress, x.id));
   return (
     <div className="course-top">
       <div>
@@ -39,7 +40,7 @@ export function CourseTop({ lessons }: { lessons: LessonCard[] }) {
       </div>
       {next ? (
         <Link className="button primary big" href={`/learn/${next.id.toLowerCase()}/`}>
-          {done ? "Continue" : "Start"}: {next.title}
+          {done || next.id === progress.last ? "Continue" : "Start"}: {next.title}
         </Link>
       ) : (
         <p>You have finished every open lesson. New ones are on the way.</p>

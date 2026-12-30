@@ -311,6 +311,27 @@ await test("the quiz panel follows the answers", async () => {
   await page.getByRole("button", { name: /^Question 1, (not )?correct$/ }).waitFor();
 });
 
+await test("the sidebar shows only the current lesson until a section is pressed", async () => {
+  await page.goto(`${site}/learn/s01-l04/`);
+  const rows = page.locator(".outline li");
+  expect((await rows.count()) === 1, `${await rows.count()} lessons are listed`);
+  const section = page.locator(".outline h2 button").nth(1);
+  await section.click();
+  expect((await rows.count()) > 5, "the section did not open");
+  await section.click();
+  expect((await rows.count()) === 1, "the section did not close");
+});
+
+await test("a review question has room to be read", async () => {
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem("python-bootcamp") ?? "{}");
+    localStorage.setItem("python-bootcamp", JSON.stringify({ ...saved, review: { "S01-L02:1": { box: 0, due: 1 } } }));
+  });
+  await page.goto(`${site}/review/`);
+  const box = await page.locator(".question").first().boundingBox();
+  expect(box.width > 300, `the question is ${box.width}px wide`);
+});
+
 await test("every page except Home has a way back", async () => {
   for (const path of ["course/", "playground/", "review/", "progress/", "cheat-sheets/s02/", "learn/s02-l04/", "learn/s02-quiz/", "no-such-page/"]) {
     await page.goto(`${site}/${path}`);
