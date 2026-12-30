@@ -5,7 +5,7 @@ The site is Leo and Bolt's world, so that a video, a lesson and the home page fe
 ## Principles
 
 1. **Paper is for people. The dark screen is for the computer.** Explanations sit on a light page. Code, output and diagrams sit on Bolt's screen (`.night`), which looks the same in both themes.
-2. **Color has a job.** Yellow: where you are, or the thing to press. Orange: the part you selected, and progress on the home page. Green: done or correct. Red: wrong. Nothing is colored for decoration alone, except the home page bands.
+2. **Color has a job.** Yellow: where you are, or the thing to press. Orange: the page you are on in the main menu, and progress on the home page. Grey text is never used for something that can be pressed in the menu or a lesson, because it looks disabled. Green: done or correct. Red: wrong. Nothing is colored for decoration alone, except the home page bands.
 3. **Characters react; they do not decorate.** Bolt's face shows a result. Leo appears when a page would otherwise be empty.
 4. **Motion answers an action.** Bolt talks while a program runs. Nothing moves on scroll. All motion stops when the device asks for less.
 5. **Every page has a way back** (`Back`), and names where it goes.
